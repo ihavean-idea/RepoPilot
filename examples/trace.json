@@ -1,0 +1,34 @@
+{
+  "status": "localized",
+  "evidence": [
+    "sktime/performance_metrics/detection/utils/_closest.py:4"
+  ],
+  "summary": "Highest-ranked lexical match.",
+  "steps": [
+    {
+      "action": {
+        "action": "search",
+        "query": "[BUG] DirectedHausdorff and DirectedChamfer return incorrect distances for duplicate ground-truth event positions **Describe the bug**\n\nBoth `DirectedHausdorff` and `DirectedChamfer` return incorrect distances when ground-truth event positions contain consecutive duplicates.\n\nI reproduced this issue locally using ground-truth positions [1, 1, 9] and a predicted position [9]. Both metrics return 8.0 despite an exact match at position 9.\n\n**To Reproduce**\n\n```python\nimport pandas as pd\nfrom sktime.performance_metrics.detection import (\n    DirectedHausdorff,\n    DirectedChamfer,\n)\n\ny_true = pd.DataFrame({\"ilocs\": [1, 1, 9]})\ny_pred = pd.DataFrame({\"ilocs\": [9]})\n\nfor metric in [DirectedHausdorff(), DirectedChamfer()]:\n    print(type(metric).__name__)\n    print(metric.evaluate(y_true, y_pred))\n```\n\n**Expected behavior**\n\nBoth metrics should return 0.0 because the predicted event at position 9 exactly matches a ground-truth event.\n\n**Actual behavior**\n\n```text\nDirectedHausdorff\n8.0\nDirectedChamfer\n8.0\n```\n\n**Possible cause**\n\nThe issue appears to originate in `_find_closest_elements()` in `sktime/performance_metrics/detection/utils/_closest.py`.\n\nThe pointer advances only when the next element is strictly closer. Consecutive duplicate values can prevent it from reaching a later, closer element.\n\n**Versions**\n\n```text\nSystem:\n    Python: 3.13.17\n    OS: Windows 11 (64-bit)\n\nPython dependencies:\n    pip: 26.3.1\n    sktime: 1.3.0\n    scikit-learn: 1.10.0\n    scikit-base: 1.2.2\n    numpy: 2.5.5\n    scipy: 1.18.1\n    pandas: 3.1.2\n    joblib: 1.6.0\n```\n\n**Additional context**\n\nI would be happy to submit a fix along with regression tests for both metrics if duplicate event positions are intended to be supported."
+      },
+      "observation": [
+        "sktime/performance_metrics/detection/utils/_closest.py:4",
+        "sktime/detection/igts.py:203",
+        "sktime/detection/igts.py:288",
+        "sktime/detection/igts.py:231",
+        "sktime/detection/igts.py:59"
+      ]
+    },
+    {
+      "action": {
+        "action": "read",
+        "key": "sktime/performance_metrics/detection/utils/_closest.py:4"
+      },
+      "observation": {
+        "symbol": "_find_closest_elements",
+        "source": "def _find_closest_elements(a, b):\n    \"\"\"Find the closest element in b for each element in a.\n\n    Parameters\n    ----------\n    a : 1D array-like\n        An ordered (sorted) list of elements.\n    b : 1D array-like\n        Another ordered (sorted) list of elements.\n\n    Returns\n    -------\n    closest : list, same length as a\n        a list of closest elements in ``b`` for each element in ``a``.\n        In case of ties, the first closest element is chosen.\n\n    Examples\n    --------\n    >>> from sktime.performance_metrics.detection.utils._closest import (\n    ...     _find_closest_elements\n    ... )\n    >>> a = [1, 3, 5]\n    >>> b = [2, 3.1, 3.2, 4, 6]\n    >>> _find_closest_elements(a, b)\n    [2, 3.1, 4]\n    \"\"\"\n    # Pointers for traversing A and B\n    i, j = 0, 0\n    n, m = len(a), len(b)\n\n    # List to store the result\n    result = []\n\n    while i < n:\n        # Move pointer j in b to get the closest value to a[i]\n        while j + 1 < m and abs(b[j + 1] - a[i]) < abs(b[j] - a[i]):\n            j += 1\n\n        # Append the closest value in b for a[i]\n        result.append(b[j])\n\n        # Move to the next element in a\n        i += 1\n\n    return result"
+      }
+    }
+  ],
+  "mode": "lexical baseline",
+  "skipped": []
+}
