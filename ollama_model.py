@@ -9,7 +9,8 @@ Return one JSON object per turn. Choose one action:
 {"action":"search","query":"search terms"} retrieves up to five symbol keys.
 {"action":"read","key":"exact key from search"} retrieves the source.
 {"action":"finish","keys":["previously read key"],"summary":"evidence for diagnosis"}.
-Use the previous results to decide what to do next. You have eight actions."""
+After a search returns keys, copy a relevant key verbatim into a read action.
+If a search returns no keys, try different terms from the symptoms. You have eight actions."""
 
 
 def ollama_action(issue, trace):

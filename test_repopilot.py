@@ -16,6 +16,10 @@ class TriageTests(unittest.TestCase):
         report = investigate(self.index, self.issue, baseline)
         self.assertEqual(report["evidence"], ["sktime/performance_metrics/detection/utils/_closest.py:4"])
 
+    def test_query_matches_singular_component_of_package_name(self):
+        hits = self.index.search("event distance metric")
+        self.assertIn("sktime/performance_metrics/detection/utils/_closest.py:4", hits)
+
     def test_unsupported_citation(self):
         report = investigate(self.index, self.issue, lambda *_: dict(action="finish", keys=["missing"]))
         self.assertEqual(report["status"], "inconclusive")

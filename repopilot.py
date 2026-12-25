@@ -11,7 +11,11 @@ from ollama_model import ollama_action
 
 
 def terms(text):
-    return set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text.lower()))
+    identifiers = set(re.findall(r"[a-z_][a-z_0-9]*", text.lower()))
+    parts = {part for name in identifiers for part in name.split("_") if part}
+    singular = {part[:-1] for part in parts if len(part) > 3
+                and part.endswith("s") and not part.endswith("ss")}
+    return identifiers | parts | singular
 
 
 class Index:
