@@ -45,3 +45,13 @@ against this fixture. One retry is allowed. Matched predictions are rendered
 using a fixed template. A rejected response lists only the mismatched fields. The repair strategies
 are specific to this fixture. The subprocess is for isolation of interpreter
 state only. Arbitrary project code and model-generated edits are outside this demo.
+
+### Retry diagnosis independently
+
+    python3 repair_demo.py --trace repair-trace.json --explain
+
+Supply a previous successful repair report or localization trace. RepoPilot
+checks the saved read against the snapshot, reruns the verifier, then requests
+fresh predictions from Ollama. Without --explain, replay stays offline.
+During live localization an empty model search falls back to the issue text.
+The affected step records the fallback in the trace.

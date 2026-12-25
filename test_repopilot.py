@@ -40,3 +40,16 @@ class TriageTests(unittest.TestCase):
             index = Index(root)
             self.assertEqual(index.skipped, ["broken.py"])
             self.assertEqual(index.search("example"), ["valid.py:1"])
+
+    def test_empty_agent_query_retries_with_issue(self):
+        folder = Path(__file__).parent / "examples"
+        issue = json.loads((folder / "symptoms.json").read_text())
+
+        def policy(issue, trace):
+            if not trace:
+                return dict(action="search", query="event distance calculation")
+            return baseline(issue, trace)
+
+        report = investigate(self.index, issue, policy)
+        self.assertEqual(report["steps"][0]["fallback"], "full issue search")
+        self.assertTrue(report["evidence"][0].endswith("/_closest.py:4"))

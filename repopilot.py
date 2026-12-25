@@ -79,6 +79,11 @@ def investigate(index, issue, policy):
             observation = "Read a symbol before citing it."
         elif kind == "search":
             observation = index.search(str(action.get("query", "")))
+            if not observation and policy is not baseline:
+                observation = index.search(issue["title"] + " " + issue["body"])
+                trace.append(dict(action=action, observation=observation,
+                                  fallback="full issue search"))
+                continue
         elif kind == "read" and isinstance(action.get("key"), str) and action["key"] in index.symbols:
             key = action["key"]
             name, _, source = index.symbols[key]

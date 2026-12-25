@@ -97,6 +97,8 @@ def diagnose(report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trace", type=Path, help="Replay a saved localization JSON")
+    parser.add_argument("--explain", action="store_true",
+                        help="Ask Ollama for a fresh explanation during replay")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
@@ -105,12 +107,13 @@ if __name__ == "__main__":
         from repopilot import Index, investigate, load_issue, ollama_action
         try:
             if args.trace:
-                report = json.loads(args.trace.read_text())
+                saved = json.loads(args.trace.read_text())
+                report = saved.get("localization", saved)
             else:
                 report = investigate(Index(EXAMPLES / "snapshot"),
                                      load_issue(EXAMPLES / "symptoms.json"), ollama_action)
             verification = diagnose(report)
-            if not args.trace and "original" in verification:
+            if (not args.trace or args.explain) and "original" in verification:
                 from ollama_model import explain_failure
                 source = Index(EXAMPLES / "snapshot").symbols[KEY][2]
                 observations = {k: verification[k] for k in ("original", "attempts")}
