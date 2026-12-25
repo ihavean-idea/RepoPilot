@@ -40,6 +40,8 @@ sorted query pairs against sorted reference lists of lengths 1–5 over 0–4.
 The verifier emits a unified diff only for a passing edit. Source stays untouched.
 
 The diagnosis field is a deterministic description of the observed comparison.
-The optional model_explanation is Ollama's interpretation. The repair strategies
+The optional model_explanation checks nine structured predictions from Ollama
+against this fixture. One retry is allowed. Matched predictions are rendered
+using a fixed template. A rejected response lists only the mismatched fields. The repair strategies
 are specific to this fixture. The subprocess is for isolation of interpreter
 state only. Arbitrary project code and model-generated edits are outside this demo.

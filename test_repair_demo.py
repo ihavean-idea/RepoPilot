@@ -18,3 +18,28 @@ class RepairDemoTests(unittest.TestCase):
         self.assertGreater(first["failures"], 0)
         self.assertEqual(second["failures"], 0)
         self.assertIn("b[j + 1] == b[j]", result["patch"])
+
+
+class ExplanationTests(unittest.TestCase):
+    def test_retry_and_reject_unobserved_claims(self):
+        from unittest.mock import patch
+        from ollama_model import explain_failure
+        from repair_demo import worker
+
+        source = Index(EXAMPLES / "snapshot").symbols[
+            "sktime/performance_metrics/detection/utils/_closest.py:4"][2]
+        observations = worker()
+        wrong = {"explanation": "The documentation example failed."}
+        with patch("ollama_model.request_json", return_value=wrong) as ask:
+            result = explain_failure(source, observations)
+            self.assertEqual(result["status"], "rejected")
+            self.assertNotIn("rendered", result)
+            self.assertEqual(ask.call_count, 2)
+            self.assertNotIn("3.1", ask.call_args.args[1]["source"])
+        correct = dict(query=9, reference=[1, 1, 9], returned=1, distances=[8, 8],
+                       advances=False, control_result=9, tie_query=1,
+                       tie_expected=0, tie_returned=2)
+        with patch("ollama_model.request_json", side_effect=[dict(correct, advances=True), correct]):
+            result = explain_failure(source, observations)
+            self.assertEqual(result["status"], "matched")
+            self.assertEqual(result["attempts"], 2)
