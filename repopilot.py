@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from issue_input import load_issue
+
 
 def terms(text):
     return set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text.lower()))
@@ -95,14 +97,14 @@ def baseline(issue, trace):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("issue", type=Path)
+    parser.add_argument("issue", help="Issue JSON file or public GitHub issue URL")
     parser.add_argument("--model", choices=["on-device"], help="Use the local macOS system language model")
     args = parser.parse_args()
     policy = model_action if args.model else baseline
     index = Index(args.root)
     try:
-        result = investigate(index, json.loads(args.issue.read_text()), policy)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        result = investigate(index, load_issue(args.issue), policy)
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f"Investigation failed: {exc}\n")
     print(json.dumps(dict(result, mode=args.model or "lexical baseline",
                           skipped=index.skipped), indent=2))
