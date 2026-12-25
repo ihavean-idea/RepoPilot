@@ -23,11 +23,10 @@ def cli_args(model):
 
 class ModelCliTests(unittest.TestCase):
     def test_model_uses_observations_to_read_and_cite_source(self):
-        def respond(request, timeout):
-            payload = json.loads(request.data)
-            self.assertEqual(payload["model"], "scripted")
-            self.assertEqual(request.get_header("Authorization"), "Bearer test-key")
-            issue, steps = json.loads(payload["messages"][-1]["content"])
+        def respond(command, *, input, **kwargs):
+            self.assertEqual(command, ["swift", str(ROOT / "local_model.swift")])
+            payload = json.loads(input)
+            issue, steps = payload["issue"], payload["steps"]
             self.assertIn("DirectedHausdorff", issue["title"])
             if not steps:
                 action = {"action": "search", "query": "_find_closest_elements"}
@@ -38,13 +37,11 @@ class ModelCliTests(unittest.TestCase):
             else:
                 self.assertIn("def _find_closest_elements", steps[-1]["observation"]["source"])
                 action = {"action": "finish", "keys": [steps[-1]["action"]["key"]]}
-            message = {"content": json.dumps(action)}
-            return io.BytesIO(json.dumps({"choices": [{"message": message}]}).encode())
+            return subprocess.CompletedProcess(command, 0, stdout=json.dumps(action), stderr="")
 
         output = io.StringIO()
-        with patch.dict(os.environ, OPENAI_API_KEY="test-key"), \
-             patch.object(sys, "argv", cli_args("scripted")), \
-             patch("urllib.request.urlopen", side_effect=respond) as transport, \
+        with patch.object(sys, "argv", cli_args("on-device")), \
+             patch("subprocess.run", side_effect=respond) as transport, \
              redirect_stdout(output):
             runpy.run_path(str(ROOT / "repopilot.py"), run_name="__main__")
         report = json.loads(output.getvalue())
@@ -52,12 +49,12 @@ class ModelCliTests(unittest.TestCase):
         self.assertEqual(report["status"], "localized")
         self.assertEqual(report["evidence"], [KEY])
 
-    @unittest.skipUnless(os.getenv("REPOPILOT_LIVE_MODEL") and os.getenv("OPENAI_API_KEY"),
-                         "Set REPOPILOT_LIVE_MODEL and OPENAI_API_KEY for the live smoke test")
+    @unittest.skipUnless(os.getenv("REPOPILOT_TEST_ON_DEVICE") == "1",
+                         "Set REPOPILOT_TEST_ON_DEVICE=1 for local inference")
     def test_live_model_localizes_public_issue(self):
-        model = os.environ["REPOPILOT_LIVE_MODEL"]
+        model = "on-device"
         result = subprocess.run([sys.executable, *cli_args(model)], capture_output=True,
-                                text=True, check=True, timeout=320)
+                                text=True, check=True, timeout=1500)
         report = json.loads(result.stdout)
         self.assertEqual(report["status"], "localized")
         self.assertIn(KEY, report["evidence"])
