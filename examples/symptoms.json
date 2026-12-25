@@ -1,0 +1,4 @@
+{
+  "title": "Event distance stays positive despite an exact match",
+  "body": "For sorted reference event positions [1, 1, 9] and a predicted event at 9, both directed distance metrics return 8. The nearest reference event is at 9, so the expected distance is zero. Removing the repeated position makes the result correct."
+}

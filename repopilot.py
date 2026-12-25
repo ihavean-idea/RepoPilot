@@ -7,6 +7,7 @@ import re
 import subprocess
 
 from issue_input import load_issue
+from ollama_model import ollama_action
 
 
 def terms(text):
@@ -98,9 +99,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("issue", help="Issue JSON file or public GitHub issue URL")
-    parser.add_argument("--model", choices=["on-device"], help="Use the local macOS system language model")
+    parser.add_argument("--model", choices=["on-device", "ollama"], help="Use a local language model")
     args = parser.parse_args()
-    policy = model_action if args.model else baseline
+    policy = {None: baseline, "on-device": model_action, "ollama": ollama_action}[args.model]
     index = Index(args.root)
     try:
         result = investigate(index, load_issue(args.issue), policy)
