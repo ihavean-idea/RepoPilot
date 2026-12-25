@@ -23,3 +23,23 @@ The first command downloads the weights. The CLI calls the local server at
 sktime issue #12377 and omits the suspected function and filename. Inspect the
 reported evidence and trace to see whether the model can locate the duplicate
 handling problem. The three-file snapshot is a smoke test.
+
+## Reproduce and verify the bundled duplicate-event bug
+
+    python3 repair_demo.py
+    python3 repair_demo.py --trace ollama-trace-v2.json
+
+The first command runs Ollama on the symptom-only issue and asks for an
+explanation after testing. The second reuses a saved localization without
+calling a model. Both require the trace to cite and read the bundled function.
+
+A separate Python process checks the reviewed snapshot digest before executing
+the helper and two predefined edits in memory. A brute-force nearest-neighbor
+oracle breaks ties by first occurrence. It checks two anchor cases and all
+sorted query pairs against sorted reference lists of lengths 1–5 over 0–4.
+The verifier emits a unified diff only for a passing edit. Source stays untouched.
+
+The diagnosis field is a deterministic description of the observed comparison.
+The optional model_explanation is Ollama's interpretation. The repair strategies
+are specific to this fixture. The subprocess is for isolation of interpreter
+state only. Arbitrary project code and model-generated edits are outside this demo.
