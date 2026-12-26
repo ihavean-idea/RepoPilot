@@ -2,7 +2,36 @@
 
 [Recorded search run](comparison-search-3.12.16.json) · [Case definitions](../comparison_cases.py)
 
-## Three modes on macOS · Python 3.13.7
+## Constrained edits · development replay
+
+[Updated Linux run](constrained-search-3.12.16.json) · Python 3.12.16
+
+| Search version | Reproduced | Passing candidates | No attempts among failures | Timeouts | Case time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 14 | 0 | 8 | 3 | 12.949 s |
+| Constrained edits | 14 | 2 | 2 | 4 | 19.040 s |
+
+The same paired edit passed #84774 and #158767, including the five URL
+controls for each. The rule was developed after observing these failures.
+It removes an empty-entry filter and changes how the final base component
+is removed. These examples share one behavior. They provide no estimate
+of performance on unseen issues. No live model calls were made in this replay.
+
+The revised runner gives functions named in a reproducer higher priority.
+In non-team model runs, when supported operations exist, the model chooses
+an edit ID or abstains. RepoPilot builds the edit from existing source
+operands. Retries prefer a different location. With no operations available
+the coder can still submit an expression under the existing validator.
+The ai mode has no automatic search fallback. A selected operation has origin
+`guided_search`, separate from model-written code (`ollama`). An abstention
+ends the model phase. Hybrid can continue with deterministic search.
+
+Try two cases first with a new output directory. Use the same directory
+without the mode and issue flags to complete the comparison later.
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --mode ai --issue 84774 --issue 51860 --out comparison-02
+
+## Original three modes on macOS · Python 3.13.7
 
 [Aggregate audit](comparison-macos-3.13.7.json) · [Runner revision](https://github.com/ihavean-idea/RepoPilot/commit/79d985e721142c8320d1b4a7a4043341eca4fa2b)
 
@@ -30,12 +59,12 @@ and change sites on invalid retries, keeping the validation rules fixed.
 
 To check a complete local report, run from the repository root:
 
-    python3 audit_comparison.py comparison-01/comparison.json
+    python3 audit_comparison.py comparison-02/comparison.json
 
 The audit checks the issue inventory, recomputes totals and compares source
 hashes and reproduced sets. Only aggregate data is published for the Mac run.
 
-## Separate search baseline on Linux
+## Original search baseline on Linux
 
 On Linux with Python 3.12.16 the search engine reproduced 14 expectations.
 Six already passed. None of the 14 produced a passing candidate. For eight
@@ -49,7 +78,7 @@ six failures and three attempts timed out. No setup failures occurred.
 Use the macOS table above for within-machine comparisons.
 The model setting in the search JSON is configuration only. Search never calls it.
 
-## What this measures
+## What the original comparison measures
 
 Each case is a manually normalized expectation inspired by a different CPython
 issue outside the earlier 20-case suite. Open the issue URL in each JSON row to
@@ -88,7 +117,7 @@ cases only. Compare all modes on the same computer and Python installation.
 
 From the repository root run the following with a local model installed.
 
-    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --out comparison-01
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --out comparison-02
 
 Run the same command again after an interruption. Completed case directories
 are reused, including recorded failures. Use a new output folder for a retry

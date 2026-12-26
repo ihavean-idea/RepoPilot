@@ -25,7 +25,7 @@ def digest(path):
 
 
 def config():
-    files = ["benchmark", "comparison_cases", "compare", "repo_agent", "regression",
+    files = ["edit_ops", "benchmark", "comparison_cases", "compare", "repo_agent", "regression",
              "repo_worker", "repair_lab", "block_edits", "ollama_model", "repopilot"]
     return dict(python=platform.python_version(), platform=platform.system(), model=MODEL,
                 code={f: digest(ROOT / (f+".py")) for f in files},
@@ -114,6 +114,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=(*MODES,"all"), default="all")
+    parser.add_argument("--issue", type=int, action="append", choices=[c[0] for c in CASES],
+                        help="Run selected issues first. Omit this flag later to complete the set.")
     args = parser.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -133,7 +135,8 @@ def main():
         folder.mkdir(exist_ok=True)
         rows = []
         checked = False
-        for i, case in enumerate(CASES,1):
+        selected = [case for case in CASES if not args.issue or case[0] in args.issue]
+        for i, case in enumerate(selected, 1):
             path = folder/str(case[0])/"row.json"
             if path.exists():
                 row = json.loads(path.read_text())
@@ -147,11 +150,12 @@ def main():
                         parser.error("Model changed. Choose a new output folder.")
                     atomic(meta, json.dumps(current, indent=2))
                     checked = True
-                print(f"{mode} [{i}/{len(CASES)}] #{case[0]}", flush=True)
+                print(f"{mode} [{i}/{len(selected)}] #{case[0]}", flush=True)
                 row = run_case(case, mode, folder)
                 print(row["status"], row.get("error",""),row.get("model_error") or "",flush=True)
-            rows.append(row)
-            if i == len(CASES) or not (folder/str(CASES[i][0])/"row.json").exists():
+            if i == len(selected) or not (folder/str(selected[i][0])/"row.json").exists():
+                files = [folder/str(c[0])/"row.json" for c in CASES]
+                rows = [json.loads(f.read_text()) for f in files if f.exists()]
                 benchmark.render(folder, rows, mode)
                 summarize(out, current)
     print(out/"index.html")

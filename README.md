@@ -8,16 +8,19 @@ failure traces, issue text, optional local Ollama proposals and constrained sear
 [Measured baseline and limitations](benchmarks/COMPARISON.md) ·
 [Per-issue data](benchmarks/comparison-search-3.12.16.json)
 
+For a short model check, add `--mode ai --issue 84774 --issue 51860` to the command below.
+Use a fresh output folder after changing versions.
+
 Run the 20 issue examples with Python 3.10+ on macOS or Linux. The full
 comparison uses a locally installed Ollama model. Repeat the same command
 to resume a stopped run. Keep the output directory outside any test checkout.
 
-    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --out comparison-01
-    open comparison-01/index.html
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --out comparison-02
+    open comparison-02/index.html
 
 For a model-free run use `python3 compare.py --mode search --out baseline-01`.
 The results page links each mode to individual test reports. Share
-`comparison-01/comparison.json` for analysis. The dashboard also accepts each
+`comparison-02/comparison.json` for analysis. The dashboard also accepts each
 mode's individual `summary.json` through **Import JSON**.
 
 ## Local dashboard
