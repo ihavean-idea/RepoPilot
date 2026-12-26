@@ -139,7 +139,7 @@ def extra_validator(module):
     return verify
 
 
-def evaluate(case, out, model, retries=3, budget=12, team=False):
+def evaluate(case, out, model, retries=3, budget=12, team=False, allow_search=True):
     number, module, title, example, control = case
     url = f"https://github.com/python/cpython/issues/{number}"
     issue = dict(title=title, body=f"assert {example}\nassert {control}", url=url)
@@ -154,9 +154,14 @@ def evaluate(case, out, model, retries=3, budget=12, team=False):
             base.mkdir()
             (base / "subject.py").write_bytes(source)
             generated = install(base, issue, "subject." + example.split("(")[0])
-            report = solve(base, issue, Path(tmp)/"memory", model=model, timeout=2,
+            calls = []
+            def counted(context):
+                calls.append(1)
+                row["model_calls"] = len(calls)
+                return model(context)
+            report = solve(base, issue, Path(tmp)/"memory", model=counted if model else None, timeout=2,
                            generated=generated, retries=retries, budget=budget,
-                           extra_check=extra_validator(module), team=team)
+                           extra_check=extra_validator(module), team=team, allow_search=allow_search)
             row["candidate"] = any("additional_checks" in a for a in report["attempts"])
             row["withheld"] = sum(a.get("phase") == "additional" for a in report["attempts"])
             report["seconds"] = round(time.monotonic() - start, 3)

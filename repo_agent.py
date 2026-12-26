@@ -319,7 +319,7 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
     return result
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False, single_line_guard=False):
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False, single_line_guard=False, allow_search=True):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     roles = RepairTeam(model, report) if team and model else None
     emit("Baseline", "Discovering tests and tracing function calls")
@@ -372,7 +372,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
             if (site["target"] == PLACEHOLDER_CHECK and site["path"] == "subject.py"
                     and index.symbols[site["key"]][0].split(".")[-1] == "_wrap_chunks"):
                 site["single_line_guard"] = True
-    fallback = iter(search(options))
+    fallback = iter(search(options)) if allow_search else iter(())
     calls = 0
     while len(report["attempts"]) < budget:
         if model and calls < retries:
@@ -394,7 +394,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                            for a in attempts[-4:]]
                 data = dict(context, strategy=strategy, attempts=history)
                 choices = []
-                if roles and history and history[-1].get("phase") == "validation":
+                if allow_search and roles and history and history[-1].get("phase") == "validation":
                     choices = compiled_choices(base, options, roles.plan["site"], seen | previous.keys())
                 if choices and all(options[c["site"]].get("single_line_guard") for c in choices):
                     # No selection needed when the only option is a fixed template.

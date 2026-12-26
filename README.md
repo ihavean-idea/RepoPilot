@@ -3,6 +3,23 @@ RepoPilot investigates Python bugs and proposes reviewable diffs. It runs locall
 with Python 3.10+ on macOS or Linux. The repository agent combines unittest
 failure traces, issue text, optional local Ollama proposals and constrained search.
 
+## Compare repair modes
+
+[Measured baseline and limitations](benchmarks/COMPARISON.md) ·
+[Per-issue data](benchmarks/comparison-search-3.12.16.json)
+
+Run the 20 issue examples with Python 3.10+ on macOS or Linux. The full
+comparison uses a locally installed Ollama model. Repeat the same command
+to resume a stopped run. Keep the output directory outside any test checkout.
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 -u compare.py --out comparison-01
+    open comparison-01/index.html
+
+For a model-free run use `python3 compare.py --mode search --out baseline-01`.
+The results page links each mode to individual test reports. Share
+`comparison-01/comparison.json` for analysis. The dashboard also accepts each
+mode's individual `summary.json` through **Import JSON**.
+
 ## Local dashboard
 
 Run `python3 dashboard.py` from this directory. It opens
