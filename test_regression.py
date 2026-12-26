@@ -76,3 +76,23 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("withheld", report["status"])
         self.assertIn("test_extra.Controls.test_0", report["additional_checks"]["failures"])
         self.assertNotIn("patch", report)
+
+    def test_root_separator_regression(self):
+        from benchmark import validate_candidate
+        (self.base / "subject.py").write_text(
+            "from posixpath import commonpath, normpath\n"
+            "def realpath(name):\n"
+            "    sep = b'/' if isinstance(name, bytes) else '/'\n"
+            "    path = sep\n"
+            "    if normpath(name) == sep: return sep\n"
+            "    if path == sep:\n"
+            "        return normpath(name)\n"
+            "    return sep + normpath(name)\n")
+        report = dict(status="passed", solved_by="search", patch="trial",
+                      attempts=[dict(site=0, expression="path < sep")],
+                      sites=[dict(path="subject.py", target="path == sep", names=["path", "sep"],
+                                  line=6, start=7, end=18)])
+        validate_candidate(self.base, "posixpath", report)
+        self.assertIn("withheld", report["status"])
+        self.assertEqual(len(report["additional_checks"]["failures"]), 5)
+        self.assertNotIn("patch", report)

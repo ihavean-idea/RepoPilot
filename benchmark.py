@@ -87,7 +87,10 @@ CONTROLS = {
         "harmonic_mean([1,2]) == 1.3333333333333333",
         "correlation([1,2,3],[1,0,1]) == 0.0", "mean([1,2,3]) == 2.0"],
     "colorsys": ["rgb_to_hls(0,0,0) == (0.0,0.0,0.0)"],
-    "posixpath": ["commonpath(['a/b','a/c']) == 'a'", "realpath('/a/../') == '/'"],
+    "posixpath": ["commonpath(['a/b','a/c']) == 'a'", "realpath('/a/../') == '/'",
+                  "realpath('/foo') == '/foo'", "realpath('/a/b') == '/a/b'",
+                  "realpath('///foo') == '/foo'", "realpath('/a/../b') == '/b'",
+                  "realpath(b'/foo') == b'/foo'"],
 }
 
 
