@@ -8,7 +8,7 @@ A Python issue-localization prototype. Given a checkout and a public GitHub issu
 The standard-library CLI supports offline retrieval and local language models. The offline lexical baseline scores function names, file paths and docstrings. For model-directed investigation on a Mac with macOS 26+, a compatible Swift toolchain and an available Apple Intelligence on-device model, pass `--model on-device`. The CLI passes issue text and observations to the system model locally. It needs no API key or hosted inference service. If local inference is unavailable, the command exits with an error. Run `REPOPILOT_TEST_ON_DEVICE=1 python3 -m unittest -v test_model_cli` to include the live local smoke test. The loop limits investigations to eight actions and accepts only citations to symbols read in that investigation.
 
 ## Recorded example
-examples/trace.json contains a real offline run on https://github.com/sktime/sktime/issues/12377 and three files from sktime. The issue explicitly identifies the suspect helper. This is an integration smoke test. It does not estimate performance on unseen issues. The report identifies source for human review. Patch generation, sandbox tests and benchmark evaluation are future milestones.
+examples/trace.json contains a real offline run on https://github.com/sktime/sktime/issues/12377 and three files from sktime. The issue explicitly identifies the suspect helper. This is an integration smoke test. It does not estimate performance on unseen issues. The report identifies source for human review. The separate repair lab below generates candidate patches for reviewed fixtures.
 
 
 ## Run the Ollama investigation locally
@@ -75,9 +75,26 @@ HTML report to inspect failing inputs and expected values. results.json records
 the model, failures, candidate expressions and any passing diffs. The source
 checkout stays untouched.
 
-The task definitions supply the edit location. Ollama generates a replacement
-expression with up to three attempts. The verifier computes expected values
-in Python and returns a counterexample or error for the next attempt.
+### How autonomous repair works
+
+Run deterministic search alone to measure what the model adds:
+
+    python3 repair_lab.py --offline --out search-01
+    open search-01/index.html
+
+Each bundled task still supplies the function and a verifier. RepoPilot picks
+one expression in that function by inspecting the Python AST. It prioritizes
+a recorded arithmetic exception line, then guarded comparisons, branch tests,
+returned names and divisors. It edits only the selected byte span in memory.
+The report records the site, line and allowed variables. Unsupported shapes
+stop localization. This is a heuristic for reviewed functions, not automatic
+repository-wide repair.
+
+In model mode, up to three local proposals receive the variable list, previous
+errors and counterexamples. Rejected and unchanged edits are skipped. When
+the model runs out of attempts, deterministic search tries sequence guards,
+comparison changes, equal-input shortcuts or zero-divisor guards where
+applicable. Each candidate must pass the full bundled verifier to earn a diff.
 
 * [sktime #12377](https://github.com/sktime/sktime/issues/12377) uses the
   pinned nearest-event helper with 3,767 inputs. The bounds guard stays fixed.
@@ -92,7 +109,7 @@ in Python and returns a counterexample or error for the next attempt.
   reduced two-point exclusive quantile calculation with 950 checks. Equal
   endpoints require exact equality.
 
-Use the report filters to isolate model repairs, guard-search repairs or
+Use the report filters to isolate model repairs, guard-search repairs, mutation-search repairs or
 unresolved cases. Expand an attempt to inspect its first failure. The four
 tasks contain 5,365 checks in total. Only the bundled tasks are supported. The worker restricts edits to a
 small Python expression grammar, checks the snapshot digest and runs in a
@@ -100,9 +117,7 @@ separate interpreter with a ten-second timeout. This is not an OS sandbox
 for untrusted repositories. The unit tests use scripted proposals to exercise
 feedback and rejection. Report live model results separately.
 
-When three model proposals fail, RepoPilot examines the original comparison
-for distinct reads of the same sequence. It combines equality or inequality
-guards with the existing comparison and checks up to twelve alternatives.
-This fallback only applies to compatible comparisons. Use each attempt's
-`origin` and the final `solved_by` field to distinguish model proposals from
-deterministic guard search. Report their success rates separately.
+Compare each attempt's `origin` and the final `solved_by` field. These four
+development fixtures informed the search rules. Passing them measures
+regression coverage only. Evaluate on unseen issues before making performance
+claims. The lab never applies a diff to an upstream checkout.

@@ -9,6 +9,7 @@ from pathlib import Path
 from itertools import combinations, islice
 import subprocess
 import sys
+import traceback
 
 if __name__ == "__main__" and sys.argv[1:] == ["--worker"]:
     # Isolated Python omits the script directory. Import the reviewed harness only.
@@ -18,8 +19,8 @@ from repair_demo import CONDITION, DIGEST, EXAMPLES, TARGET, evaluate
 
 from extra_cases import SOURCES, check_extra
 from report import dashboard
+from repair_sites import alternatives, locate
 
-DENOMINATOR = "n - 1"
 SCALAR = """def pseudo_value(errors, i):
     n = len(errors)
     total = sum(errors)
@@ -29,24 +30,19 @@ SCALAR = """def pseudo_value(errors, i):
 """
 TASKS = {
     "26965": ("F1 score · reduced example", "binary_f1.py",
-              "tp == 0 and fp > 0 and fn > 0",
               "Return the zero_division value 1 only when the denominator is zero. "
-              "Use the standard F1 score otherwise. Edit only the condition.",
-              {"tp", "fp", "fn"}),
-    "150318": ("Exclusive quantiles · reduced example", "quantile.py", "weighted",
-               "Edit the returned expression for a two-point exclusive quantile. "
+              "Use the standard F1 score otherwise."),
+    "150318": ("Exclusive quantiles · reduced example", "quantile.py",
+               "Compute a two-point exclusive quantile. "
                "Identical endpoints must be reproduced exactly. Preserve weighted "
-               "interpolation for unequal endpoints.", {"left", "right", "weighted"}),
-    "12377": ("Closest event · original helper", TARGET, CONDITION,
+               "interpolation for unequal endpoints."),
+    "12377": ("Closest event · original helper", TARGET,
               "Sorted reference events can repeat. Return the nearest value, "
-              "preferring the first value for equal distances. Only replace the "
-              "distance comparison. The bounds guard stays in place.",
-              {"a", "b", "i", "j"}),
-    "12416": ("RMSLE · reduced scalar example", "scalar_rmsle.py", DENOMINATOR,
+              "preferring the first value for equal distances."),
+    "12416": ("RMSLE · reduced scalar example", "scalar_rmsle.py",
               "The inputs are squared logarithmic errors. A singleton should "
               "return its root mean squared logarithmic error. Preserve ordinary "
-              "leave-one-out results for all larger samples. Edit only the divisor.",
-              {"n"}),
+              "leave-one-out results for all larger samples."),
 }
 
 
@@ -79,7 +75,7 @@ def expression(text, names):
         if isinstance(node, ast.Constant) and (type(node.value) is not int or node.value not in (0, 1)):
             raise ValueError("Only integer constants 0 and 1 are supported")
         if isinstance(node, ast.Name) and node.id not in names | {"abs", "max"}:
-            raise ValueError("Unknown name")
+            raise ValueError(f"Unknown name {node.id!r}. Allowed variables: {sorted(names)}")
         if isinstance(node, ast.Call):
             if not isinstance(node.func, ast.Name) or node.func.id not in {"abs", "max"}:
                 raise ValueError("Unsupported call")
@@ -102,34 +98,31 @@ def check_scalar(source):
             expected = size * math.sqrt(sum(errors) / size)
             if remaining:
                 expected -= len(remaining) * math.sqrt(sum(remaining) / len(remaining))
+            fault_line = None
             try:
                 actual = namespace["pseudo_value"](errors, index)
                 passed = math.isclose(actual, expected, abs_tol=1e-12)
             except ArithmeticError as exc:
                 actual, passed = type(exc).__name__, False
+                fault_line = traceback.extract_tb(exc.__traceback__)[-1].lineno
             if not passed:
                 failures += 1
                 if first is None:
-                    first = dict(n=size, index=index, expected=expected, actual=actual)
+                    first = dict(n=size, index=index, expected=expected, actual=actual, fault_line=fault_line)
     return dict(total=total, failures=failures, first_failure=first)
 
 
-def build(task, edit):
+def build(task, edit, fault_line=None):
     source = original_source(task)
     if edit is None:
         return source
-    _, _, target, _, names = TASKS[task]
-    replacement = "(" + expression(edit, names) + ")"
-    if task == "12416":
-        return source.replace("/ (" + target + ")", "/ " + replacement, 1)
-    if task == "150318":
-        return source.replace("return weighted", "return " + replacement)
-    return source.replace(target, replacement, 1)
+    site = locate(source, fault_line)
+    return site.replace(source, expression(edit, set(site.names)))
 
 
-def verify(task, edit):
+def verify(task, edit, fault_line=None):
     run = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--worker"],
-                         input=json.dumps([task, edit]), text=True,
+                         input=json.dumps([task, edit, fault_line]), text=True,
                          capture_output=True, check=True, timeout=10)
     return json.loads(run.stdout)
 
@@ -150,34 +143,55 @@ def guard_edits(target):
                     yield f"{left} {operator} {right} {join} ({target})"
 
 
-def proposals(task, propose, report):
-    _, _, target, requirement, _ = TASKS[task]
-    for _ in range(3):
-        yield "ollama", propose(dict(source=original_source(task), replace=target,
-                                     requirement=requirement, baseline=report["baseline"],
-                                     attempts=report["attempts"]))
-    for edit in islice(guard_edits(target), 12):
+def proposals(task, propose, report, site):
+    failure = report["baseline"]["first_failure"] or {}
+    if propose is not None:
+        for turn in range(3):
+            history = report["attempts"]
+            strategy = "Trace the failing input and preserve passing cases."
+            if history:
+                last = history[-1]["result"]
+                if "error" in last:
+                    strategy = "Discard rejected edits. Rebuild using only allowed_variables."
+                else:
+                    strategy = "Trace the new counterexample. Try a different boundary or guard."
+            yield "ollama", propose(dict(
+                source=original_source(task), replace=site.target, line=site.line,
+                allowed_variables=site.names, strategy=strategy, attempt=turn + 1,
+                requirement=TASKS[task][2], baseline=report["baseline"],
+                attempts=history.copy()))
+    for edit in islice(guard_edits(site.target), 12):
         yield "guard_search", edit
+    for edit in islice(alternatives(site, failure), 12):
+        yield "mutation_search", edit
 
 
 def repair(task, propose):
-    title, path, target, requirement, _ = TASKS[task]
+    title, path, requirement = TASKS[task]
     baseline = verify(task, None)
     if not baseline.get("failures"):
         raise RuntimeError("Expected a failing baseline")
+    fault_line = (baseline.get("first_failure") or {}).get("fault_line")
+    site = locate(original_source(task), fault_line)
     report = dict(title=title, issue=task, baseline=baseline, attempts=[], status="unresolved")
-    seen = set()
-    for origin, edit in proposals(task, propose, report):
+    report["site"] = dict(kind=site.kind, line=site.line, target=site.target,
+                          allowed_variables=site.names)
+    seen = {ast.unparse(ast.parse(site.target, mode="eval").body)}
+    rejected = {}
+    for origin, edit in proposals(task, propose, report, site):
         if not isinstance(edit, str):
             edit = ""
         try:
-            normalized = expression(edit, TASKS[task][-1])
+            if edit.strip() in rejected:
+                raise ValueError("Repeated rejected edit. " + rejected[edit.strip()])
+            normalized = expression(edit, set(site.names))
             if normalized in seen:
                 outcome = {"error": "Repeated edit. Propose a different condition using the previous counterexample."}
             else:
                 seen.add(normalized)
-                outcome = verify(task, normalized)
+                outcome = verify(task, normalized, fault_line)
         except (ValueError, SyntaxError) as exc:
+            rejected.setdefault(edit.strip(), str(exc))
             outcome = {"error": str(exc)}
         except subprocess.TimeoutExpired:
             outcome = {"error": "Time limit exceeded"}
@@ -186,7 +200,7 @@ def repair(task, propose):
             report["status"] = "passed"
             report["solved_by"] = origin
             report["patch"] = "".join(difflib.unified_diff(
-                original_source(task).splitlines(True), build(task, edit).splitlines(True),
+                original_source(task).splitlines(True), build(task, edit, fault_line).splitlines(True),
                 fromfile="a/" + path, tofile="b/" + path))
             break
     return report
@@ -197,7 +211,7 @@ def propose_local(data):
     schema = {"type": "object", "properties": {"expression": {"type": "string"}},
               "required": ["expression"], "additionalProperties": False}
     prompt = """Generate one Python expression replacing exactly the marked expression.
-Use variables in scope, indexing, abs, max, comparisons, +, -, and/or, if/else,
+Follow strategy. Use only allowed_variables, indexing, abs, max, comparisons, +, -, and/or, if/else,
 and constants 0 or 1. Use failures from prior attempts to revise the edit.
 On retries trace the first failing input before choosing a different expression.
 Preserve any ordering and tie rules from the requirement. Never repeat an edit.
@@ -207,9 +221,9 @@ Return only a JSON object with an expression field."""
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:
-        task, edit = json.load(sys.stdin)
+        task, edit, fault_line = json.load(sys.stdin)
         try:
-            source = build(task, edit)
+            source = build(task, edit, fault_line)
             if task in SOURCES:
                 outcome = check_extra(task, source)
             else:
@@ -220,15 +234,17 @@ if __name__ == "__main__":
     else:
         from ollama_model import MODEL
         parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--offline", action="store_true", help="Only run deterministic searches")
         parser.add_argument("--out", type=Path, required=True)
         parser.add_argument("--issue", choices=TASKS, help="Run one bundled issue")
         args = parser.parse_args()
         args.out.mkdir(parents=True, exist_ok=False)
+        model = "Offline search" if args.offline else MODEL
         reports = []
         tasks = [args.issue] if args.issue else TASKS
         for task in tasks:
             print(f"Testing #{task}", flush=True)
-            reports.append(repair(task, propose_local))
-            (args.out / "results.json").write_text(json.dumps(dict(model=MODEL, runs=reports), indent=2))
-            (args.out / "index.html").write_text(dashboard(reports, MODEL), encoding="utf-8")
+            reports.append(repair(task, None if args.offline else propose_local))
+            (args.out / "results.json").write_text(json.dumps(dict(model=model, runs=reports), indent=2))
+            (args.out / "index.html").write_text(dashboard(reports, model), encoding="utf-8")
             print(reports[-1]["status"], flush=True)

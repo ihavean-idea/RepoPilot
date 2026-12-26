@@ -5,8 +5,9 @@ from extra_cases import REPOS
 
 
 def dashboard(reports, model):
-    counts = {"ollama": 0, "guard_search": 0, "unresolved": 0}
-    names = {"ollama": "Ollama", "guard_search": "Guard search", "unresolved": "Unresolved"}
+    names = {"ollama": "Ollama", "guard_search": "Guard search", "mutation_search": "Mutation search",
+             "unresolved": "Unresolved"}
+    counts = dict.fromkeys(names, 0)
     sections = []
     for report in reports:
         issue = report["issue"]
@@ -17,12 +18,15 @@ def dashboard(reports, model):
         section = f"""<article data-method="{method}">
         <a href="https://github.com/{repo}/issues/{issue}">{repo} #{issue}</a>
         <h2>{escape(report['title'])}</h2>
-        <p><b>{names[method]}</b> · {baseline['failures']:,} original failures in {baseline['total']:,} cases</p>"""
+        <p><b>{names[method]}</b> · {baseline['failures']:,} original failure{'s' if baseline['failures'] != 1 else ''} in {baseline['total']:,} cases</p>"""
+        if site := report.get("site"):
+            section += (f'<p>Selected {escape(site["kind"])} on line {site["line"]} · '
+                        f'<code>{escape(site["target"])}</code></p>')
         rows = [("Baseline", "", baseline)]
         rows.extend((names[item["origin"]], item["expression"], item["result"])
                     for item in report["attempts"])
         for label, edit, result in rows:
-            score = "Skipped or rejected" if "error" in result else f"{result['failures']:,} failures"
+            score = "Skipped or rejected" if "error" in result else f"{result['failures']:,} failure{'s' if result['failures'] != 1 else ''}"
             detail = result.get("error") or json.dumps(result.get("first_failure"), indent=2)
             if detail == "null":
                 detail = "All bundled checks passed."

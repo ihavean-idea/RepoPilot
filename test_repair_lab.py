@@ -24,8 +24,11 @@ class RepairLabTests(unittest.TestCase):
 
     def test_rejected_syntax_and_budget(self):
         result = repair("12416", lambda data: "<script>")
-        self.assertEqual(len(result["attempts"]), 3)
-        self.assertNotIn("patch", result)
+        proposals = [a for a in result["attempts"] if a["origin"] == "ollama"]
+        self.assertEqual(len(proposals), 3)
+        self.assertTrue(all("error" in a["result"] for a in proposals))
+        self.assertEqual(result["solved_by"], "mutation_search")
+        self.assertNotIn("<script>", result["patch"])
         self.assertNotIn("<script>", dashboard([result], "test"))
 
     def test_reject_non_arithmetic_edits(self):
