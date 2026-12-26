@@ -5,6 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 import platform
+import shutil
 import sysconfig
 from tempfile import TemporaryDirectory
 import time
@@ -80,7 +81,8 @@ CONTROLS = {
         "shorten('one two three',width=9) == 'one [...]'",
         r"dedent('  line\n') == 'line\n'"],
     "statistics": [
-        "median([1,4,5]) == 4", "pstdev([1,2,3]) == 0.816496580927726",
+        "median([1,4,5]) == 4", "median([-5,9]) == 2.0",
+        "median([5e-324,5e-324]) == 5e-324", "median([-1e308,1e308]) == 0.0", "pstdev([1,2,3]) == 0.816496580927726",
         "fmean([1,2,3]) == 2.0", "covariance([1,2,3],[1,2,3]) == 1.0",
         "quantiles([1,2,3,4,5]) == [1.5,3.0,4.5]",
         "linear_regression([0,1,2],[2,4,6]) == (2.0,2.0)",
@@ -125,7 +127,19 @@ def validate_candidate(base, module, report):
     report.pop("solved_by")
 
 
-def evaluate(case, out, model):
+def extra_validator(module):
+    def verify(base, report, attempt):
+        trial = dict(status="passed", sites=report["sites"], attempts=[attempt],
+                     patch="", solved_by=attempt["origin"])
+        with TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "validation"
+            shutil.copytree(base, copy)
+            validate_candidate(copy, module, trial)
+        return trial["additional_checks"]
+    return verify
+
+
+def evaluate(case, out, model, retries=3, budget=12):
     number, module, title, example, control = case
     url = f"https://github.com/python/cpython/issues/{number}"
     issue = dict(title=title, body=f"assert {example}\nassert {control}", url=url)
@@ -140,10 +154,11 @@ def evaluate(case, out, model):
             base.mkdir()
             (base / "subject.py").write_bytes(source)
             generated = install(base, issue, "subject." + example.split("(")[0])
-            report = solve(base, issue, Path(tmp)/"memory", model=model, timeout=2, generated=generated)
-            row["candidate"] = report["status"] == "passed"
-            if row["candidate"]:
-                validate_candidate(base, module, report)
+            report = solve(base, issue, Path(tmp)/"memory", model=model, timeout=2,
+                           generated=generated, retries=retries, budget=budget,
+                           extra_check=extra_validator(module))
+            row["candidate"] = any("additional_checks" in a for a in report["attempts"])
+            row["withheld"] = sum(a.get("phase") == "additional" for a in report["attempts"])
             report["seconds"] = round(time.monotonic() - start, 3)
             baseline = report["baseline"]
             primary = "test_repopilot_generated.Generated.test_case_0"
@@ -159,6 +174,7 @@ def evaluate(case, out, model):
                 row["status"] = "invalid control or discovery"
             row["timeouts"] = sum("timed out" in a.get("error", "") for a in report["attempts"])
             row["model_error"] = report.get("model_error")
+            row["seconds"] = report["seconds"]
             row["origin"] = report.get("solved_by")
             publish(report, out / str(number))
     except Exception as exc:
@@ -193,11 +209,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--ollama", action="store_true")
+    parser.add_argument("--issue", action="append", type=int, choices=[c[0] for c in CASES],
+                        help="Repeat to select a subset of reports")
+    parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--budget", type=int, default=12)
     args = parser.parse_args()
+    if args.retries < 0 or args.budget < 1:
+        parser.error("Use nonnegative retries and a positive budget")
     args.out.mkdir(parents=True, exist_ok=False)
     rows = []
-    for case in CASES:
-        row = evaluate(case, args.out, propose if args.ollama else None)
+    selected = [c for c in CASES if not args.issue or c[0] in args.issue]
+    for i, case in enumerate(selected, 1):
+        print(f"[{i}/{len(selected)}] Testing #{case[0]} · {case[2]}", flush=True)
+        row = evaluate(case, args.out, propose if args.ollama else None, args.retries, args.budget)
         print(row["number"], row["status"], row.get("error", ""), flush=True)
         rows.append(row)
-    render(args.out, rows, "Ollama + search" if args.ollama else "offline")
+        render(args.out, rows, "Ollama + search" if args.ollama else "offline")

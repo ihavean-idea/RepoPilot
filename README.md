@@ -37,7 +37,12 @@ commands or model-provided shell commands are run.
 3. Inspect up to five functions and twenty single-line expression sites.
    Ollama chooses the site and replacement. The agent restricts names and
    expression syntax and feeds test failures back to the next attempt.
-   Offline search tries comparison changes and sequence guards.
+   For standalone returns, the agent can replace a single line with a short
+   block of fresh local assignments, conditional returns and a final return.
+   The block validator allows restricted arithmetic and selected numeric calls.
+   It rejects imports, loops, attribute writes and arbitrary calls. Offline
+   search tries comparison changes, sequence guards and a numeric midpoint
+   rewrite for overflow. Model and search proposals have separate attribution.
 4. Rerun the failing tests first, then the discovered suite. Only emit
    `candidate.patch` if both pass with unchanged test, skip and expected-failure
    inventories. Review it before applying. The agent never commits a target fix.
@@ -51,8 +56,8 @@ checkout content, issue and interpreter. Choose a fresh `--memory` directory
 when dependencies change. Keep output and memory outside the target tree.
 
 The agent needs a reproducible failure from existing or generated tests.
-It does not support arbitrary pytest fixtures, multi-file edits or full statement
-rewrites. The bundled sktime example uses locally authored tests, including
+It does not support arbitrary pytest fixtures, multi-file edits or arbitrary
+statement rewrites. The bundled sktime example uses locally authored tests, including
 3,765 input combinations. It is a development example, not an estimate of
 success on new issues. In a separate offline check using the Python 3.12.16
 standard-library textwrap module and three local tests for
@@ -86,6 +91,19 @@ trusted project code with normal user permissions. Generation stops when no
 valid example is available. The agent withholds patches when the new tests
 already pass or fail to reach the selected module.
 
+## Quick check with two cases
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --ollama --issue 158753 --issue 117338 --retries 2 --out quick-01
+    open quick-01/index.html
+
+Repeat `--issue` to select cases. Remove `--ollama` to compare offline results.
+The tool writes the dashboard and summary after each completed case. Use a new
+output directory for each run. The per-case budget defaults to 12 attempts,
+including model retries. Look at `origin`, `withheld` and `model_error` in the
+summary before crediting the model. A failed additional check rejects that
+candidate and lets the agent keep trying within budget. Model retries receive
+the failure category without the extra test inputs or expected answers.
+
 ## Evaluate 20 CPython issue examples
 
     python3 benchmark.py --out bench-search
@@ -99,7 +117,7 @@ the installed interpreter. Each output directory contains summary.json,
 index.html and per-issue reports. Check model_error and origin before
 attributing a result to the model. Native Python versions and platforms differ.
 
-The twenty cases are new to the repair lab. They are manually selected and
+The twenty development cases are manually selected and
 normalized from issue reports, including historical fixes and a proposed
 behavior change (#59250). The test generator receives explicit expectations.
 This measures reproduction and repair on module snapshots. It does not measure
@@ -108,7 +126,7 @@ examples concern statistics. The inputs are not a representative sample.
 
 Each primary example has an ordinary-input control. A reproduction means the
 primary case fails and the control passes. Candidates must pass both, then
-pass additional module checks excluded from repair feedback. These checks
+pass additional module checks. These checks
 were added after reviewing the first run, so this is a development benchmark.
 The subprocess timeout is two seconds. Read the
 [offline scorecard](benchmarks/RESULTS.md) for limitations and results.

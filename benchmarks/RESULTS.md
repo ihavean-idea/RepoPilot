@@ -1,4 +1,25 @@
-# CPython issue examples · offline run
+# CPython issue examples · offline runs
+
+## Multi-line engine
+
+[Full run on CPython 3.12.16](multiline-3.12.16.json) · Linux · deterministic search
+
+17 of 20 examples reproduced. Two cases produced candidates that passed the
+primary and control examples. Additional checks rejected the text wrapping edit.
+One candidate passed for [median overflow](https://github.com/python/cpython/issues/158753).
+The search rule targets the expression pattern `(x + y) / 2`. It divides the
+operands separately if a floating-point sum overflows and retains the original
+division otherwise. The edit passed 12 additional module checks. A separate
+check compared its result on 153 finite float pairs to the rounded exact
+rational midpoint and found no differences.
+
+The midpoint rule was developed after seeing this benchmark. This result
+demonstrates a targeted improvement on a known case. It does not estimate
+repair accuracy on unseen repositories or measure live Ollama performance.
+The extra checks now run before accepting each candidate, so several can be
+withheld for the same issue. Seven attempted edits timed out in this run.
+
+## Earlier expression-only engine
 
 Linux, CPython 3.12.16. The agent generated 40 unittest cases from 20 manually
 normalized reports and their controls. All controls passed on the baseline.
