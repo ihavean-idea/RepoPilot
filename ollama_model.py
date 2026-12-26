@@ -64,11 +64,26 @@ for tie_expected and the last element of actual for tie_returned."""
             if not retry:
                 continue
             if attempt:
-                data = dict(data, recompute=retry)
+                previous = {key: answer.get(key) for key in retry}
+                data = dict(data, incorrect_predictions=previous)
+                keys = retry
+                prompt += " Only return corrected fields requested by the schema."
+                if "distances" in retry:
+                    data["first_comparison"] = [
+                        f"abs({value} - {query})" for value in reference[:2]
+                    ]
+                    prompt += " Evaluate both first_comparison expressions in order, keeping duplicates."
+                if "tie_query" in retry:
+                    data["calls"] = [
+                        {"input": q, "output": actual, "expected": want}
+                        for q, actual, want in zip(tie["queries"], tie["actual"], tie["expected"])
+                    ]
+                    prompt += " For tie_query select the input of the row where output differs from expected."
             properties = {key: {"type": "integer"} for key in keys}
             if "advances" in keys:
                 properties["advances"] = {"type": "boolean"}
-                for key in ("reference", "distances"):
+            for key in ("reference", "distances"):
+                if key in keys:
                     properties[key] = {"type": "array", "items": {"type": "integer"}}
             schema = {"type": "object", "properties": properties,
                       "required": keys, "additionalProperties": False}

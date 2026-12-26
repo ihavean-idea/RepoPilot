@@ -53,3 +53,26 @@ class ExplanationTests(unittest.TestCase):
             self.assertEqual(result["attempts"], 2)
             self.assertEqual(result["history"][0]["incorrect"], ["advances"])
             self.assertEqual(result["history"][1]["predictions"], correct)
+
+    def test_partial_retry_keeps_verified_predictions(self):
+        from unittest.mock import patch
+        from ollama_model import explain_failure
+        from repair_demo import worker
+
+        source = Index(EXAMPLES / "snapshot").symbols[
+            "sktime/performance_metrics/detection/utils/_closest.py:4"][2]
+        responses = [
+            dict(query=9, reference=[1, 1, 9], returned=1, distances=[8, 0],
+                 advances=False, control_result=9),
+            dict(tie_query=2, tie_expected=0, tie_returned=2),
+            dict(distances=[8, 8], returned=99),
+            dict(tie_query=1),
+        ]
+        with patch("ollama_model.request_json", side_effect=responses) as ask:
+            result = explain_failure(source, worker())
+        self.assertEqual(result["status"], "matched")
+        self.assertEqual(result["facts"]["returned"], 1)
+        retry, tie = ask.call_args_list[2:]
+        self.assertEqual(retry.kwargs["schema"]["required"], ["distances"])
+        self.assertEqual(retry.kwargs["schema"]["properties"]["distances"]["type"], "array")
+        self.assertEqual(tie.kwargs["schema"]["required"], ["tie_query"])

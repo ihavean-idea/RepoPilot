@@ -57,7 +57,7 @@ During live localization an empty model search falls back to the issue text.
 The affected step records the fallback in the trace.
 
 The diagnosis uses separate requests for the original failure and tie regression.
-A retry only repeats the group with mismatched fields. To compare local models
+Retries request only mismatched fields and retain verified values. To compare local models
 on the same trace, optionally run:
 
     ollama pull qwen2.5-coder:7b
