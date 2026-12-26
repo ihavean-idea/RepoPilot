@@ -90,3 +90,52 @@ class DashboardTest(unittest.TestCase):
         self.assertNotIn("solved_by", result)
         self.assertNotIn("patch", result)
         self.assertFalse((folder / "candidate.patch").exists())
+
+class StdlibTests(unittest.TestCase):
+    def run_case(self, target, assertion, body="", team=False):
+        import sysconfig
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            app = Workspace(Path(sysconfig.get_path("stdlib")), "python/cpython", Path(tmp), target)
+            app.job = dict(events=[])
+            with patch("dashboard.load_issue", return_value=dict(title="Example", body=body)):
+                app.run("test", "https://github.com/python/cpython/issues/1",
+                        "team" if team else "offline", assertion)
+            self.assertNotIn("error", app.job)
+            return json.loads((Path(tmp)/"test/results.json").read_text())
+
+    def test_already_passing(self):
+        r = self.run_case("textwrap.shorten", "", "assert shorten('hello', width=10) == 'hello'")
+        self.assertEqual(r["status"], "generated checks already pass")
+        self.assertNotIn("patch", r)
+
+    def test_malformed_example_is_recorded(self):
+        r = self.run_case("statistics.median", "assert median(range(10)) == 4")
+        self.assertEqual(r["status"], "no usable example")
+        self.assertFalse(r["attempts"])
+
+    def test_known_positive_control(self):
+        r = self.run_case("statistics.median", "assert median([1e308, 1e308]) == 1e308")
+        if r["status"] == "generated checks already pass":
+            self.skipTest("Installed Python already handles large medians")
+        self.assertEqual(r["status"], "passed")
+        self.assertTrue(r["additional_checks"]["passed"])
+        self.assertEqual(r["generated"]["origin"], "user assertion")
+
+    def test_extracted_expectation_is_unverified(self):
+        r = self.run_case("statistics.median", "", "assert median([1e308,1e308]) == 1e308")
+        if r["status"] == "generated checks already pass":
+            self.skipTest("Installed Python already handles large medians")
+        self.assertEqual(r["status"], "needs review")
+        self.assertNotIn("patch", r)
+        self.assertIn("review_patch", r)
+
+    def test_fetch_error_saved(self):
+        import sysconfig
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            app = Workspace(Path(sysconfig.get_path("stdlib")), "python/cpython", Path(tmp), "textwrap.shorten")
+            app.job = dict(events=[])
+            with patch("dashboard.load_issue", side_effect=ValueError("Not an issue")):
+                app.run("test", "https://github.com/python/cpython/issues/1", "offline")
+            self.assertEqual(app.history[0]["status"], "investigation error")

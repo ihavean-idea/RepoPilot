@@ -37,6 +37,31 @@ does not automatically clone, apply or push patches. The copy is **not a
 sandbox**. Tests run with your user permissions and may access files or
 the network. Only run code you trust.
 
+## Evaluate a public CPython issue
+
+    python3 dashboard.py --stdlib textwrap.shorten
+
+Paste https://github.com/python/cpython/issues/160043 and enter the optional
+test `assert shorten('ab', width=4) == 'ab'`. Click **Run repair**.
+This example reproduced the exception on Python 3.12.16. Offline search
+found no eligible edits. The installed version affects reproduction.
+
+Use `python3 dashboard.py --help` to see supported targets. Pick the relevant
+function before starting. Both modes fetch public issue text, so GitHub
+network access is required. Only the installed standard library module is
+copied. No repository is cloned. Diff paths refer to the temporary subject.py.
+Review and adapt any changes to the corresponding CPython Lib file.
+
+Leave the assertion blank to extract simple examples or use **Ollama team**
+to infer an expectation from prose when no literal example is found.
+The generated test uses validated literal arguments. Automatically extracted
+expectations require human review even when the candidate passes. Use a
+reviewed assertion to verify the intended behavior. Search memory starts
+empty per run and additional module checks run before patch publication.
+The dashboard records setup failures, reproduction outcomes and candidates
+in History. These checks cover selected cases, not the upstream suite.
+Only choose functions you trust with external inputs. Workers are not sandboxed.
+
 ## Run an issue investigation
 
 From this checkout, use the included three-file sktime snapshot and its regression

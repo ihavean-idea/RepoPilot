@@ -20,6 +20,8 @@
 <select id="mode" aria-label="Repair mode"><option value="offline">Offline search</option><option value="team">Ollama team</option></select>
 <button class="primary" id="run"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1.5L14 8 3 14.5Z" fill="currentColor"/></svg>Run repair</button>
 </form>
+<label id="exampleField" hidden>Optional regression test
+<input id="assertion" maxlength="1000" placeholder="assert function(literals) == expected"></label>
 <p id="hint"></p>
 <div id="result"></div>
 </section>

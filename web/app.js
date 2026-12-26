@@ -48,7 +48,7 @@ function diff(patch){
 }
 function timeline(events,live=false){
  return '<div class="timeline">'+events.map((e,i)=>{
- const bad=['failed','rejected','skipped'].includes(e.message),last=live&&i===events.length-1;
+ const bad=e.stage==='Error'||['failed','rejected','skipped','investigation error','no usable example','unresolved'].includes(e.message),last=live&&i===events.length-1;
  return '<div class="step"><span class="tick '+(last?'pulse':bad?'bad':'')+'">'+(last?'●':bad?'!':'✓')+'</span><div><b>'+esc(e.stage)+'</b><small>'+esc(e.message)+'</small></div><span class="tiny">'+secs(e.seconds)+'</span></div>'
  }).join('')+'</div>'
 }
@@ -60,15 +60,16 @@ function report(r,label){
  const events=r.events||r.workflow?.map(e=>({stage:e.role,message:e.error||e.result?.outcome||'Completed',seconds:e.seconds}))||[];
  const failures=Object.keys(r.baseline?.failures||{}).length;
  const head='<div class="row heading"><div><div class="kicker">'+esc(label)+'</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><h2>'+esc(r.issue?.url==='https://github.com/sktime/sktime/issues/12377'?'Closest event with duplicate positions':r.issue.title)+'</h2>'+tag(ok?'Tests passed':r.status,ok?'':'warn')+'</div></div><div class="actions"><button id="json">'+dl+'Report JSON</button>'+(available?'<button id="patch">'+dl+'Download patch</button>':'')+'</div></div>';
- const metrics=[['Baseline failures',failures],['Attempts',r.attempts.length],['Repair by',source(r.solved_by)],['Runtime',secs(r.seconds)]];
+ const metrics=[['Baseline failures',r.baseline?.tests?failures:'—'],['Attempts',r.attempts.length],['Repair by',source(r.solved_by)],['Runtime',secs(r.seconds)]];
  $('result').innerHTML=head+(r.model_error?'<div class="warning">Model error · '+esc(r.model_error)+'</div>':'')+
  '<div class="grid"><aside><div class="panel"><div class="panelhead"><h3>Run activity</h3><span class="tiny">'+events.length+' events</span></div>'+
  (events.length?timeline(events):'<p class="pad">No event trace in this report.</p>')+'</div></aside><div>'+
  '<div class="panel"><div class="metrics">'+metrics.map(([k,v])=>'<div class="metric"><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div></div>'+
  '<div class="panel"><div class="panelhead"><h3>Patch review</h3>'+(available||disputed?'<button class="switch" id="toggle">Unified diff</button>':'')+'</div>'+
- (disputed?'<div class="warning">Search independently found the same edit. Local tests passed, but the reviewer objected. Review before use. '+esc(r.review_reason)+'</div>':'')+
- (available||disputed?diff(patch):'<div class="empty"><h3>No passing patch</h3><p class="sub">'+esc(r.status)+'</p></div>')+'</div>'+
+ (disputed?'<div class="warning">Local tests passed. Human review required. '+esc(r.review_reason)+'</div>':'')+
+ (available||disputed?diff(patch):'<div class="empty"><h3>No passing patch</h3><p class="sub">'+esc(r.diagnostic||r.status)+'</p></div>')+'</div>'+
  '<div class="panel"><div class="panelhead"><h3>Investigation details</h3><span class="tiny">'+esc(r.model)+'</span></div>'+
+ (r.generated?details('Generated regression test · '+r.generated.origin,r.generated.source):'')+
  details('Issue description',r.issue.body)+details('Test baseline',r.baseline)+details('Ranked functions',r.ranked||[])+
  (r.workflow?details('Agent decisions',r.workflow):'')+
  r.attempts.map((a,i)=>details('Attempt '+(i+1)+' · '+source(a.origin),a,tag(a.outcome,a.outcome==='passed'?'':'neutral'))).join('')+
@@ -103,11 +104,11 @@ function historyView(){
  (state.history.length?state.history.map((h,i)=>'<div class="row panelhead"><div><b>'+esc(h.title)+'</b><p class="sub">'+esc(new Date(h.date*1000).toLocaleString())+' · '+secs(h.seconds)+' · '+esc(h.status)+'</p></div><button data-open="'+i+'">Open</button></div>').join(''):'<div class="empty">Run a repair to save your first local report.</div>')+'</div>';
  for(const button of document.querySelectorAll('[data-open]')){
   const h=state.history[button.dataset.open];
-  button.onclick=async()=>{try{const r=await api('/runs/'+h.id);page('workspace');report(r,'Saved run');$('url').value=r.issue.url||''}catch(e){error(e)}};
+  button.onclick=async()=>{try{const r=await api('/runs/'+h.id);page('workspace');report(r,'Saved run');$('assertion').value='';$('url').value=r.issue.url||''}catch(e){error(e)}};
  }
 }
 function hint(){
- $('hint').textContent=(state.demo?'Bundled sktime snapshot · Saved issue #12377':'Trusted checkout · Public issues for '+state.repo)+' · '+($('mode').value==='team'?state.model+' via local Ollama':'No model calls');
+ $('hint').textContent=(state.target?'CPython · '+state.target+' · Public issue fetched from GitHub':state.demo?'Bundled sktime snapshot · Saved issue #12377':'Trusted checkout · Public issues for '+state.repo)+' · '+($('mode').value==='team'?state.model+' via local Ollama':'No model calls');
 }
 function live(j){
  const events=j.events, last=events[events.length-1];
@@ -133,6 +134,8 @@ async function init(){
  state=await api('/state'); benchmark=await api('/benchmark');
  $('repo').textContent=state.repo;
  $('url').value=state.demo?'https://github.com/sktime/sktime/issues/12377':'';
+ $('exampleField').hidden=!state.target;
+ if(state.target)$('assertion').placeholder='assert '+state.target.split('.')[1]+'(...) == expected';
  $('mode').onchange=hint;hint();
  if(state.history.length)report(await api('/runs/'+state.history[0].id),'Last local run');
  else if(state.demo)report(await api('/example'),'Example run · #12377');
@@ -155,7 +158,7 @@ async function init(){
  $('launch').onsubmit=async e=>{
   e.preventDefault();error(null);$('run').disabled=true;
   try{
-   const job=await api('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('url').value.trim(),mode:$('mode').value})});
+   const job=await api('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('url').value.trim(),mode:$('mode').value,assertion:$('assertion').value.trim()})});
    watch=job.id;await poll();
   }catch(ex){error(ex);$('run').disabled=false}
  };
