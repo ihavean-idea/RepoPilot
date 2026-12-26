@@ -33,3 +33,17 @@ class RepairLabTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build("12377", edit)
         self.assertIn("error", verify("12377", "b[j+1+1]"))
+
+    def test_duplicate_candidate_gets_feedback_without_reexecution(self):
+        from unittest.mock import patch
+
+        candidate = ("abs(b[j + 1] - a[i]) <= abs(b[j] - a[i]) and "
+                     "(j == 0 or abs(b[j + 1] - a[i]) < abs(b[j - 1] - a[i]))")
+        edits = iter([candidate, f"({candidate})", "b[j] == b[j + 1] or " + CONDITION])
+        with patch("repair_lab.verify", wraps=verify) as check:
+            report = repair("12377", lambda data: next(edits))
+        self.assertEqual(check.call_count, 3)
+        first, duplicate, last = report["attempts"]
+        self.assertEqual(first["result"]["failures"], 779)
+        self.assertIn("Repeated edit", duplicate["result"]["error"])
+        self.assertEqual(last["result"]["failures"], 0)

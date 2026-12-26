@@ -53,8 +53,8 @@ def expression(text, names):
         raise ValueError("Expected a short expression")
     tree = ast.parse(text.strip(), mode="eval")
     nodes = list(ast.walk(tree))
-    if len(nodes) > 80:
-        raise ValueError("Expression too complex")
+    if sum(not isinstance(node, ast.Load) for node in nodes) > 80:
+        raise ValueError("Simplify the expression to at most 80 AST nodes excluding Load contexts")
     allowed = (ast.Expression, ast.BoolOp, ast.Compare, ast.IfExp, ast.Subscript,
                ast.Load, ast.Name, ast.Constant, ast.BinOp, ast.Add, ast.Sub,
                ast.And, ast.Or, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt,
@@ -124,6 +124,7 @@ def repair(task, propose):
     if not baseline.get("failures"):
         raise RuntimeError("Expected a failing baseline")
     report = dict(title=title, issue=task, baseline=baseline, attempts=[], status="unresolved")
+    seen = set()
     for _ in range(3):
         edit = propose(dict(source=original_source(task), replace=target,
                             requirement=requirement, baseline=baseline,
@@ -131,7 +132,14 @@ def repair(task, propose):
         if not isinstance(edit, str):
             edit = ""
         try:
-            outcome = verify(task, edit)
+            normalized = expression(edit, TASKS[task][-1])
+            if normalized in seen:
+                outcome = {"error": "Repeated edit. Propose a different condition using the previous counterexample."}
+            else:
+                seen.add(normalized)
+                outcome = verify(task, normalized)
+        except (ValueError, SyntaxError) as exc:
+            outcome = {"error": str(exc)}
         except subprocess.TimeoutExpired:
             outcome = {"error": "Time limit exceeded"}
         report["attempts"].append(dict(expression=edit, result=outcome))
@@ -151,6 +159,8 @@ def propose_local(data):
     prompt = """Generate one Python expression replacing exactly the marked expression.
 Use variables in scope, indexing, abs, max, comparisons, +, -, and/or, if/else,
 and constants 0 or 1. Use failures from prior attempts to revise the edit.
+On retries trace the first failing input before choosing a different expression.
+Preserve any ordering and tie rules from the requirement. Never repeat an edit.
 Return only a JSON object with an expression field."""
     return request_json(prompt, data, schema=schema).get("expression")
 
@@ -191,10 +201,12 @@ if __name__ == "__main__":
         from ollama_model import MODEL
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--out", type=Path, required=True)
+        parser.add_argument("--issue", choices=TASKS, help="Run one bundled issue")
         args = parser.parse_args()
         args.out.mkdir(parents=True, exist_ok=False)
         reports = []
-        for task in TASKS:
+        tasks = [args.issue] if args.issue else TASKS
+        for task in tasks:
             print(f"Testing #{task}", flush=True)
             reports.append(repair(task, propose_local))
             (args.out / "results.json").write_text(json.dumps(dict(model=MODEL, runs=reports), indent=2))
