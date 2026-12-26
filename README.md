@@ -1,4 +1,65 @@
 # RepoPilot
+RepoPilot investigates Python bugs and proposes reviewable diffs. It runs locally
+with Python 3.10+ on macOS or Linux. The repository agent combines unittest
+failure traces, issue text, optional local Ollama proposals and constrained search.
+
+## Run an issue investigation
+
+From this checkout, use the included three-file sktime snapshot and its regression
+tests. Choose a fresh output path for each run.
+
+    python3 repo_agent.py examples/snapshot examples/symptoms.json --trusted-local --offline --out demo-search
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 repo_agent.py examples/snapshot examples/symptoms.json --trusted-local --out demo-agent
+    open demo-agent/index.html
+
+The first run requires no network. The second calls your local Ollama server.
+If inference fails the agent records the error and switches to search. Look at
+`solved_by` before attributing a result to the model. Use separate `--memory`
+directories for independent comparisons. To fetch a public issue, replace the
+JSON argument with e.g. https://github.com/sktime/sktime/issues/12377. This
+still needs a local checkout. No credentials or remote inference are used.
+
+**Run only trusted checkouts and tests.** The required `--trusted-local` flag
+allows normal Python test execution with your user privileges. Each run uses a
+fresh temporary copy, isolated interpreter mode, a reduced environment and a
+process group timeout. This does not block filesystem or network access.
+Review the checkout before running. No installation commands, issue-provided
+commands or model-provided shell commands are run.
+
+### What happens
+
+1. Copy the checkout without symlinks, hidden files, build directories and
+   common virtual environments. Discover standard `unittest` cases from
+   `tests/` when present or the project root otherwise. Use a Python environment
+   with any required dependencies already installed.
+2. Trace which functions each test calls. Rank functions reached by failing
+   tests using failing and passing call coverage plus issue vocabulary.
+3. Inspect up to five functions and twenty single-line expression sites.
+   Ollama chooses the site and replacement. The agent restricts names and
+   expression syntax and feeds test failures back to the next attempt.
+   Offline search tries comparison changes and sequence guards.
+4. Rerun the failing tests first, then the discovered suite. Only emit
+   `candidate.patch` if both pass with unchanged test, skip and expected-failure
+   inventories. Review it before applying. The agent never commits a target fix.
+5. Open `index.html` for the trace or inspect `results.json`. Reports can contain
+   issue text, source fragments and tracebacks. Keep them private as appropriate.
+
+The defaults are `--retries 3` model calls, `--budget 12` total attempts and
+`--timeout 30` seconds per test process. Ollama has its own 180-second HTTP
+timeout. Failed test results are remembered under `~/.repopilot/failed` by
+checkout content, issue and interpreter. Choose a fresh `--memory` directory
+when dependencies change. Keep output and memory outside the target tree.
+
+The agent needs a reproducible failing test. It does not synthesize missing
+tests or support arbitrary pytest fixtures, multi-file edits or full statement
+rewrites. The bundled sktime example uses locally authored tests, including
+3,765 input combinations. It is a development example, not an estimate of
+success on new issues. In a separate offline check using the Python 3.12.16
+standard-library textwrap module and three local tests for
+[CPython #160043](https://github.com/python/cpython/issues/160043), the agent
+ranked `_wrap_chunks` second but produced no passing patch.
+
+## Read-only issue localization
 A Python issue-localization prototype. Given a checkout and a public GitHub issue URL or local JSON export, RepoPilot indexes functions with the Python AST and retrieves source evidence with file and line citations. Run from this directory with Python 3.10+.
 
     python repopilot.py examples/snapshot examples/issue.json
