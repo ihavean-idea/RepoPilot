@@ -34,7 +34,7 @@ def snapshot(root, dest):
     shutil.copytree(root, dest, ignore=ignore)
 
 
-def run_suite(base, timeout, change=None, tests=()):
+def run_suite(base, timeout, change=None, tests=(), trace=False):
     with TemporaryDirectory() as folder:
         root = Path(folder) / "checkout"
         shutil.copytree(base, root)
@@ -43,6 +43,8 @@ def run_suite(base, timeout, change=None, tests=()):
             (root / path).write_bytes(content)
         output = Path(folder) / "result.json"
         env = {"PATH": os.defpath, "HOME": folder, "TMPDIR": folder}
+        if trace:
+            env["REPOPILOT_TRACE"] = "1"
         proc = subprocess.Popen([sys.executable, "-I", "-B", str(WORKER), str(output), *tests],
                                 cwd=root, env=env, start_new_session=True,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -82,7 +84,7 @@ def rank(index, issue, result):
     return sorted(hits, key=lambda h: (-h["score"], h["key"]))[:5]
 
 
-def sites(base, ranked):
+def sites(base, ranked, reached=None):
     found = []
     for hit in ranked:
         path, line = hit["key"].rsplit(":", 1)
@@ -105,6 +107,11 @@ def sites(base, ranked):
             elif isinstance(stmt, ast.BinOp) and isinstance(stmt.op, ast.Div):
                 node = stmt.right
             else:
+                continue
+            if reached is not None and f"{path}:{node.lineno}" not in reached:
+                continue
+            # Preserve type dispatch: replacing it can mix bytes and strings.
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "isinstance":
                 continue
             names = sorted({x.id for x in ast.walk(node) if isinstance(x, ast.Name)
                             and x.id not in {"abs", "max"}})
@@ -130,14 +137,20 @@ def apply(base, site, edit):
     left, right = site["start"], site["end"]
     if line[left:right].decode() != site["target"]:
         raise ValueError("Site moved")
-    if (site.get("block") and isinstance(edit, str) and
-            edit.lstrip().startswith(("return ", "rp_", "if "))):
+    if site.get("block") and isinstance(edit, str):
+        # Apply the same return grammar whether or not Qwen included "return".
+        statement = edit.lstrip().startswith(("return ", "rp_", "if "))
+        if not statement:
+            ast.parse(edit.strip(), mode="eval")
+            edit = "return " + edit.strip()
         normalized = normalize_block(edit, site)
         prefix = line[:left]
         indent = prefix[:len(prefix)-len(prefix.lstrip())]
         if prefix.strip() != b"return":
             raise ValueError("Expected a standalone return")
         newline = b"\r\n" if line.endswith(b"\r\n") else b"\n"
+        if "\n" not in normalized and normalized.startswith("return "):
+            normalized = "return (" + normalized[7:] + ")"
         lines[pos] = indent + normalized.encode().replace(b"\n", newline + indent) + line[right:]
     else:
         normalized = expression(edit, set(site["names"]))
@@ -174,6 +187,29 @@ def search(options):
                     except ValueError:
                         continue
                     yield site["id"], validated
+
+
+def compiled_choices(base, options, preferred, exclude):
+    """Keep the menu small, reserve room for alternative sites and execute nothing."""
+    menu, keys = [], set(exclude)
+    ordered = sorted(options, key=lambda s: s["id"] != preferred)
+    for idx, edit in search(ordered):
+        site = options[idx]
+        try:
+            _, after = apply(base, site, edit)
+        except (ValueError, SyntaxError):
+            continue
+        key = sha256(site["path"].encode() + b"\0" + after).hexdigest()
+        if key in keys:
+            continue
+        keys.add(key)
+        menu.append(dict(site=idx, line=site["line"], target=site["target"], replacement=edit))
+        if len(menu) == 24:
+            break
+    menu.sort(key=lambda c: (c["site"] != preferred, "\n" not in c["replacement"]))
+    for i, candidate in enumerate(menu):
+        candidate["id"] = i
+    return menu
 
 
 def propose(data):
@@ -237,8 +273,8 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
 def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     roles = RepairTeam(model, report) if team and model else None
-    baseline = run_suite(base, timeout)
-    report["baseline"] = {k: v for k, v in baseline.items() if k != "coverage"}
+    baseline = run_suite(base, timeout, trace=True)
+    report["baseline"] = {k: v for k, v in baseline.items() if k not in {"coverage", "lines"}}
     if generated:
         report["generated"] = generated
         ids = [t for t in baseline["tests"] if t.startswith("test_repopilot_generated.Generated.")]
@@ -261,7 +297,8 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
     report["ranked"] = rank(index, issue, baseline)
     for hit in report["ranked"]:
         hit["function"] = index.symbols[hit["key"]][0]
-    options = report["sites"] = sites(base, report["ranked"])
+    reached = {key for test in baseline["failures"] for key in baseline["lines"].get(test, [])}
+    options = report["sites"] = sites(base, report["ranked"], reached)
     if not options:
         report["status"] = "no supported site in failing calls"
         return report
@@ -297,21 +334,33 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                         strategy = "Compare expected and actual output. Change the computation, not just its condition."
                 history = [{k: v for k, v in a.items() if k != "additional_checks"}
                            for a in attempts[-4:]]
-                generate = roles.propose if roles else model
-                action = generate(dict(context, strategy=strategy, attempts=history))
+                data = dict(context, strategy=strategy, attempts=history)
+                choices = []
+                if roles and history and history[-1].get("phase") == "validation":
+                    choices = compiled_choices(base, options, roles.plan["site"], seen | previous.keys())
+                if choices:
+                    action = roles.select(data, choices)
+                    if action is None:
+                        attempts.append(dict(origin="guided_search", outcome="skipped",
+                                             phase="selection", error="No suitable choice",
+                                             site=None, expression=""))
+                        continue
+                else:
+                    generate = roles.propose if roles else model
+                    action = generate(data)
             except (OSError, RuntimeError, ValueError) as exc:
                 report["model_error"] = str(exc)
                 calls = retries
                 continue
             idx, edit = action.get("site"), action.get("expression")
-            attempt = dict(origin="ollama", reason=str(action.get("reason", ""))[:400])
+            attempt = dict(origin="guided_search" if choices else "ollama", reason=str(action.get("reason", ""))[:400])
         else:
             pair = next(fallback, None)
             if pair is None:
                 break
             idx, edit = pair
             attempt = dict(origin="search")
-        attempt.update(site=idx, expression=edit)
+        attempt.update(site=idx, expression=edit, phase="validation")
         report["attempts"].append(attempt)
         try:
             if not isinstance(edit, str):
@@ -327,7 +376,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 attempt.update(outcome="skipped", error="Previously tried patch")
                 continue
             seen.add(key)
-            if roles and attempt["origin"] == "ollama":
+            if roles and attempt["origin"] in {"ollama", "guided_search"}:
                 try:
                     decision = roles.review(context, site, unified(path, before, after))
                 except (OSError, RuntimeError, ValueError) as exc:
@@ -339,6 +388,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 if not decision["approve"]:
                     attempt.update(outcome="rejected", phase="review", error=decision["feedback"])
                     continue
+            attempt["phase"] = "execution"
             args = (base, (path, after), baseline, timeout, extra_check, report, attempt)
             result = roles.call("executor", execute, *args) if roles else execute(*args)
             attempt.update(result)

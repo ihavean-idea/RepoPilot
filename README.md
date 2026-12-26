@@ -32,7 +32,7 @@ commands or model-provided shell commands are run.
    common virtual environments. Discover standard `unittest` cases from
    `tests/` when present or the project root otherwise. Use a Python environment
    with any required dependencies already installed.
-2. Trace which functions each test calls. Rank functions reached by failing
+2. Trace the functions and lines each test reaches. Limit edits to lines reached by failing tests and preserve direct isinstance dispatch. Rank functions reached by failing
    tests using failing and passing call coverage plus issue vocabulary.
 3. Inspect up to five functions and twenty single-line expression sites.
    Ollama chooses the site and replacement. The agent restricts names and
@@ -109,6 +109,16 @@ proposals reach review. Approval sends the patch to the deterministic executor,
 which runs focused tests, regression tests and any benchmark controls. Search
 candidates go through the same execution checks without model review.
 
+When a proposed edit fails local validation, the next coder call can choose
+among locally compiled alternatives or abstain. Compilation checks syntax only.
+The reviewer and executor still gate selected candidates. The report labels
+model-authored edits `ollama`, model-selected alternatives `guided_search` and
+automatic fallback edits `search`. The summary includes the failed stage and
+error for each model trial. To inspect older runs without rerunning inference:
+
+    python3 benchmark.py --diagnose team-01
+
+Legacy reports may omit the failure stage but retain the rejection message.
 The three model roles share one local Ollama model. The executor uses Python.
 At two retries each reproducible issue has at most five repair inference calls
 (one plan, two drafts and two reviews). Optional prose test generation is a

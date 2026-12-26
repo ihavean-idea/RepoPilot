@@ -174,13 +174,12 @@ def evaluate(case, out, model, retries=3, budget=12, team=False):
                 row["status"] = "invalid control or discovery"
             row["timeouts"] = sum("timed out" in a.get("error", "") for a in report["attempts"])
             row["model_error"] = report.get("model_error")
+            if model:
+                row["model_trials"] = model_trials(report)
             if team:
                 row["model"] = report["model"]
                 row["model_calls"] = report.get("model_calls", 0)
                 row["roles"] = [e["role"] for e in report["workflow"]]
-                row["model_trials"] = [dict(outcome=a["outcome"], phase=a.get("phase"),
-                                             multiline="\n" in str(a.get("expression", "")))
-                                       for a in report["attempts"] if a["origin"] == "ollama"]
                 row["review_rejections"] = sum(a.get("phase") == "review" for a in report["attempts"])
             row["seconds"] = report["seconds"]
             row["origin"] = report.get("solved_by")
@@ -188,6 +187,18 @@ def evaluate(case, out, model, retries=3, budget=12, team=False):
     except Exception as exc:
         row["error"] = str(exc)
     return row
+
+
+def model_trials(report):
+    trials = []
+    for attempt in report["attempts"]:
+        if attempt["origin"] not in {"ollama", "guided_search"}:
+            continue
+        trial = {key: attempt.get(key) for key in
+                 ("origin", "site", "location", "phase", "outcome", "error")}
+        trial["multiline"] = "\n" in str(attempt.get("expression", ""))
+        trials.append(trial)
+    return trials
 
 
 def render(out, rows, mode):
@@ -215,7 +226,9 @@ def render(out, rows, mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, type=Path)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--out", type=Path)
+    target.add_argument("--diagnose", type=Path, help="Print saved model attempts without running tests")
     parser.add_argument("--ollama", action="store_true")
     parser.add_argument("--team", action="store_true", help="Use local Ollama planning and review")
     parser.add_argument("--issue", action="append", type=int, choices=[c[0] for c in CASES],
@@ -223,6 +236,15 @@ if __name__ == "__main__":
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--budget", type=int, default=12)
     args = parser.parse_args()
+    if args.diagnose:
+        files = sorted(args.diagnose.glob("*/results.json"))
+        if not files:
+            parser.error("Expected a benchmark directory with per-issue results.json files")
+        for path in files:
+            report = json.loads(path.read_text(encoding="utf-8"))
+            print(json.dumps(dict(issue=path.parent.name, model_error=report.get("model_error"),
+                                  trials=model_trials(report)), indent=2))
+        parser.exit()
     if args.retries < 0 or args.budget < 1:
         parser.error("Use nonnegative retries and a positive budget")
     args.out.mkdir(parents=True, exist_ok=False)

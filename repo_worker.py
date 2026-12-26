@@ -11,6 +11,7 @@ class Observations(unittest.TestResult):
         super().__init__()
         self.root = str(root) + os.sep
         self.coverage = {}
+        self.lines = {}
         self.executed = []
         self.problems = {}
 
@@ -21,14 +22,24 @@ class Observations(unittest.TestResult):
             if path.startswith(self.root) and not code.co_name.startswith("<"):
                 self.calls.add(f"{path[len(self.root):]}:{code.co_firstlineno}")
 
+                return self.record_line
+
+    def record_line(self, frame, event, arg):
+        if event == "line":
+            self.visited.add((frame.f_code.co_filename, frame.f_lineno))
+        return self.record_line
+
     def startTest(self, test):
         super().startTest(test)
         self.executed.append(test.id())
         self.calls = set()
-        sys.setprofile(self.trace)
+        self.visited = set()
+        if os.environ.get("REPOPILOT_TRACE"):
+            sys.settrace(self.trace)
 
     def stopTest(self, test):
-        sys.setprofile(None)
+        sys.settrace(None)
+        self.lines[test.id()] = sorted(f"{p[len(self.root):]}:{n}" for p, n in self.visited)
         self.coverage[test.id()] = sorted(self.calls)
         super().stopTest(test)
 
@@ -62,5 +73,5 @@ if __name__ == "__main__":
     payload = dict(tests=sorted(result.executed), failures=result.problems,
                    skipped=sorted(t.id() for t, _ in result.skipped),
                    expected=sorted(t.id() for t, _ in result.expectedFailures),
-                   ok=result.wasSuccessful(), coverage=result.coverage)
+                   ok=result.wasSuccessful(), coverage=result.coverage, lines=result.lines)
     Path(sys.argv[1]).write_text(json.dumps(payload), encoding="utf-8")

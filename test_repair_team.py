@@ -93,3 +93,53 @@ class Policy(unittest.TestCase):
         result = self.team(model=lambda _: dict(site=0, expression="import os"), budget=1)
         self.assertEqual(result["model_calls"], 2)
         self.assertNotIn("patch", result)
+
+    @patch("repair_team.request_json")
+    def test_compiled_choice_is_reviewed_and_attributed(self, request):
+        from benchmark import model_trials
+        def reply(prompt, data, schema):
+            if "choices" in data:
+                self.assertIn("error", data["previous"])
+                pick = next(c for c in data["choices"] if c["replacement"] == "age >= minimum")
+                return dict(choice=pick["id"], reason="Include equality", expression="import os")
+            if "diff" in data:
+                self.assertIn("age >= minimum", data["diff"])
+                return APPROVE
+            return PLAN
+        request.side_effect = reply
+        report = self.team(model=lambda _: dict(site=0, expression="import os"), retries=2)
+        self.assertEqual(report["solved_by"], "guided_search")
+        self.assertEqual(report["model_calls"], 4)
+        trials = model_trials(report)
+        self.assertEqual(trials[0]["phase"], "validation")
+        self.assertTrue(trials[0]["error"])
+        self.assertEqual(trials[1]["origin"], "guided_search")
+        self.assertEqual(trials[1]["phase"], "regression")
+
+    @patch("repair_team.request_json", side_effect=[PLAN, dict(choice=-1, reason="None")])
+    def test_abstention_does_not_claim_search_success(self, request):
+        report = self.team(model=lambda _: dict(site=0, expression="import os"), retries=2)
+        self.assertEqual(report["solved_by"], "search")
+        self.assertEqual(report["attempts"][1]["phase"], "selection")
+
+    @patch("repair_team.request_json", side_effect=[PLAN, dict(choice=False, reason="Invalid")])
+    def test_bad_choice_cannot_select_an_edit(self, request):
+        report = self.team(model=lambda _: dict(site=0, expression="import os"), retries=2)
+        self.assertIn("Invalid replacement choice", report["model_error"])
+        self.assertEqual(report["solved_by"], "search")
+
+    def test_bare_return_math_uses_the_same_validator(self):
+        from repo_agent import apply, sites
+        site = sites(self.base, [{"key": "policy.py:1"}])[0]
+        self.assertEqual(apply(self.base, site, "age / 2"), apply(self.base, site, "return age / 2"))
+        with self.assertRaises(ValueError):
+            apply(self.base, site, "age.__class__")
+
+    def test_planner_only_gets_sites_reached_by_failing_tests(self):
+        (self.base / "policy.py").write_text(
+            "def ok(age, minimum):\n"
+            "    if isinstance(age, str):\n        return age\n"
+            "    if age < minimum:\n        return age > minimum\n"
+            "    return age - minimum\n")
+        report = self.team(retries=0, budget=1)
+        self.assertEqual([s["line"] for s in report["sites"]], [4, 6])
