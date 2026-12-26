@@ -2,6 +2,8 @@
 
 **A local Python repair agent that tests its own patches.** Give RepoPilot a bug report and a trusted checkout. It traces failing tests, ranks the code they reach, and tries small edits in temporary copies. You get a diff to review and a record of why other attempts failed.
 
+**[Open the live demo](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site)** · [Try a fix](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#lab) · [Explore 20 cases](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#bench)
+
 [Quick start](#local-dashboard) · [Architecture](#how-a-repair-works) · [Benchmark results](#benchmark-results) · [User guide](docs/guide.md)
 
 ## Local dashboard
@@ -23,6 +25,8 @@ To try the planner, coder and reviewer roles, start Ollama locally, run `ollama 
 > **Run only trusted projects.** Temporary copies protect the working tree from direct edits. Test code still runs with your user permissions and can access files or the network. Review candidate patches before applying them.
 
 ## Repair replay
+
+[Replay the passing patch](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#replay/84774/1) or [inspect the withheld edit](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#replay/51860/4). The public demo uses recorded examples and a browser-based exercise. Running the Python agent requires a local checkout.
 
 The screenshot shows a recorded walkthrough of [CPython #84774](https://github.com/python/cpython/issues/84774). Joining a base URL with `this//double/path` loses the empty segment between the slashes.
 
