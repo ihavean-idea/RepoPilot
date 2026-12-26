@@ -130,6 +130,13 @@ def sites(base, ranked, reached=None):
     return found[:20]
 
 
+# A fixed, human-written template. No model-supplied attribute access or
+# function calls are admitted by this rule.
+PLACEHOLDER_CHECK = "len(indent) + len(self.placeholder.lstrip()) > self.width"
+SINGLE_LINE_CHECK = (PLACEHOLDER_CHECK + " and (self.max_lines != 1 or "
+                     "len(indent) + sum(map(len, chunks)) > self.width)")
+
+
 def apply(base, site, edit):
     original = (base / site["path"]).read_bytes()
     lines = original.splitlines(keepends=True)
@@ -138,7 +145,16 @@ def apply(base, site, edit):
     left, right = site["start"], site["end"]
     if line[left:right].decode() != site["target"]:
         raise ValueError("Site moved")
-    if site.get("block") and isinstance(edit, str):
+    if (site.get("single_line_guard") and site["target"] == PLACEHOLDER_CHECK
+            and edit == SINGLE_LINE_CHECK):
+        indent = line[:len(line) - len(line.lstrip())]
+        newline = b"\r\n" if line.endswith(b"\r\n") else b"\n"
+        guard = (b"(" + newline + indent + b"    " + PLACEHOLDER_CHECK.encode()
+                 + newline + indent + b"    and (self.max_lines != 1 or"
+                 + newline + indent + b"         len(indent) + sum(map(len, chunks)) > self.width)"
+                 + newline + indent + b")")
+        lines[pos] = line[:left] + guard + line[right:]
+    elif site.get("block") and isinstance(edit, str):
         # Apply the same return grammar whether or not Qwen included "return".
         statement = edit.lstrip().startswith(("return ", "rp_", "if "))
         if not statement:
@@ -164,6 +180,9 @@ def apply(base, site, edit):
 
 
 def search(options):
+    for site in options:
+        if site.get("single_line_guard"):
+            yield site["id"], SINGLE_LINE_CHECK
     for site in options:
         for block in midpoint(site):
             yield site["id"], block
@@ -300,7 +319,7 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
     return result
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False):
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False, single_line_guard=False):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     roles = RepairTeam(model, report) if team and model else None
     emit("Baseline", "Discovering tests and tracing function calls")
@@ -348,6 +367,11 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                    previous=[{k: v for k, v in a.items() if k != "additional_checks"} for a in list(previous.values())[-5:]])
     seen = set()
     vetoes = {}
+    if single_line_guard:
+        for site in options:
+            if (site["target"] == PLACEHOLDER_CHECK and site["path"] == "subject.py"
+                    and index.symbols[site["key"]][0].split(".")[-1] == "_wrap_chunks"):
+                site["single_line_guard"] = True
     fallback = iter(search(options))
     calls = 0
     while len(report["attempts"]) < budget:
@@ -372,6 +396,10 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 choices = []
                 if roles and history and history[-1].get("phase") == "validation":
                     choices = compiled_choices(base, options, roles.plan["site"], seen | previous.keys())
+                if choices and all(options[c["site"]].get("single_line_guard") for c in choices):
+                    # No selection needed when the only option is a fixed template.
+                    calls = retries
+                    continue
                 if choices:
                     action = roles.select(data, choices)
                     if action is None:
@@ -394,6 +422,9 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 break
             idx, edit = pair
             attempt = dict(origin="search")
+            if options[idx].get("single_line_guard") and edit == SINGLE_LINE_CHECK:
+                attempt["rule"] = "single-line placeholder guard"
+                emit("Search", "Testing built-in single-line placeholder guard")
         attempt.update(site=idx, expression=edit, phase="validation")
         report["attempts"].append(attempt)
         emit("Patch", f"Attempt {len(report['attempts'])} · {attempt['origin']}")

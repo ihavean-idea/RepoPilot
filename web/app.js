@@ -60,7 +60,7 @@ function report(r,label){
  const events=r.events||r.workflow?.map(e=>({stage:e.role,message:e.error||e.result?.outcome||'Completed',seconds:e.seconds}))||[];
  const failures=Object.keys(r.baseline?.failures||{}).length;
  const head='<div class="row heading"><div><div class="kicker">'+esc(label)+'</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><h2>'+esc(r.issue?.url==='https://github.com/sktime/sktime/issues/12377'?'Closest event with duplicate positions':r.issue.title)+'</h2>'+tag(ok?'Tests passed':r.status,ok?'':'warn')+'</div></div><div class="actions"><button id="json">'+dl+'Report JSON</button>'+(available?'<button id="patch">'+dl+'Download patch</button>':'')+'</div></div>';
- const metrics=[['Baseline failures',r.baseline?.tests?failures:'—'],['Attempts',r.attempts.length],['Repair by',source(r.solved_by)],['Runtime',secs(r.seconds)]];
+ const metrics=[['Baseline failures',r.baseline?.tests?failures:'—'],['Attempts',r.attempts.length],[disputed?'Candidate by':'Repair by',source(r.solved_by||r.candidate_origin)],['Runtime',secs(r.seconds)]];
  $('result').innerHTML=head+(r.model_error?'<div class="warning">Model error · '+esc(r.model_error)+'</div>':'')+
  '<div class="grid"><aside><div class="panel"><div class="panelhead"><h3>Run activity</h3><span class="tiny">'+events.length+' events</span></div>'+
  (events.length?timeline(events):'<p class="pad">No event trace in this report.</p>')+'</div></aside><div>'+

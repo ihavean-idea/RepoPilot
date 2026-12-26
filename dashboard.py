@@ -140,7 +140,8 @@ class Workspace:
         # Fresh search memory for each evaluation. Keep controls out of model prompts.
         result = solve(base, issue, base.parent / "memory", propose if team else None,
                        retries=2, timeout=3, generated=generated, team=team,
-                       extra_check=extra_validator(module))
+                       extra_check=extra_validator(module),
+                       single_line_guard=self.target == "textwrap.shorten")
         report.update(result)
         if report["status"] == "unresolved" and not report["attempts"]:
             report["diagnostic"] = "Failure reproduced. No eligible edit was generated."

@@ -150,3 +150,59 @@ class StdlibTests(unittest.TestCase):
         r = self.run_case("textwrap.shorten", "", body)
         self.assertEqual(r["generated"]["origin"], "documented fitting-text hypothesis")
         self.assertTrue(r["baseline"]["tests"])
+
+    def test_single_line_guard_after_invalid_proposal(self):
+        from unittest.mock import patch
+        import sysconfig
+        from repo_agent import apply
+        import subprocess
+        import sys
+        body = "Fitting text is returned unchanged.\n>>> textwrap.shorten('ab', width=4)"
+        plan = dict(site=0, diagnosis="Premature check", preserve="Reject invalid widths")
+        bad = dict(site=0, expression="self.max_lines is None or self.max_lines == 1")
+        with patch("repair_team.request_json", return_value=plan), patch(
+                "dashboard.propose", return_value=bad) as coder:
+            r = self.run_case("textwrap.shorten", "", body, team=True)
+        if r["status"] == "generated checks already pass":
+            self.skipTest("Installed Python already handles fitting text")
+        self.assertEqual(r["status"], "needs review")
+        self.assertEqual(r["candidate_origin"], "search")
+        self.assertNotIn("patch", r)
+        self.assertTrue(r["additional_checks"]["passed"])
+        self.assertEqual(coder.call_count, 1)
+        attempt = r["attempts"][-1]
+        self.assertEqual(attempt["rule"], "single-line placeholder guard")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = Path(sysconfig.get_path("stdlib")) / "textwrap.py"
+            (root/"subject.py").write_bytes(source.read_bytes())
+            site = r["sites"][attempt["site"]]
+            with self.assertRaises(ValueError):
+                apply(root, site, attempt["expression"] + " or self.width")
+            _, candidate = apply(root, site, attempt["expression"])
+            (root/"subject.py").write_bytes(candidate)
+            subprocess.run([sys.executable, "-I", "-c", """
+import sys
+sys.path.insert(0, '.')
+from subject import shorten
+for width in range(1, 9):
+    for size in range(10):
+        for indent in ('', ' '):
+            if not size and indent:
+                continue
+            text = 'x' * size
+            try:
+                result = shorten(text, width, initial_indent=indent, placeholder='!' * 12)
+            except ValueError:
+                assert size + len(indent) > width
+            else:
+                assert size + len(indent) <= width and result == indent + text
+assert shorten(' a   b ', width=3) == 'a b'
+assert shorten('one two three', width=9) == 'one [...]'
+for width in (0, -1):
+    try:
+        shorten('ab', width)
+    except ValueError:
+        continue
+    raise AssertionError('invalid width accepted')
+"""], cwd=root, check=True, timeout=5)

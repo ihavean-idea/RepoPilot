@@ -43,8 +43,12 @@ the network. Only run code you trust.
 
 Paste https://github.com/python/cpython/issues/160043 and enter the optional
 test `assert shorten('ab', width=4) == 'ab'`. Click **Run repair**.
-This example reproduced the exception on Python 3.12.16. Offline search
-found no eligible edits. The installed version affects reproduction.
+This example reproduced the exception on Python 3.12.16. The dashboard now includes a hand-written search rule for
+single-line placeholder validation. It checks whether the prepared chunks
+and indent fit before rejecting the placeholder. This rule was developed
+after observing #160043. Treat this issue as a development case, exclude
+it from held-out measurements and do not credit the model for that rule.
+Multi-line wrapping is outside its scope. The installed version affects reproduction.
 
 Use `python3 dashboard.py --help` to see supported targets. Pick the relevant
 function before starting. Both modes fetch public issue text, so GitHub
