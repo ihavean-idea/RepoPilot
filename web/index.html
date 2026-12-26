@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoPilot · Local repair workspace</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c3f577"/><path d="M11 26V10m0 12c0-8 13-3 13-12" fill="none" stroke="#17241e" stroke-width="2.7"/><g fill="#17241e"><circle cx="11" cy="10" r="3.2"/><circle cx="11" cy="26" r="3.2"/><circle cx="24" cy="10" r="3.2"/></g></svg>RepoPilot</div>
+<nav><button id="workspace" class="active">Workspace</button><button id="analytics">Benchmarks</button><button id="history">History</button></nav>
+<span class="local"><i></i>Local server</span>
+<button id="import">Import JSON</button><input type="file" id="file" accept=".json" hidden>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert" hidden></div>
+<section id="home">
+<div class="top"><h1>Repair workspace</h1><span id="repo" class="mono"></span></div>
+<form id="launch">
+<div class="field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+<input id="url" aria-label="GitHub issue URL" type="url" placeholder="https://github.com/owner/repo/issues/123" required></div>
+<select id="mode" aria-label="Repair mode"><option value="offline">Offline search</option><option value="team">Ollama team</option></select>
+<button class="primary" id="run"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1.5L14 8 3 14.5Z" fill="currentColor"/></svg>Run repair</button>
+</form>
+<p id="hint"></p>
+<div id="result"></div>
+</section>
+<section id="bench" hidden></section><section id="past" hidden></section>
+<footer>RepoPilot <span>·</span> Local workspace <span>·</span> Patches require manual review</footer>
+</main>
+<script src="/app.js"></script>
+</html>

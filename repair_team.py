@@ -3,6 +3,7 @@ import sys
 from time import monotonic
 
 from ollama_model import request_json
+from activity import emit
 
 
 def schema(**fields):
@@ -38,6 +39,7 @@ class RepairTeam:
         report["model_calls"] = 0
 
     def call(self, role, func, *args, **kwargs):
+        emit(role.title(), "Testing candidate" if role == "executor" else "Waiting for local model")
         event = dict(role=role)
         self.events.append(event)
         if role != "executor":

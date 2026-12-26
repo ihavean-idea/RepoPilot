@@ -3,6 +3,36 @@ RepoPilot investigates Python bugs and proposes reviewable diffs. It runs locall
 with Python 3.10+ on macOS or Linux. The repository agent combines unittest
 failure traces, issue text, optional local Ollama proposals and constrained search.
 
+## Local dashboard
+
+Run `python3 dashboard.py` from this directory. It opens
+[the workspace](http://127.0.0.1:8765) in your default browser. Use
+`--no-open` to open it manually. Stop the server with Ctrl+C.
+
+Select **Run repair** to reproduce the bundled sktime #12377 case offline.
+The initial example is a recorded run. Switch to **Ollama team** for a new
+investigation with a locally installed model (default `qwen2.5-coder:7b`,
+override with `REPOPILOT_MODEL`). Follow the activity log, compare the two
+versions and download the JSON report or a passing candidate patch.
+Passing means the recorded checks succeeded. Review the diff before applying it.
+
+**Benchmarks** displays a recorded CPython benchmark. **Import JSON** opens
+your own benchmark `summary.json` or agent `results.json` in the browser.
+**History** lists the last 30 saved reports for this checkout. Reports and
+search memory persist under `~/.repopilot/dashboard/` and can include source
+and issue text. Imported files stay in the browser.
+
+To investigate another public issue, supply a matching trusted Python checkout
+with runnable unittest tests, then paste its issue URL into the workspace.
+
+    python3 dashboard.py --checkout /path/to/project --repo owner/project --trusted-local
+
+The server listens on loopback only. Custom runs fetch public issue text
+from GitHub. RepoPilot copies the checkout to a temporary directory and
+does not automatically clone, apply or push patches. The copy is **not a
+sandbox**. Tests run with your user permissions and may access files or
+the network. Only run code you trust.
+
 ## Run an issue investigation
 
 From this checkout, use the included three-file sktime snapshot and its regression

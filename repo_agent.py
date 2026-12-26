@@ -15,6 +15,7 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 
+from activity import emit
 from block_edits import normalize_block, midpoint
 from issue_input import load_issue
 from repair_team import RepairTeam
@@ -249,6 +250,7 @@ def unified(path, before, after):
 def check(base, change, baseline, timeout):
     failed = sorted(baseline["failures"])
     for phase, selected in [("focused", failed), ("regression", [])]:
+        emit("Tests", "Running failing tests" if selected else "Checking the full suite")
         run = run_suite(base, timeout, change, selected)
         if not run["ok"] or run["failures"]:
             return dict(outcome="failed", phase=phase, failures=dict(list(run["failures"].items())[:3]))
@@ -301,6 +303,7 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
 def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     roles = RepairTeam(model, report) if team and model else None
+    emit("Baseline", "Discovering tests and tracing function calls")
     baseline = run_suite(base, timeout, trace=True)
     report["baseline"] = {k: v for k, v in baseline.items() if k not in {"coverage", "lines"}}
     if generated:
@@ -321,12 +324,14 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
             or not baseline["failures"].keys() <= set(baseline["tests"])):
         report["status"] = "test setup failed"
         return report
+    emit("Trace", f"Ranking functions from {len(baseline['failures'])} failing tests")
     index = Index(base)
     report["ranked"] = rank(index, issue, baseline)
     for hit in report["ranked"]:
         hit["function"] = index.symbols[hit["key"]][0]
     reached = {key for test in baseline["failures"] for key in baseline["lines"].get(test, [])}
     options = report["sites"] = sites(base, report["ranked"], reached)
+    emit("Trace", f"Located {len(options)} possible edits")
     if not options:
         report["status"] = "no supported site in failing calls"
         return report
@@ -390,6 +395,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
             attempt = dict(origin="search")
         attempt.update(site=idx, expression=edit, phase="validation")
         report["attempts"].append(attempt)
+        emit("Patch", f"Attempt {len(report['attempts'])} · {attempt['origin']}")
         try:
             if not isinstance(edit, str):
                 raise ValueError("Expected a string edit")
@@ -435,6 +441,8 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 print(json.dumps(dict(attempt, hash=key)), file=stream)
         except (ValueError, SyntaxError, RuntimeError, subprocess.TimeoutExpired) as exc:
             attempt.update(outcome="rejected", error=str(exc))
+        finally:
+            emit("Result", attempt.get("outcome", "incomplete"))
     return report
 
 
