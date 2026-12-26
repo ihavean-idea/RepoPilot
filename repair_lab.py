@@ -1,9 +1,8 @@
-"""Local expression repair with execution feedback on two bounded fixtures."""
+"""Local expression repair with execution feedback on bounded fixtures."""
 import argparse
 import ast
 import difflib
 import hashlib
-import html
 import json
 import math
 from pathlib import Path
@@ -17,6 +16,9 @@ if __name__ == "__main__" and sys.argv[1:] == ["--worker"]:
 
 from repair_demo import CONDITION, DIGEST, EXAMPLES, TARGET, evaluate
 
+from extra_cases import SOURCES, check_extra
+from report import dashboard
+
 DENOMINATOR = "n - 1"
 SCALAR = """def pseudo_value(errors, i):
     n = len(errors)
@@ -26,6 +28,15 @@ SCALAR = """def pseudo_value(errors, i):
     return n * rmsle - (n - 1) * sqrt(leave_out)
 """
 TASKS = {
+    "26965": ("F1 score · reduced example", "binary_f1.py",
+              "tp == 0 and fp > 0 and fn > 0",
+              "Return the zero_division value 1 only when the denominator is zero. "
+              "Use the standard F1 score otherwise. Edit only the condition.",
+              {"tp", "fp", "fn"}),
+    "150318": ("Exclusive quantiles · reduced example", "quantile.py", "weighted",
+               "Edit the returned expression for a two-point exclusive quantile. "
+               "Identical endpoints must be reproduced exactly. Preserve weighted "
+               "interpolation for unequal endpoints.", {"left", "right", "weighted"}),
     "12377": ("Closest event · original helper", TARGET, CONDITION,
               "Sorted reference events can repeat. Return the nearest value, "
               "preferring the first value for equal distances. Only replace the "
@@ -40,6 +51,8 @@ TASKS = {
 
 
 def original_source(task):
+    if task in SOURCES:
+        return SOURCES[task]
     if task == "12416":
         return SCALAR
     source = (EXAMPLES / "snapshot" / TARGET).read_text(encoding="utf-8")
@@ -109,6 +122,8 @@ def build(task, edit):
     replacement = "(" + expression(edit, names) + ")"
     if task == "12416":
         return source.replace("/ (" + target + ")", "/ " + replacement, 1)
+    if task == "150318":
+        return source.replace("return weighted", "return " + replacement)
     return source.replace(target, replacement, 1)
 
 
@@ -190,36 +205,16 @@ Return only a JSON object with an expression field."""
     return request_json(prompt, data, schema=schema).get("expression")
 
 
-def dashboard(reports, model):
-    sections = []
-    for report in reports:
-        rows = [("Original", report["baseline"])]
-        rows.extend((item["origin"] + " · " + item["expression"], item["result"]) for item in report["attempts"])
-        section = f'<section><h2>{html.escape(report["title"])}</h2>'
-        section += f'<a href="https://github.com/sktime/sktime/issues/{report["issue"]}">Issue #{report["issue"]}</a>'
-        for label, result in rows:
-            score = result.get("error") or f'{result["failures"]} failures / {result["total"]} cases'
-            section += f'<details><summary>{html.escape(score)} · <code>{html.escape(label)}</code></summary>'
-            section += '<pre>' + html.escape(json.dumps(result, indent=2)) + '</pre></details>'
-        if "patch" in report:
-            section += '<pre>' + html.escape(report["patch"]) + '</pre>'
-        sections.append(section + '</section>')
-    return """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>RepoPilot · Repair report</title><style>
-body{margin:5vw auto;padding:0 5%;max-width:900px;background:#f2f5fa;color:#162439;font:16px/1.6 system-ui}
-section{background:white;padding:24px;margin:24px 0;border-radius:16px}
-summary{cursor:pointer;padding:14px 0;border-top:1px solid #dce3eb;overflow-wrap:anywhere}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#14263a;color:#cef2df;padding:16px}
-a{color:#16605c;display:inline-block;margin-bottom:16px}h2{margin:0}</style>
-<h1>RepoPilot · Repair report</h1>""" + html.escape(model) + "".join(sections)
-
-
 if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:
         task, edit = json.load(sys.stdin)
         try:
             source = build(task, edit)
-            print(json.dumps(evaluate(source) if task == "12377" else check_scalar(source)))
+            if task in SOURCES:
+                outcome = check_extra(task, source)
+            else:
+                outcome = evaluate(source) if task == "12377" else check_scalar(source)
+            print(json.dumps(outcome))
         except (ValueError, SyntaxError, TypeError, IndexError, ArithmeticError) as exc:
             print(json.dumps({"error": str(exc)}))
     else:

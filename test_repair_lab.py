@@ -56,3 +56,14 @@ class RepairLabTests(unittest.TestCase):
         self.assertEqual(report["solved_by"], "guard_search")
         self.assertEqual(report["attempts"][-1]["result"]["failures"], 0)
         self.assertIn("guard_search", dashboard([report], "test"))
+
+    def test_reduced_cases_and_report(self):
+        f1 = repair("26965", lambda _: "tp + tp + fp + fn == 0")
+        quantile = repair("150318", lambda _: "left if left == right else weighted")
+        self.assertEqual(f1["baseline"]["total"], 512)
+        self.assertEqual(quantile["baseline"]["total"], 950)
+        for result in (f1, quantile):
+            self.assertEqual(result["status"], "passed")
+        page = dashboard([f1, quantile], "test")
+        self.assertIn("python/cpython/issues/150318", page)
+        self.assertIn("Ollama · 2", page)

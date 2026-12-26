@@ -85,7 +85,16 @@ in Python and returns a counterexample or error for the next attempt.
   scalar RMSLE example with 136 checks. The reported diff applies to this
   example only. DataFrame behavior and weighting are outside its scope.
 
-Only the two bundled tasks are supported. The worker restricts edits to a
+* [scikit-learn #26965](https://github.com/scikit-learn/scikit-learn/issues/26965)
+  uses a reduced binary F1 calculation with 512 combinations of true positives,
+  false positives and false negatives for zero_division=1.
+* [CPython #150318](https://github.com/python/cpython/issues/150318) uses a
+  reduced two-point exclusive quantile calculation with 950 checks. Equal
+  endpoints require exact equality.
+
+Use the report filters to isolate model repairs, guard-search repairs or
+unresolved cases. Expand an attempt to inspect its first failure. The four
+tasks contain 5,365 checks in total. Only the bundled tasks are supported. The worker restricts edits to a
 small Python expression grammar, checks the snapshot digest and runs in a
 separate interpreter with a ten-second timeout. This is not an OS sandbox
 for untrusted repositories. The unit tests use scripted proposals to exercise
