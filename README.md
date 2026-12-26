@@ -50,14 +50,68 @@ timeout. Failed test results are remembered under `~/.repopilot/failed` by
 checkout content, issue and interpreter. Choose a fresh `--memory` directory
 when dependencies change. Keep output and memory outside the target tree.
 
-The agent needs a reproducible failing test. It does not synthesize missing
-tests or support arbitrary pytest fixtures, multi-file edits or full statement
+The agent needs a reproducible failure from existing or generated tests.
+It does not support arbitrary pytest fixtures, multi-file edits or full statement
 rewrites. The bundled sktime example uses locally authored tests, including
 3,765 input combinations. It is a development example, not an estimate of
 success on new issues. In a separate offline check using the Python 3.12.16
 standard-library textwrap module and three local tests for
 [CPython #160043](https://github.com/python/cpython/issues/160043), the agent
 ranked `_wrap_chunks` second but produced no passing patch.
+
+## Generate regression tests
+
+Use a reviewed, pure function that is safe to call on arbitrary literal inputs.
+The argument to `--generate-for` names that function in the checkout. The agent
+will write tests only to the temporary copy and export them with the report.
+
+    python3 repo_agent.py examples/snapshot examples/generate.json --trusted-local --offline --generate-for sktime.performance_metrics.detection.utils._closest._find_closest_elements --out generated-demo
+    open generated-demo/index.html
+
+A project with no tests is supported. For example, a checkout with
+`pricing.py` defining `eligible(age)` can use `--generate-for pricing.eligible`.
+Supply an issue body containing one example per line, such as
+`eligible(18) should return True`, `eligible(17) -> False` or
+`assert eligible(19) == True`. Assertions also support <= and >=.
+Use literal arguments and expected values only. Floating point expectations
+use relative tolerance 1e-12 with no absolute tolerance. Up to eight examples
+can be generated. Use undecorated top-level functions without *args.
+
+Without `--offline`, if there is no explicit example the local model can infer
+one assertion from prose. This is labeled an **Ollama hypothesis**. Inspect its
+expected value before trusting the diff. The parser verifies the function
+name, signature and literals, then generates a unittest from a fixed template.
+It never runs the raw issue or model answer as Python. Test calls still run
+trusted project code with normal user permissions. Generation stops when no
+valid example is available. The agent withholds patches when the new tests
+already pass or fail to reach the selected module.
+
+## Evaluate 20 CPython issue examples
+
+    python3 benchmark.py --out bench-search
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --ollama --out bench-qwen
+    open bench-qwen/index.html
+
+These commands use local copies of the Python interpreter's statistics,
+textwrap, posixpath and colorsys modules under a temporary alias. Use a trusted
+CPython installation with readable Python sources. The benchmark never edits
+the installed interpreter. Each output directory contains summary.json,
+index.html and per-issue reports. Check model_error and origin before
+attributing a result to the model. Native Python versions and platforms differ.
+
+The twenty cases are new to the repair lab. They are manually selected and
+normalized from issue reports, including historical fixes and a proposed
+behavior change (#59250). The test generator receives explicit expectations.
+This measures reproduction and repair on module snapshots. It does not measure
+prose interpretation, raw GitHub ingestion, or upstream acceptance. Thirteen
+examples concern statistics. The inputs are not a representative sample.
+
+Each primary example has an ordinary-input control. A reproduction means the
+primary case fails and the control passes. Candidates must pass both, then
+pass additional module checks excluded from repair feedback. These checks
+were added after reviewing the first run, so this is a development benchmark.
+The subprocess timeout is two seconds. Read the
+[offline scorecard](benchmarks/RESULTS.md) for limitations and results.
 
 ## Read-only issue localization
 A Python issue-localization prototype. Given a checkout and a public GitHub issue URL or local JSON export, RepoPilot indexes functions with the Python AST and retrieves source evidence with file and line citations. Run from this directory with Python 3.10+.

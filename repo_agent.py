@@ -19,6 +19,7 @@ from issue_input import load_issue
 from ollama_model import MODEL, request_json
 from repair_lab import expression, guard_edits
 from repopilot import Index, terms
+from regression import install, from_prose
 
 WORKER = Path(__file__).with_name("repo_worker.py").resolve()
 
@@ -192,10 +193,21 @@ def check(base, change, baseline, timeout):
     return dict(outcome="passed", phase="regression", tests=len(run["tests"]))
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30):
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     baseline = run_suite(base, timeout)
     report["baseline"] = {k: v for k, v in baseline.items() if k != "coverage"}
+    if generated:
+        report["generated"] = generated
+        ids = [t for t in baseline["tests"] if t.startswith("test_repopilot_generated.Generated.")]
+        reached = [t for t in ids if any(k.startswith(generated["module_path"] + ":")
+                   for k in baseline["coverage"].get(t, []))]
+        if len(reached) != generated["count"]:
+            report["status"] = "generated test did not reach target"
+            return report
+        if not any(t in baseline["failures"] for t in ids):
+            report["status"] = "generated checks already pass"
+            return report
     if not baseline["tests"] or not baseline["failures"]:
         report["status"] = "no reproducible failure"
         return report
@@ -281,9 +293,13 @@ section,details{background:white;padding:18px;margin:12px 0;border-radius:12px}
 summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142941;color:#e6fff5;padding:16px;border-radius:8px}
 b{color:#03685d}</style><h1>RepoPilot · Investigation</h1>"""
     page += f"<h2>{escape(report['issue']['title'])}</h2><section><b>{escape(report['status'])}</b> · {escape(report.get('solved_by', report['model']))} · {report['seconds']}s</section>"
+    if "generated" in report:
+        data = report["generated"]
+        (out / "test_repopilot_generated.py").write_text(data["source"], encoding="utf-8")
+        page += f"<details open><summary>Generated tests · {escape(data['origin'])}</summary><pre>{escape(data['source'])}</pre></details>"
     if "model_error" in report:
         page += "<section>Model unavailable · " + escape(report["model_error"]) + "</section>"
-    for label, key in [("Reproduction", "baseline"), ("Ranked functions", "ranked"), ("Edit sites", "sites")]:
+    for label, key in [("Reproduction", "baseline"), ("Ranked functions", "ranked"), ("Edit sites", "sites"), ("Additional checks", "additional_checks")]:
         if key in report:
             page += f"<details><summary>{label}</summary><pre>{show(report[key])}</pre></details>"
     for i, attempt in enumerate(report["attempts"], 1):
@@ -302,6 +318,7 @@ def main():
     parser.add_argument("--trusted-local", action="store_true", required=True,
                         help="Run trusted project tests with your user privileges")
     parser.add_argument("--offline", action="store_true", help="Skip Ollama. Use local JSON for no network.")
+    parser.add_argument("--generate-for", help="Approved pure module.function for literal regression inputs")
     parser.add_argument("--memory", type=Path, default=Path.home() / ".repopilot" / "failed")
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--budget", type=int, default=12)
@@ -322,11 +339,14 @@ def main():
             if base.resolve().is_relative_to(root):
                 parser.error("Temporary folder must be outside checkout")
             snapshot(root, base)
+            generated = None
+            if args.generate_for:
+                generated = install(base, issue, args.generate_for, None if args.offline else from_prose)
             report = solve(base, issue, args.memory, None if args.offline else propose,
-                           args.retries, args.budget, args.timeout)
+                           args.retries, args.budget, args.timeout, generated)
         report["seconds"] = round(time.monotonic() - start, 2)
         publish(report, args.out)
-    except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, SyntaxError, TypeError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f"Investigation failed: {exc}\n")
     print(report["status"], args.out / "index.html")
 
