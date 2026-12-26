@@ -1,5 +1,6 @@
 """Local RepoPilot dashboard. Run python3 dashboard.py from the checkout."""
 import argparse
+import ast
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -36,6 +37,28 @@ ASSETS = {"/": ("text/html", "web/index.html"),
 TARGETS = ("textwrap.shorten", "textwrap.dedent", "statistics.median",
            "statistics.mean", "statistics.fmean", "statistics.pstdev",
            "statistics.stdev", "statistics.variance", "colorsys.rgb_to_hls")
+
+
+def fitting_text_example(body):
+    """Infer the documented unchanged result only for an unambiguous simple call."""
+    if not re.search(r"\breturned (?:unchanged|as is)\b", body, re.I):
+        return None
+    calls = re.findall(r"^\s*>>>[ \t]+(?:textwrap\.)?(shorten\([^\n]*\))[ \t]*$", body, re.M)
+    if len(calls) != 1 or len(calls[0]) > 1000:
+        return None
+    try:
+        call = ast.parse(calls[0], mode="eval").body
+        if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                and call.func.id == "shorten" and len(call.args) == 1
+                and len(call.keywords) == 1 and call.keywords[0].arg == "width"):
+            return None
+        text = ast.literal_eval(call.args[0])
+        width = ast.literal_eval(call.keywords[0].value)
+        if (type(text) is str and type(width) is int and 0 < len(text) <= width
+                and text == " ".join(text.split())):
+            return f"assert shorten({text!r}, width={width}) == {text!r}"
+    except (ValueError, SyntaxError, RecursionError):
+        return None
 
 
 class Workspace:
@@ -100,10 +123,16 @@ class Workspace:
                       target=self.target, python=platform.python_version(), sha256=sha256(source).hexdigest())
         emit("Reproduce", "Building regression test for " + self.target)
         try:
-            example = dict(issue, body=assertion or issue["body"])
+            inferred = None
+            if not assertion and self.target == "textwrap.shorten" and not re.search(
+                    r"^\s*assert\s", issue["body"], re.M):
+                inferred = fitting_text_example(issue["body"])
+            example = dict(issue, body=assertion or inferred or issue["body"])
             generated = install(base, example, "subject." + name, from_prose if team else None)
             if assertion:
                 generated["origin"] = "user assertion"
+            elif inferred:
+                generated["origin"] = "documented fitting-text hypothesis"
         except (ValueError, SyntaxError, TypeError, OSError, RuntimeError) as exc:
             report.update(status="no usable example", diagnostic=str(exc))
             return report

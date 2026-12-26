@@ -139,3 +139,14 @@ class StdlibTests(unittest.TestCase):
             with patch("dashboard.load_issue", side_effect=ValueError("Not an issue")):
                 app.run("test", "https://github.com/python/cpython/issues/1", "offline")
             self.assertEqual(app.history[0]["status"], "investigation error")
+
+    def test_unchanged_doctest(self):
+        from dashboard import fitting_text_example
+        body = "Text that fits is returned unchanged.\n>>> textwrap.shorten('ab', width=4)\n"
+        self.assertEqual(fitting_text_example(body), "assert shorten('ab', width=4) == 'ab'")
+        for bad in (body * 2, body.replace("4", "1"), body.replace("'ab'", "open('ab')"),
+                    body.replace("unchanged", "differently"), body.replace("ab", " ab")):
+            self.assertIsNone(fitting_text_example(bad))
+        r = self.run_case("textwrap.shorten", "", body)
+        self.assertEqual(r["generated"]["origin"], "documented fitting-text hypothesis")
+        self.assertTrue(r["baseline"]["tests"])

@@ -96,3 +96,16 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("withheld", report["status"])
         self.assertEqual(len(report["additional_checks"]["failures"]), 5)
         self.assertNotIn("patch", report)
+
+class InferredTests(unittest.TestCase):
+    def test_fenced_and_bare_comparisons(self):
+        from regression import normalize_inferred
+        expected = "assert eligible(18) == True"
+        for value in (expected, "eligible(18) == True", "```python\n" + expected + "\n```"):
+            self.assertEqual(normalize_inferred(value, "eligible"), expected)
+
+    def test_reject_extra_statements(self):
+        from regression import normalize_inferred
+        for text in ("eligible(18)", "assert eligible(18) == True; print(1)"):
+            with self.assertRaises(ValueError):
+                normalize_inferred(text, "eligible")
