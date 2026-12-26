@@ -17,6 +17,7 @@ import time
 
 from block_edits import normalize_block, midpoint
 from issue_input import load_issue
+from repair_team import RepairTeam
 from ollama_model import MODEL, request_json
 from repair_lab import expression, guard_edits
 from repopilot import Index, terms
@@ -189,7 +190,7 @@ the entire return statement. Use fresh rp_ assignments, if guards each containin
 one return, and end with return. Blocks also allow *, /, //, 2, min, len,
 isinstance(x, float) and, for math=true, math.isinf and math.isfinite.
 No imports, loops, markdown or other statements.
-Use failed trials to revise your choice. Never repeat an unsuccessful edit.""",
+Use the plan if supplied. Address reviewer feedback and failed trials. Never repeat an unsuccessful edit.""",
                         data, schema=schema)
 
 
@@ -222,8 +223,20 @@ def check(base, change, baseline, timeout):
     return dict(outcome="passed", phase="regression", tests=len(run["tests"]))
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None):
+def execute(base, change, baseline, timeout, extra_check, report, attempt):
+    result = check(base, change, baseline, timeout)
+    if result["outcome"] == "passed" and extra_check:
+        verdict = extra_check(base, report, attempt)
+        attempt["additional_checks"] = verdict
+        if not verdict.get("passed"):
+            return dict(outcome="failed", phase="additional",
+                        error="Additional checks failed. Preserve existing behavior.")
+    return result
+
+
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
+    roles = RepairTeam(model, report) if team and model else None
     baseline = run_suite(base, timeout)
     report["baseline"] = {k: v for k, v in baseline.items() if k != "coverage"}
     if generated:
@@ -274,13 +287,18 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 strategy = "Trace the failing inputs, then select the smallest relevant edit."
                 if attempts:
                     last = attempts[-1]
-                    if last.get("phase") in {"regression", "additional"}:
+                    if last.get("phase") == "review":
+                        strategy = "Address the reviewer's counterexample with a different edit."
+                    elif last.get("phase") in {"regression", "additional"}:
                         strategy = "Preserve ordinary behavior. Guard only the failing boundary."
                     elif last["outcome"] in {"skipped", "rejected"}:
                         strategy = "Do not repeat this edit. Use a different site or simplify the syntax."
                     else:
                         strategy = "Compare expected and actual output. Change the computation, not just its condition."
-                action = model(dict(context, strategy=strategy, attempts=[{k: v for k, v in a.items() if k != "additional_checks"} for a in attempts[-4:]]))
+                history = [{k: v for k, v in a.items() if k != "additional_checks"}
+                           for a in attempts[-4:]]
+                generate = roles.propose if roles else model
+                action = generate(dict(context, strategy=strategy, attempts=history))
             except (OSError, RuntimeError, ValueError) as exc:
                 report["model_error"] = str(exc)
                 calls = retries
@@ -309,13 +327,20 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 attempt.update(outcome="skipped", error="Previously tried patch")
                 continue
             seen.add(key)
-            result = check(base, (path, after), baseline, timeout)
-            if result["outcome"] == "passed" and extra_check:
-                verdict = extra_check(base, report, attempt)
-                attempt["additional_checks"] = verdict
-                if not verdict.get("passed"):
-                    result = dict(outcome="failed", phase="additional",
-                                  error="Additional checks failed. Preserve existing behavior.")
+            if roles and attempt["origin"] == "ollama":
+                try:
+                    decision = roles.review(context, site, unified(path, before, after))
+                except (OSError, RuntimeError, ValueError) as exc:
+                    report["model_error"] = str(exc)
+                    calls = retries
+                    attempt.update(outcome="rejected", phase="review", error=str(exc))
+                    continue
+                attempt["review"] = decision
+                if not decision["approve"]:
+                    attempt.update(outcome="rejected", phase="review", error=decision["feedback"])
+                    continue
+            args = (base, (path, after), baseline, timeout, extra_check, report, attempt)
+            result = roles.call("executor", execute, *args) if roles else execute(*args)
             attempt.update(result)
             if result["outcome"] == "passed":
                 if "additional_checks" in attempt:
@@ -346,6 +371,11 @@ b{color:#03685d}</style><h1>RepoPilot · Investigation</h1>"""
         data = report["generated"]
         (out / "test_repopilot_generated.py").write_text(data["source"], encoding="utf-8")
         page += f"<details open><summary>Generated tests · {escape(data['origin'])}</summary><pre>{escape(data['source'])}</pre></details>"
+    if "workflow" in report:
+        page += f"<h3>Team workflow · {report['model_calls']} local calls</h3>"
+        for event in report["workflow"]:
+            page += (f"<details><summary>{escape(event['role'].title())} · {event['seconds']}s"
+                     f"</summary><pre>{show(event)}</pre></details>")
     if "model_error" in report:
         page += "<section>Model unavailable · " + escape(report["model_error"]) + "</section>"
     for label, key in [("Reproduction", "baseline"), ("Ranked functions", "ranked"), ("Edit sites", "sites"), ("Additional checks", "additional_checks")]:
@@ -366,7 +396,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--trusted-local", action="store_true", required=True,
                         help="Run trusted project tests with your user privileges")
-    parser.add_argument("--offline", action="store_true", help="Skip Ollama. Use local JSON for no network.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--team", action="store_true", help="Plan, propose and review with local Ollama")
+    mode.add_argument("--offline", action="store_true", help="Skip Ollama. Use local JSON for no network.")
     parser.add_argument("--generate-for", help="Approved pure module.function for literal regression inputs")
     parser.add_argument("--memory", type=Path, default=Path.home() / ".repopilot" / "failed")
     parser.add_argument("--retries", type=int, default=3)
@@ -392,7 +424,7 @@ def main():
             if args.generate_for:
                 generated = install(base, issue, args.generate_for, None if args.offline else from_prose)
             report = solve(base, issue, args.memory, None if args.offline else propose,
-                           args.retries, args.budget, args.timeout, generated)
+                           args.retries, args.budget, args.timeout, generated, team=args.team)
         report["seconds"] = round(time.monotonic() - start, 2)
         publish(report, args.out)
     except (ValueError, SyntaxError, TypeError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:

@@ -139,7 +139,7 @@ def extra_validator(module):
     return verify
 
 
-def evaluate(case, out, model, retries=3, budget=12):
+def evaluate(case, out, model, retries=3, budget=12, team=False):
     number, module, title, example, control = case
     url = f"https://github.com/python/cpython/issues/{number}"
     issue = dict(title=title, body=f"assert {example}\nassert {control}", url=url)
@@ -156,7 +156,7 @@ def evaluate(case, out, model, retries=3, budget=12):
             generated = install(base, issue, "subject." + example.split("(")[0])
             report = solve(base, issue, Path(tmp)/"memory", model=model, timeout=2,
                            generated=generated, retries=retries, budget=budget,
-                           extra_check=extra_validator(module))
+                           extra_check=extra_validator(module), team=team)
             row["candidate"] = any("additional_checks" in a for a in report["attempts"])
             row["withheld"] = sum(a.get("phase") == "additional" for a in report["attempts"])
             report["seconds"] = round(time.monotonic() - start, 3)
@@ -174,6 +174,14 @@ def evaluate(case, out, model, retries=3, budget=12):
                 row["status"] = "invalid control or discovery"
             row["timeouts"] = sum("timed out" in a.get("error", "") for a in report["attempts"])
             row["model_error"] = report.get("model_error")
+            if team:
+                row["model"] = report["model"]
+                row["model_calls"] = report.get("model_calls", 0)
+                row["roles"] = [e["role"] for e in report["workflow"]]
+                row["model_trials"] = [dict(outcome=a["outcome"], phase=a.get("phase"),
+                                             multiline="\n" in str(a.get("expression", "")))
+                                       for a in report["attempts"] if a["origin"] == "ollama"]
+                row["review_rejections"] = sum(a.get("phase") == "review" for a in report["attempts"])
             row["seconds"] = report["seconds"]
             row["origin"] = report.get("solved_by")
             publish(report, out / str(number))
@@ -209,6 +217,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--ollama", action="store_true")
+    parser.add_argument("--team", action="store_true", help="Use local Ollama planning and review")
     parser.add_argument("--issue", action="append", type=int, choices=[c[0] for c in CASES],
                         help="Repeat to select a subset of reports")
     parser.add_argument("--retries", type=int, default=3)
@@ -217,11 +226,14 @@ if __name__ == "__main__":
     if args.retries < 0 or args.budget < 1:
         parser.error("Use nonnegative retries and a positive budget")
     args.out.mkdir(parents=True, exist_ok=False)
+    mode = "Ollama team + search" if args.team else "Ollama + search" if args.ollama else "offline"
     rows = []
     selected = [c for c in CASES if not args.issue or c[0] in args.issue]
     for i, case in enumerate(selected, 1):
         print(f"[{i}/{len(selected)}] Testing #{case[0]} · {case[2]}", flush=True)
-        row = evaluate(case, args.out, propose if args.ollama else None, args.retries, args.budget)
-        print(row["number"], row["status"], row.get("error", ""), flush=True)
+        row = evaluate(case, args.out, propose if args.ollama or args.team else None, args.retries, args.budget, args.team)
+        if row.get("model_error"):
+            print("Local model error:", row["model_error"], flush=True)
+        print(row["number"], row["status"], row.get("origin") or row.get("error", ""), flush=True)
         rows.append(row)
-        render(args.out, rows, "Ollama + search" if args.ollama else "offline")
+        render(args.out, rows, mode)

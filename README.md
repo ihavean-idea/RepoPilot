@@ -91,6 +91,32 @@ trusted project code with normal user permissions. Generation stops when no
 valid example is available. The agent withholds patches when the new tests
 already pass or fail to reach the selected module.
 
+## Local team mode
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --team --issue 158753 --issue 117338 --retries 2 --out team-01
+    open team-01/index.html
+
+For a trusted checkout use the same flag on the repository agent.
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 repo_agent.py examples/snapshot examples/symptoms.json --trusted-local --team --retries 2 --out team-demo
+
+The planner selects a likely site and a behavior to preserve. The coder receives
+that plan, the allowed syntax and feedback from prior attempts. The reviewer
+gets the actual diff, issue, failing tests and relevant function in a separate
+request without the coder's rationale. A rejected edit is skipped for the rest
+of the run, including identical fallback patches. Only valid, new model
+proposals reach review. Approval sends the patch to the deterministic executor,
+which runs focused tests, regression tests and any benchmark controls. Search
+candidates go through the same execution checks without model review.
+
+The three model roles share one local Ollama model. The executor uses Python.
+At two retries each reproducible issue has at most five repair inference calls
+(one plan, two drafts and two reviews). Optional prose test generation is a
+separate call. Team mode can take longer than single-model mode. See each
+issue's workflow in index.html or results.json. Inspect model_error and origin
+in summary.json, since search can still pass after an Ollama failure. The same
+model can repeat mistakes across roles. Review does not guarantee correctness.
+
 ## Quick check with two cases
 
     REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --ollama --issue 158753 --issue 117338 --retries 2 --out quick-01
