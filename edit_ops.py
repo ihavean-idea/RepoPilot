@@ -19,6 +19,11 @@ def filter_assignment(stmt):
             and not any(isinstance(n, (ast.Call, ast.Attribute)) for n in ast.walk(lhs)))
 
 
+SWAPS = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn,
+         ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is,
+         ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
+
+
 def operations(site):
     if site.get("filter_assignment"):
         return [JOIN_BOUNDARY, REMOVE_FILTER] if site.get("boundary") else [REMOVE_FILTER]
@@ -30,8 +35,21 @@ def operations(site):
     if any(isinstance(x, (ast.Call, ast.NamedExpr, ast.Lambda, ast.comprehension,
                           ast.Await, ast.Yield, ast.YieldFrom)) for x in ast.walk(node)):
         return []
-    if isinstance(node, ast.BoolOp) and len(node.values) == 2:
-        return [ast.unparse(v) for v in node.values]
+    if isinstance(node, ast.BoolOp):
+        edits = []
+        # Preserve the other predicates and the order of short-circuit evaluation.
+        for child in node.values:
+            if not isinstance(child, ast.Compare) or len(child.ops) != 1:
+                continue
+            original = child.ops[0]
+            swap = SWAPS.get(type(original))
+            if swap:
+                child.ops[0] = swap()
+                edits.append(ast.unparse(node))
+                child.ops[0] = original
+        if len(node.values) == 2:
+            edits.extend(ast.unparse(v) for v in node.values)
+        return edits
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
         return [ast.unparse(node.operand)]
     if isinstance(node, ast.IfExp):
@@ -39,10 +57,7 @@ def operations(site):
     if isinstance(node, ast.Tuple) and len(node.elts) == 2 and site.get("block"):
         return [ast.unparse(ast.Tuple(elts=node.elts[::-1], ctx=ast.Load()))]
     if isinstance(node, ast.Compare) and len(node.ops) == 1:
-        swaps = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn,
-                 ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is,
-                 ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
-        swap = swaps.get(type(node.ops[0]))
+        swap = SWAPS.get(type(node.ops[0]))
         if swap:
             node.ops[0] = swap()
             return [ast.unparse(node)]
