@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" role="img" aria-labelledby="title desc">
+<title id="title">AI mode before and after constrained edit selection</title>
+<desc id="desc">Proposals reaching tests increased from zero of 26 to 22 of 24. Total runtime went from 673 seconds to 344 seconds across 20 cases.</desc>
+<rect width="960" height="346" rx="21" fill="#112e27"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f7fbf7">
+<text x="36" y="44" font-size="17" fill="#bef57e" letter-spacing="2">AI MODE   /   20 CPYTHON EXAMPLES</text>
+<path d="M36 66H924M480 90V270M36 285H924" stroke="#44605a"/>
+<g font-size="22" font-weight="bold"><text x="36" y="110">Proposals reaching tests</text><text x="514" y="110">Total runtime</text></g>
+<g font-size="17" fill="#c3d4cc">
+<text x="36" y="154">Before</text><text x="36" y="222">After</text>
+<text x="514" y="154">Before</text><text x="514" y="222">After</text></g>
+<g font-size="19" text-anchor="end" font-weight="bold">
+<text x="441" y="154">0 / 26</text><text x="441" y="222" fill="#bef57e">22 / 24</text>
+<text x="924" y="154">673 s</text><text x="924" y="222" fill="#bef57e">344 s</text></g>
+<g fill="#305048">
+<rect x="36" y="166" width="405" height="17" rx="5"/><rect x="36" y="234" width="405" height="17" rx="5"/>
+<rect x="514" y="234" width="410" height="17" rx="5"/></g>
+<rect x="514" y="166" width="410" height="17" rx="5" fill="#a1bdb2"/>
+<g fill="#bef57e"><rect x="36" y="234" width="371.25" height="17" rx="5"/><rect x="514" y="234" width="209.87" height="17" rx="5"/></g>
+<text x="36" y="321" fill="#d1dfd9" font-size="17">Qwen2.5-Coder 7B   ·   Python 3.13.7   ·   macOS   ·   One run per version</text>
+</g></svg>
