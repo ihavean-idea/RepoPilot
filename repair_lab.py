@@ -7,6 +7,7 @@ import html
 import json
 import math
 from pathlib import Path
+from itertools import combinations, islice
 import subprocess
 import sys
 
@@ -118,6 +119,32 @@ def verify(task, edit):
     return json.loads(run.stdout)
 
 
+def guard_edits(target):
+    """Try equality guards between distinct reads of the same sequence."""
+    tree = ast.parse(target, mode="eval")
+    if not isinstance(tree.body, ast.Compare):
+        return
+    reads = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Subscript):
+            reads.setdefault(ast.unparse(node.value), {})[ast.unparse(node)] = None
+    for operands in reads.values():
+        for left, right in combinations(operands, 2):
+            for operator in ("==", "!="):
+                for join in ("and", "or"):
+                    yield f"{left} {operator} {right} {join} ({target})"
+
+
+def proposals(task, propose, report):
+    _, _, target, requirement, _ = TASKS[task]
+    for _ in range(3):
+        yield "ollama", propose(dict(source=original_source(task), replace=target,
+                                     requirement=requirement, baseline=report["baseline"],
+                                     attempts=report["attempts"]))
+    for edit in islice(guard_edits(target), 12):
+        yield "guard_search", edit
+
+
 def repair(task, propose):
     title, path, target, requirement, _ = TASKS[task]
     baseline = verify(task, None)
@@ -125,10 +152,7 @@ def repair(task, propose):
         raise RuntimeError("Expected a failing baseline")
     report = dict(title=title, issue=task, baseline=baseline, attempts=[], status="unresolved")
     seen = set()
-    for _ in range(3):
-        edit = propose(dict(source=original_source(task), replace=target,
-                            requirement=requirement, baseline=baseline,
-                            attempts=report["attempts"]))
+    for origin, edit in proposals(task, propose, report):
         if not isinstance(edit, str):
             edit = ""
         try:
@@ -142,9 +166,10 @@ def repair(task, propose):
             outcome = {"error": str(exc)}
         except subprocess.TimeoutExpired:
             outcome = {"error": "Time limit exceeded"}
-        report["attempts"].append(dict(expression=edit, result=outcome))
+        report["attempts"].append(dict(origin=origin, expression=edit, result=outcome))
         if outcome.get("total") == baseline["total"] and outcome.get("failures") == 0:
             report["status"] = "passed"
+            report["solved_by"] = origin
             report["patch"] = "".join(difflib.unified_diff(
                 original_source(task).splitlines(True), build(task, edit).splitlines(True),
                 fromfile="a/" + path, tofile="b/" + path))
@@ -169,7 +194,7 @@ def dashboard(reports, model):
     sections = []
     for report in reports:
         rows = [("Original", report["baseline"])]
-        rows.extend((item["expression"], item["result"]) for item in report["attempts"])
+        rows.extend((item["origin"] + " · " + item["expression"], item["result"]) for item in report["attempts"])
         section = f'<section><h2>{html.escape(report["title"])}</h2>'
         section += f'<a href="https://github.com/sktime/sktime/issues/{report["issue"]}">Issue #{report["issue"]}</a>'
         for label, result in rows:

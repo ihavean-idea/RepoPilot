@@ -90,3 +90,10 @@ small Python expression grammar, checks the snapshot digest and runs in a
 separate interpreter with a ten-second timeout. This is not an OS sandbox
 for untrusted repositories. The unit tests use scripted proposals to exercise
 feedback and rejection. Report live model results separately.
+
+When three model proposals fail, RepoPilot examines the original comparison
+for distinct reads of the same sequence. It combines equality or inequality
+guards with the existing comparison and checks up to twelve alternatives.
+This fallback only applies to compatible comparisons. Use each attempt's
+`origin` and the final `solved_by` field to distinguish model proposals from
+deterministic guard search. Report their success rates separately.

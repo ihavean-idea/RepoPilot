@@ -47,3 +47,12 @@ class RepairLabTests(unittest.TestCase):
         self.assertEqual(first["result"]["failures"], 779)
         self.assertIn("Repeated edit", duplicate["result"]["error"])
         self.assertEqual(last["result"]["failures"], 0)
+
+    def test_stalled_model_invokes_labeled_guard_search(self):
+        from repair_lab import guard_edits
+        self.assertIn("x[k] == x[k + 1] or (x[k] < x[k+1])",
+                      list(guard_edits("x[k] < x[k+1]")))
+        report = repair("12377", lambda data: CONDITION)
+        self.assertEqual(report["solved_by"], "guard_search")
+        self.assertEqual(report["attempts"][-1]["result"]["failures"], 0)
+        self.assertIn("guard_search", dashboard([report], "test"))
