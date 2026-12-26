@@ -34,6 +34,11 @@ class ExplanationTests(unittest.TestCase):
             result = explain_failure(source, observations)
             self.assertEqual(result["status"], "rejected")
             self.assertNotIn("rendered", result)
+            self.assertEqual(len(result["history"][0]["missing"]), 9)
+            self.assertEqual(result["history"][0]["incorrect"], [])
+            schema = ask.call_args.kwargs["schema"]
+            self.assertEqual(set(schema["required"]), set(schema["properties"]))
+            self.assertEqual(schema["properties"]["advances"]["type"], "boolean")
             self.assertEqual(ask.call_count, 2)
             self.assertNotIn("3.1", ask.call_args.args[1]["source"])
         correct = dict(query=9, reference=[1, 1, 9], returned=1, distances=[8, 8],
@@ -43,3 +48,5 @@ class ExplanationTests(unittest.TestCase):
             result = explain_failure(source, observations)
             self.assertEqual(result["status"], "matched")
             self.assertEqual(result["attempts"], 2)
+            self.assertEqual(result["history"][0]["incorrect"], ["advances"])
+            self.assertEqual(result["history"][1]["predictions"], correct)

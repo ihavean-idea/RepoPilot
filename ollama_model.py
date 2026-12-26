@@ -48,15 +48,27 @@ whether j advances on that comparison. Use the last query of the first edit's
 failure for tie_query, tie_expected and tie_returned. Include no prose."""
     data = {"source": ast.unparse(function), "failure": failure,
             "control": original["control"], "first_edit_failure": tie}
+    properties = {name: {"type": "integer"} for name in expected}
+    properties["advances"] = {"type": "boolean"}
+    for name in ("reference", "distances"):
+        properties[name] = {"type": "array", "items": {"type": "integer"}}
+    schema = {"type": "object", "properties": properties,
+              "required": list(expected), "additionalProperties": False}
+    history = []
     for attempt in range(2):
-        answer = request_json(instructions, data)
+        answer = request_json(instructions, data, schema=schema)
         errors = [key for key, value in expected.items()
                   if json.dumps(answer.get(key)) != json.dumps(value)]
+        history.append({
+            "predictions": {k: answer[k] for k in expected if k in answer},
+            "missing": [k for k in errors if k not in answer],
+            "incorrect": [k for k in errors if k in answer],
+        })
         if not errors:
             return {
                 "status": "matched",
                 "attempts": attempt + 1,
-                "facts": expected,
+                "facts": expected, "history": history,
                 "rendered": (
                     f"For {query} in {reference}, the pointer stops because "
                     f"{distances[1]} < {distances[0]} is false. The function returns "
@@ -68,10 +80,11 @@ failure for tie_query, tie_expected and tie_returned. Include no prose."""
             }
         data["retry"] = {"previous": {k: answer.get(k) for k in expected},
                          "recompute": errors}
-    return {"status": "rejected", "attempts": 2, "mismatched_fields": errors}
+    return {"status": "rejected", "attempts": 2, "mismatched_fields": errors,
+            "history": history}
 
 
-def request_json(instructions, data):
+def request_json(instructions, data, *, schema=None):
     payload = {
         "model": MODEL, "stream": False, "format": "json",
         "messages": [
@@ -79,6 +92,9 @@ def request_json(instructions, data):
             {"role": "user", "content": json.dumps(data)},
         ],
     }
+    if schema is not None:
+        payload["format"] = schema
+        payload["options"] = {"temperature": 0}
     connection = HTTPConnection("127.0.0.1", 11434, timeout=180)
     try:
         connection.request("POST", "/api/chat", body=json.dumps(payload).encode(),

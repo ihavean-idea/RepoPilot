@@ -42,7 +42,7 @@ The verifier emits a unified diff only for a passing edit. Source stays untouche
 The diagnosis field is a deterministic description of the observed comparison.
 The optional model_explanation checks nine structured predictions from Ollama
 against this fixture. One retry is allowed. Matched predictions are rendered
-using a fixed template. A rejected response lists only the mismatched fields. The repair strategies
+using a fixed template. Each attempt records predicted values, missing fields and incorrect fields. The repair strategies
 are specific to this fixture. The subprocess is for isolation of interpreter
 state only. Arbitrary project code and model-generated edits are outside this demo.
 
