@@ -5,8 +5,12 @@ failure traces, issue text, optional local Ollama proposals and constrained sear
 
 ## Compare repair modes
 
-[Measured baseline and limitations](benchmarks/COMPARISON.md) ·
+[Before-and-after results and limitations](benchmarks/COMPARISON.md) ·
 [Per-issue data](benchmarks/comparison-search-3.12.16.json)
+
+On a 20-case CPython development benchmark, constrained edit selection brought
+22 of 24 AI-mode proposals to execution, up from 0 of 26. All three modes
+passed the same two of 13 reproduced cases. Both involve URL joining.
 
 For a short model check, add `--mode ai --issue 84774 --issue 51860` to the command below.
 Use a fresh output folder after changing versions.

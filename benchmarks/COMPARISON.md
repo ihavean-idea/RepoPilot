@@ -2,7 +2,33 @@
 
 [Recorded search run](comparison-search-3.12.16.json) · [Case definitions](../comparison_cases.py)
 
-## Constrained edits · development replay
+## Updated macOS comparison · Python 3.13.7
+
+[Updated audit](constrained-macos-3.13.7.json) · [Original audit](comparison-macos-3.13.7.json) · [Runner revision](https://github.com/ihavean-idea/RepoPilot/commit/71e6a474a000d29eaff009d87febc7c5a2fde3f8)
+
+All three modes reproduced the same 13 of 20 expectations as the original
+Mac run. The other seven already passed. Python, source module hashes and
+the local Qwen2.5-Coder 7B model digest matched across runs.
+
+| Mode | Passing cases before → after | Model proposals reaching tests before → after | Total case seconds before → after |
+| --- | --- | --- | --- |
+| Search | 0 → 2 | — | 12.258 → 22.164 |
+| AI without automatic fallback | 0 → 2 | 0/26 → 22/24 | 672.983 → 344.473 |
+| Hybrid | 0 → 2 | 0/26 → 22/24 | 673.466 → 347.891 |
+
+The model selected built-in edits for both passing cases, [#84774](https://github.com/python/cpython/issues/84774)
+and [#158767](https://github.com/python/cpython/issues/158767). Both concern repeated
+slashes in URL joining. The search rule was developed using these cases.
+Search alone passed the same two examples faster. No model-written edit passed.
+
+In each model mode, 10 of 11 retries changed location. Of the 22 proposals
+that ran, 17 failed the focused test, two failed regression checks and one
+failed additional checks (#51860). The two remaining proposals passed.
+Validation rejected two unsupported calls per mode. The modes share examples,
+so their counts should not be treated as independent samples. Timing reflects
+one run per version with different proposal policies and call counts.
+
+## Constrained edits · Linux development replay
 
 [Updated Linux run](constrained-search-3.12.16.json) · Python 3.12.16
 
