@@ -90,7 +90,7 @@ class Workspace:
                 emit("Snapshot", "Copying trusted project into a temporary directory")
                 snapshot(self.root, base)
                 report = solve(base, issue, self.home / "memory", propose if mode == "team" else None,
-                               retries=2, team=mode == "team")
+                               retries=2, team=mode == "team", audit_veto=True)
             emit("Finished", report["status"])
             report.update(seconds=round(time.monotonic()-start, 2), date=int(time.time()),
                           events=self.state()["job"]["events"])

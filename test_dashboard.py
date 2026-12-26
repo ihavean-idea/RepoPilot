@@ -62,3 +62,31 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("Baseline", [e["stage"] for e in report["events"]])
         history = Workspace(DEMO, "sktime/sktime", self.home).history
         self.assertEqual(history[0]["id"], key)
+
+    def test_team_veto_of_independent_search_result(self):
+        from unittest.mock import patch
+
+        def reply(prompt, data, schema):
+            if "choices" in data:
+                choice = next(c for c in data["choices"]
+                              if " == " in c["replacement"] and " or " in c["replacement"])
+                return dict(choice=choice["id"], reason="Move past duplicates")
+            if "diff" in data:
+                return dict(approve=False, feedback="Check ties")
+            return dict(site=1, diagnosis="Repeated positions", preserve="Ties")
+
+        app = self.server.workspace
+        app.job = dict(events=[])
+        with patch("repair_team.request_json", side_effect=reply), patch(
+                "dashboard.propose", return_value=dict(site=1, expression="import os")):
+            app.run("trial", SAMPLE, "team")
+        folder = self.home / "trial"
+        result = json.loads((folder / "results.json").read_text())
+        self.assertEqual(result["status"], "needs review")
+        self.assertEqual(result["review_reason"], "Check ties")
+        self.assertIn("@@", result["review_patch"])
+        self.assertEqual([a["outcome"] for a in result["attempts"]],
+                         ["rejected", "rejected", "failed", "needs review"])
+        self.assertNotIn("solved_by", result)
+        self.assertNotIn("patch", result)
+        self.assertFalse((folder / "candidate.patch").exists())

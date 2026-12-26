@@ -55,6 +55,8 @@ function timeline(events,live=false){
 function report(r,label){
  current=r;
  const ok=r.status==='passed',available=ok&&typeof r.patch==='string'&&r.patch.length>0;
+ const disputed=r.status==='needs review'&&typeof r.review_patch==='string';
+ const patch=disputed?r.review_patch:r.patch;
  const events=r.events||r.workflow?.map(e=>({stage:e.role,message:e.error||e.result?.outcome||'Completed',seconds:e.seconds}))||[];
  const failures=Object.keys(r.baseline?.failures||{}).length;
  const head='<div class="row heading"><div><div class="kicker">'+esc(label)+'</div><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><h2>'+esc(r.issue?.url==='https://github.com/sktime/sktime/issues/12377'?'Closest event with duplicate positions':r.issue.title)+'</h2>'+tag(ok?'Tests passed':r.status,ok?'':'warn')+'</div></div><div class="actions"><button id="json">'+dl+'Report JSON</button>'+(available?'<button id="patch">'+dl+'Download patch</button>':'')+'</div></div>';
@@ -63,18 +65,19 @@ function report(r,label){
  '<div class="grid"><aside><div class="panel"><div class="panelhead"><h3>Run activity</h3><span class="tiny">'+events.length+' events</span></div>'+
  (events.length?timeline(events):'<p class="pad">No event trace in this report.</p>')+'</div></aside><div>'+
  '<div class="panel"><div class="metrics">'+metrics.map(([k,v])=>'<div class="metric"><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div></div>'+
- '<div class="panel"><div class="panelhead"><h3>Patch review</h3>'+(available?'<button class="switch" id="toggle">Unified diff</button>':'')+'</div>'+
- (available?diff(r.patch):'<div class="empty"><h3>No passing patch</h3><p class="sub">'+esc(r.status)+'</p></div>')+'</div>'+
+ '<div class="panel"><div class="panelhead"><h3>Patch review</h3>'+(available||disputed?'<button class="switch" id="toggle">Unified diff</button>':'')+'</div>'+
+ (disputed?'<div class="warning">Search independently found the same edit. Local tests passed, but the reviewer objected. Review before use. '+esc(r.review_reason)+'</div>':'')+
+ (available||disputed?diff(patch):'<div class="empty"><h3>No passing patch</h3><p class="sub">'+esc(r.status)+'</p></div>')+'</div>'+
  '<div class="panel"><div class="panelhead"><h3>Investigation details</h3><span class="tiny">'+esc(r.model)+'</span></div>'+
  details('Issue description',r.issue.body)+details('Test baseline',r.baseline)+details('Ranked functions',r.ranked||[])+
  (r.workflow?details('Agent decisions',r.workflow):'')+
  r.attempts.map((a,i)=>details('Attempt '+(i+1)+' · '+source(a.origin),a,tag(a.outcome,a.outcome==='passed'?'':'neutral'))).join('')+
  (r.additional_checks?details('Additional checks',r.additional_checks):'')+'</div></div></div>';
  $('json').onclick=()=>save('results.json',r);
- if(available){
-  $('patch').onclick=()=>save('candidate.patch',r.patch);
+ if(available||disputed){
+  if(available)$('patch').onclick=()=>save('candidate.patch',patch);
   const split=$('code').innerHTML;let unified=false;
-  $('toggle').onclick=()=>{unified=!unified;$('code').innerHTML=unified?pretty(r.patch):split;$('toggle').textContent=unified?'Side by side':'Unified diff'};
+  $('toggle').onclick=()=>{unified=!unified;$('code').innerHTML=unified?pretty(patch):split;$('toggle').textContent=unified?'Side by side':'Unified diff'};
  }
 }
 function analytics(){

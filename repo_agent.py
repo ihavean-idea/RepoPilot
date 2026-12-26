@@ -300,7 +300,7 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
     return result
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False):
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False):
     report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
     roles = RepairTeam(model, report) if team and model else None
     emit("Baseline", "Discovering tests and tracing function calls")
@@ -347,6 +347,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                    functions={h["key"]: index.symbols[h["key"]][2][:2800] for h in report["ranked"]},
                    previous=[{k: v for k, v in a.items() if k != "additional_checks"} for a in list(previous.values())[-5:]])
     seen = set()
+    vetoes = {}
     fallback = iter(search(options))
     calls = 0
     while len(report["attempts"]) < budget:
@@ -407,6 +408,20 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
             before, after = apply(base, site, edit)
             key = sha256(path.encode() + b"\0" + after).hexdigest()
             if key in seen or key in previous:
+                if audit_veto and attempt["origin"] == "search" and key in vetoes:
+                    # Only audit independently generated, validated search edits.
+                    # The review decision still blocks normal patch publication.
+                    rejected = vetoes.pop(key)
+                    emit("Review", "Search matched a rejected edit. Checking it against tests")
+                    result = roles.call("executor", execute, base, (path, after), baseline,
+                                        timeout, extra_check, report, attempt)
+                    attempt.update(result, review_conflict=rejected["error"])
+                    if result["outcome"] == "passed":
+                        attempt["outcome"] = "needs review"
+                        report.update(status="needs review", review_patch=unified(path, before, after),
+                                      review_reason=rejected["error"])
+                        break
+                    continue
                 attempt.update(outcome="skipped", error="Previously tried patch")
                 continue
             seen.add(key)
@@ -426,6 +441,8 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                 if (not decision["approve"] and
                         attempt.get("objection_test", {}).get("status") != "not_reproduced"):
                     attempt.update(outcome="rejected", phase="review", error=decision["feedback"])
+                    if not generated and not extra_check:
+                        vetoes[key] = attempt
                     continue
             attempt["phase"] = "execution"
             args = (base, (path, after), baseline, timeout, extra_check, report, attempt)
@@ -474,6 +491,9 @@ b{color:#03685d}</style><h1>RepoPilot · Investigation</h1>"""
             page += f"<details><summary>{label}</summary><pre>{show(report[key])}</pre></details>"
     for i, attempt in enumerate(report["attempts"], 1):
         page += f"<details><summary>{i} · {attempt['origin']} · {attempt['outcome']}</summary><pre>{show(attempt)}</pre></details>"
+    if "review_patch" in report:
+        page += ("<h2>Tests passed · human review required</h2><p>" +
+                 escape(report["review_reason"]) + "</p><pre>" + escape(report["review_patch"]) + "</pre>")
     if "patch" in report:
         (out / "candidate.patch").write_bytes(report["patch"].encode())
         page += "<h2>Review candidate</h2><pre>" + escape(report["patch"]) + "</pre>"

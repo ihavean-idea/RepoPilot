@@ -14,6 +14,10 @@ The initial example is a recorded run. Switch to **Ollama team** for a new
 investigation with a locally installed model (default `qwen2.5-coder:7b`,
 override with `REPOPILOT_MODEL`). Follow the activity log, compare the two
 versions and download the JSON report or a passing candidate patch.
+In the dashboard, if independent search rediscovers a reviewer-rejected
+edit, RepoPilot tests it once. A passing disputed diff is shown as **needs
+review** with the objection. It earns no repair credit or patch download.
+CLI and benchmark review rules remain unchanged.
 Passing means the recorded checks succeeded. Review the diff before applying it.
 
 **Benchmarks** displays a recorded CPython benchmark. **Import JSON** opens
