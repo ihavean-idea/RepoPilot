@@ -91,6 +91,21 @@ trusted project code with normal user permissions. Generation stops when no
 valid example is available. The agent withholds patches when the new tests
 already pass or fail to reach the selected module.
 
+## Compare local models
+
+The default remains `qwen2.5-coder:3b`. For a short comparison use the same
+Python environment and repair budget for both models. The new model is optional.
+RepoPilot uses only the local Ollama chat endpoint and disables thinking for
+Qwen3.5 here to keep structured responses short.
+
+    ollama pull qwen3.5:9b
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --team --issue 158753 --retries 2 --out median-7b
+    REPOPILOT_MODEL=qwen3.5:9b python3 benchmark.py --team --issue 158753 --retries 2 --out median-9b
+
+Compare each summary's model_trials, origin, model_error, model_calls and
+seconds. A search-only success supplies no evidence that one model is better.
+This case tests a known bug. Evaluate other cases before generalizing.
+
 ## Local team mode
 
     REPOPILOT_MODEL=qwen2.5-coder:7b python3 benchmark.py --team --issue 158753 --issue 117338 --retries 2 --out team-01
@@ -103,11 +118,21 @@ For a trusted checkout use the same flag on the repository agent.
 The planner selects a likely site and a behavior to preserve. The coder receives
 that plan, the allowed syntax and feedback from prior attempts. The reviewer
 gets the actual diff, issue, failing tests and relevant function in a separate
-request without the coder's rationale. A rejected edit is skipped for the rest
+request without the coder's rationale. An edit that remains rejected is skipped for the rest
 of the run, including identical fallback patches. Only valid, new model
 proposals reach review. Approval sends the patch to the deterministic executor,
 which runs focused tests, regression tests and any benchmark controls. Search
 candidates go through the same execution checks without model review.
+
+Benchmarks and runs using `--generate-for` support testing a reviewer's
+regression objection. The reviewer may give a literal assertion for the approved
+function. The executor tests it first on the original and then on the candidate
+in separate copies. An original pass followed by a candidate failure confirms
+the objection. If both pass, the candidate must still pass all normal checks.
+A failed original, invalid probe or timeout leaves the rejection in place.
+Other objections such as hardcoded answers do not require a probe. Look for
+`objection_test` in the attempt or benchmark trial. Probes use the trusted local
+test runner and do not require another model call.
 
 When a proposed edit fails local validation, the next coder call can choose
 among locally compiled alternatives or abstain. Compilation checks syntax only.
@@ -232,7 +257,7 @@ on the same trace, optionally run:
     ollama pull qwen2.5-coder:7b
     REPOPILOT_MODEL=qwen2.5-coder:7b python3 repair_demo.py --trace repair-trace.json --explain
 
-The default is qwen2.5-coder:3b. Both options use the local Ollama server.
+The default is qwen2.5-coder:3b. All supported models use the local Ollama server.
 
 ## Generate candidate repairs with local Ollama
 

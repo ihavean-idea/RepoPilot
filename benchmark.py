@@ -175,9 +175,9 @@ def evaluate(case, out, model, retries=3, budget=12, team=False):
             row["timeouts"] = sum("timed out" in a.get("error", "") for a in report["attempts"])
             row["model_error"] = report.get("model_error")
             if model:
+                row["model"] = report["model"]
                 row["model_trials"] = model_trials(report)
             if team:
-                row["model"] = report["model"]
                 row["model_calls"] = report.get("model_calls", 0)
                 row["roles"] = [e["role"] for e in report["workflow"]]
                 row["review_rejections"] = sum(a.get("phase") == "review" for a in report["attempts"])
@@ -196,6 +196,8 @@ def model_trials(report):
             continue
         trial = {key: attempt.get(key) for key in
                  ("origin", "site", "location", "phase", "outcome", "error")}
+        if "objection_test" in attempt:
+            trial["objection_test"] = attempt["objection_test"]["status"]
         trial["multiline"] = "\n" in str(attempt.get("expression", ""))
         trials.append(trial)
     return trials

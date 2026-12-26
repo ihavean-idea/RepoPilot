@@ -259,6 +259,34 @@ def check(base, change, baseline, timeout):
     return dict(outcome="passed", phase="regression", tests=len(run["tests"]))
 
 
+def probe_objection(base, change, generated, assertion, timeout):
+    """Check a proposed regression against both snapshots without changing the suite."""
+    if (len(assertion) > 2048 or len(assertion.splitlines()) != 1
+            or not assertion.startswith("assert ")):
+        return dict(status="invalid", error="Expected one literal assertion")
+    test = "test_repopilot_generated.Generated.test_case_0"
+    evidence = {}
+    try:
+        with TemporaryDirectory() as folder:
+            copy = Path(folder) / "probe"
+            shutil.copytree(base, copy)
+            (copy / generated["file"]).unlink()
+            install(copy, {"body": assertion}, generated["target"])
+            for label, patch in (("original", None), ("candidate", change)):
+                run = run_suite(copy, timeout, patch, [test], trace=True)
+                called = any(item.startswith(generated["module_path"] + ":")
+                             for item in run["coverage"].get(test, []))
+                if (run["tests"] != [test] or not called or run["skipped"] or run["expected"]):
+                    return dict(status="inconclusive", error="Test did not run cleanly")
+                evidence[label] = "passed" if run["ok"] else "failed"
+                if not run["ok"]:
+                    evidence["failure"] = run["failures"].get(test, "")[-500:]
+                    return dict(status="confirmed" if patch else "invalid_baseline", **evidence)
+            return dict(status="not_reproduced", **evidence)
+    except (ValueError, TypeError, SyntaxError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+        return dict(status="inconclusive", error=str(exc))
+
+
 def execute(base, change, baseline, timeout, extra_check, report, attempt):
     result = check(base, change, baseline, timeout)
     if result["outcome"] == "passed" and extra_check:
@@ -385,7 +413,12 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                     attempt.update(outcome="rejected", phase="review", error=str(exc))
                     continue
                 attempt["review"] = decision
-                if not decision["approve"]:
+                if decision.get("regression"):
+                    evidence = roles.call("executor", probe_objection, base, (path, after),
+                                          generated, decision["regression"], timeout)
+                    attempt["objection_test"] = evidence
+                if (not decision["approve"] and
+                        attempt.get("objection_test", {}).get("status") != "not_reproduced"):
                     attempt.update(outcome="rejected", phase="review", error=decision["feedback"])
                     continue
             attempt["phase"] = "execution"

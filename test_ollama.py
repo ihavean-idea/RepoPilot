@@ -26,3 +26,23 @@ class OllamaTests(unittest.TestCase):
         connect.return_value.getresponse.return_value.status = 404
         with self.assertRaisesRegex(RuntimeError, "ollama pull"):
             ollama_action({}, [])
+
+    @patch("ollama_model.MODEL", "qwen3.5:9b")
+    @patch("ollama_model.HTTPConnection")
+    def test_local_qwen35(self, connect):
+        conn = connect.return_value
+        response = io.BytesIO(b'{"message":{"content":"{}"}}')
+        response.status = 200
+        conn.getresponse.return_value = response
+        ollama_action({}, [])
+        body = json.loads(conn.request.call_args.kwargs["body"])
+        self.assertEqual(body["model"], "qwen3.5:9b")
+        self.assertFalse(body["think"])
+        connect.assert_called_once_with("127.0.0.1", 11434, timeout=180)
+
+    @patch("ollama_model.MODEL", "example:cloud")
+    @patch("ollama_model.HTTPConnection")
+    def test_no_cloud_inference(self, connect):
+        with self.assertRaises(ValueError):
+            ollama_action({}, [])
+        connect.assert_not_called()

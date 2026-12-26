@@ -118,8 +118,8 @@ for tie_expected and the last element of actual for tie_returned."""
 
 
 def request_json(instructions, data, *, schema=None):
-    if MODEL not in ("qwen2.5-coder:3b", "qwen2.5-coder:7b"):
-        raise ValueError("Choose qwen2.5-coder:3b or qwen2.5-coder:7b")
+    if MODEL not in ("qwen2.5-coder:3b", "qwen2.5-coder:7b", "qwen3.5:9b"):
+        raise ValueError("Choose qwen2.5-coder:3b, qwen2.5-coder:7b or qwen3.5:9b")
     payload = {
         "model": MODEL, "stream": False, "format": "json",
         "messages": [
@@ -127,6 +127,8 @@ def request_json(instructions, data, *, schema=None):
             {"role": "user", "content": json.dumps(data)},
         ],
     }
+    if MODEL == "qwen3.5:9b":
+        payload["think"] = False
     if schema is not None:
         payload["format"] = schema
         payload["options"] = {"temperature": 0}

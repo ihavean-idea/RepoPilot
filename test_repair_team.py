@@ -143,3 +143,39 @@ class Policy(unittest.TestCase):
             "    return age - minimum\n")
         report = self.team(retries=0, budget=1)
         self.assertEqual([s["line"] for s in report["sites"]], [4, 6])
+
+    def probe_trial(self, assertion, expression="age >= minimum"):
+        from regression import install
+        generated = install(self.base, {"body": "assert ok(18, 18) == True"}, "policy.ok")
+        with patch("repair_team.request_json", side_effect=[PLAN, dict(REJECT, regression=assertion)]):
+            result = self.team(model=lambda _: dict(site=0, expression=expression),
+                               generated=generated, budget=1)
+        self.assertEqual((self.base / generated["file"]).read_text(), generated["source"])
+        return result
+
+    def test_false_objection_still_requires_full_verification(self):
+        report = self.probe_trial("assert ok(17, 18) == False")
+        self.assertEqual(report["attempts"][0]["objection_test"]["status"], "not_reproduced")
+        self.assertEqual(report["attempts"][0]["phase"], "regression")
+        self.assertEqual(report["solved_by"], "ollama")
+        self.assertEqual(report["model_calls"], 3)
+
+    def test_valid_objection_blocks_edit(self):
+        report = self.probe_trial("assert ok(19, 18) == True", "age == minimum")
+        self.assertEqual(report["attempts"][0]["objection_test"]["status"], "confirmed")
+        self.assertNotIn("patch", report)
+
+    def test_bad_reference_is_not_regression_evidence(self):
+        report = self.probe_trial("assert ok(17, 18) == True")
+        self.assertEqual(report["attempts"][0]["objection_test"]["status"], "invalid_baseline")
+        self.assertNotIn("patch", report)
+
+    def test_no_other_functions_in_probe(self):
+        report = self.probe_trial("assert open('other') == 1")
+        self.assertEqual(report["attempts"][0]["objection_test"]["status"], "inconclusive")
+        self.assertNotIn("patch", report)
+
+    def test_false_objection_cannot_force_bad_patch(self):
+        report = self.probe_trial("assert ok(19, 18) == True", "age > minimum + 1 - 1")
+        self.assertEqual(report["attempts"][0]["phase"], "focused")
+        self.assertNotIn("patch", report)

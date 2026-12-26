@@ -75,11 +75,27 @@ class RepairTeam:
         data = dict(issue=context["issue"], failures=context["failures"],
                     function=context["functions"][site["key"]], site=site,
                     preserve=self.plan["preserve"], diff=diff)
-        response = self.call("reviewer", request_json, REVIEW, data,
-                             schema=schema(approve={"type": "boolean"}, feedback=TEXT))
+        fields = dict(approve={"type": "boolean"}, feedback=TEXT)
+        prompt = REVIEW
+        if "generated" in self.report:
+            data["test_function"] = self.report["generated"]["target"].rsplit(".", 1)[1]
+            fields["regression"] = TEXT
+            prompt += """
+For a rejection based solely on breaking previously correct behavior, give one
+regression assertion that should pass BEFORE and fail AFTER. Use only
+assert function_name(literal arguments) == expected_literal, with the exact
+test_function name. Check which branch the input reaches. A passing probe will
+send this candidate to the full tests. For other objections or approval
+return an empty regression string."""
+        response = self.call("reviewer", request_json, prompt, data, schema=schema(**fields))
         if type(response.get("approve")) is not bool:
             raise ValueError("Reviewer must return a boolean decision")
-        return dict(approve=response["approve"], feedback=require_text(response, "feedback"))
+        decision = dict(approve=response["approve"], feedback=require_text(response, "feedback"))
+        if "regression" in fields and not decision["approve"]:
+            assertion = response.get("regression")
+            if isinstance(assertion, str) and assertion.strip():
+                decision["regression"] = assertion.strip()
+        return decision
 
     def select(self, context, choices):
         """Choose among locally compiled edits. Never accept model-supplied code here."""
