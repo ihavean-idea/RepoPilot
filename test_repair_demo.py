@@ -36,15 +36,18 @@ class ExplanationTests(unittest.TestCase):
             self.assertNotIn("rendered", result)
             self.assertEqual(len(result["history"][0]["missing"]), 9)
             self.assertEqual(result["history"][0]["incorrect"], [])
-            schema = ask.call_args.kwargs["schema"]
+            original, tie = ask.call_args_list[:2]
+            self.assertNotIn("first_edit_failure", original.args[1])
+            self.assertNotIn("failure", tie.args[1])
+            schema = original.kwargs["schema"]
             self.assertEqual(set(schema["required"]), set(schema["properties"]))
             self.assertEqual(schema["properties"]["advances"]["type"], "boolean")
-            self.assertEqual(ask.call_count, 2)
-            self.assertNotIn("3.1", ask.call_args.args[1]["source"])
+            self.assertEqual(ask.call_count, 4)
+            self.assertNotIn("3.1", original.args[1]["source"])
         correct = dict(query=9, reference=[1, 1, 9], returned=1, distances=[8, 8],
                        advances=False, control_result=9, tie_query=1,
                        tie_expected=0, tie_returned=2)
-        with patch("ollama_model.request_json", side_effect=[dict(correct, advances=True), correct]):
+        with patch("ollama_model.request_json", side_effect=[dict(correct, advances=True), correct, correct]):
             result = explain_failure(source, observations)
             self.assertEqual(result["status"], "matched")
             self.assertEqual(result["attempts"], 2)

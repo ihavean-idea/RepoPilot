@@ -55,3 +55,12 @@ checks the saved read against the snapshot, reruns the verifier, then requests
 fresh predictions from Ollama. Without --explain, replay stays offline.
 During live localization an empty model search falls back to the issue text.
 The affected step records the fallback in the trace.
+
+The diagnosis uses separate requests for the original failure and tie regression.
+A retry only repeats the group with mismatched fields. To compare local models
+on the same trace, optionally run:
+
+    ollama pull qwen2.5-coder:7b
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 repair_demo.py --trace repair-trace.json --explain
+
+The default is qwen2.5-coder:3b. Both options use the local Ollama server.
