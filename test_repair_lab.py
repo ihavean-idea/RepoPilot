@@ -1,0 +1,35 @@
+import unittest
+from repair_lab import CONDITION, build, dashboard, repair, verify
+
+
+class RepairLabTests(unittest.TestCase):
+    def test_feedback_and_preservation_of_bounds(self):
+        def propose(data):
+            if not data["attempts"]:
+                return CONDITION.replace("<", "<=")
+            self.assertEqual(data["attempts"][0]["result"]["failures"], 565)
+            return "b[j] == b[j+1] or " + CONDITION
+
+        result = repair("12377", propose)
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["baseline"]["failures"], 1422)
+        self.assertIn("j + 1 < m and (", result["patch"])
+
+    def test_scalar_divisor(self):
+        result = repair("12416", lambda data: "max(n - 1, 1)")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["baseline"]["failures"], 1)
+        self.assertEqual(result["baseline"]["total"], 136)
+        self.assertIn("scalar_rmsle.py", result["patch"])
+
+    def test_rejected_syntax_and_budget(self):
+        result = repair("12416", lambda data: "<script>")
+        self.assertEqual(len(result["attempts"]), 3)
+        self.assertNotIn("patch", result)
+        self.assertNotIn("<script>", dashboard([result], "test"))
+
+    def test_reject_non_arithmetic_edits(self):
+        for edit in ("open('file')", "n.__class__", "2 ** 100", "b + b", "a[j:]"):
+            with self.assertRaises(ValueError):
+                build("12377", edit)
+        self.assertIn("error", verify("12377", "b[j+1+1]"))

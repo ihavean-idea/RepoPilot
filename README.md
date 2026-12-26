@@ -64,3 +64,29 @@ on the same trace, optionally run:
     REPOPILOT_MODEL=qwen2.5-coder:7b python3 repair_demo.py --trace repair-trace.json --explain
 
 The default is qwen2.5-coder:3b. Both options use the local Ollama server.
+
+## Generate candidate repairs with local Ollama
+
+    REPOPILOT_MODEL=qwen2.5-coder:7b python3 repair_lab.py --out run-01
+    open run-01/index.html
+
+Choose a fresh output directory for each run. Expand attempts in the offline
+HTML report to inspect failing inputs and expected values. results.json records
+the model, failures, candidate expressions and any passing diffs. The source
+checkout stays untouched.
+
+The task definitions supply the edit location. Ollama generates a replacement
+expression with up to three attempts. The verifier computes expected values
+in Python and returns a counterexample or error for the next attempt.
+
+* [sktime #12377](https://github.com/sktime/sktime/issues/12377) uses the
+  pinned nearest-event helper with 3,767 inputs. The bounds guard stays fixed.
+* [sktime #12416](https://github.com/sktime/sktime/issues/12416) uses a reduced
+  scalar RMSLE example with 136 checks. The reported diff applies to this
+  example only. DataFrame behavior and weighting are outside its scope.
+
+Only the two bundled tasks are supported. The worker restricts edits to a
+small Python expression grammar, checks the snapshot digest and runs in a
+separate interpreter with a ten-second timeout. This is not an OS sandbox
+for untrusted repositories. The unit tests use scripted proposals to exercise
+feedback and rejection. Report live model results separately.
