@@ -2,7 +2,7 @@
 
 **A local Python repair agent that tests its own patches.** Give RepoPilot a bug report and a trusted checkout. It traces failing tests, ranks the code they reach, and tries small edits in temporary copies. You get a diff to review and a record of why other attempts failed.
 
-**[Open the live demo](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site)** · [Try a fix](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#lab) · [Explore 20 cases](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#bench)
+**[Open the live demo](https://repopilot-aii.vercel.app)** · [Try a fix](https://repopilot-aii.vercel.app/#lab) · [Explore 20 cases](https://repopilot-aii.vercel.app/#bench)
 
 [Quick start](#local-dashboard) · [Architecture](#how-a-repair-works) · [Benchmark results](#benchmark-results) · [User guide](docs/guide.md)
 
@@ -26,7 +26,7 @@ To try the planner, coder and reviewer roles, start Ollama locally, run `ollama 
 
 ## Repair replay
 
-[Replay the passing patch](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#replay/84774/1) or [inspect the withheld edit](https://repopilot-ranveer-hajari.prettypoppy31.chatgpt.site/#replay/51860/4). The public demo uses recorded examples and a browser-based exercise. Running the Python agent requires a local checkout.
+[Replay the passing patch](https://repopilot-aii.vercel.app/#replay/84774/1) or [inspect the withheld edit](https://repopilot-aii.vercel.app/#replay/51860/4). Both replays work without installing anything. In the [browser workspace](https://repopilot-aii.vercel.app/#workspace), you can inspect a patch and run Python checks on the bundled example. The [model comparison](https://repopilot-aii.vercel.app/#bench) uses Ollama on your computer. Each model gets up to three attempts on the same cases, with repair history and rule-based fallbacks disabled. Use the local dashboard to investigate a trusted checkout.
 
 The screenshot shows a recorded walkthrough of [CPython #84774](https://github.com/python/cpython/issues/84774). Joining a base URL with `this//double/path` loses the empty segment between the slashes.
 
