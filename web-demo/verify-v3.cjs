@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
  dom.window.fetch=async()=>{calls++;throw Error('No inference expected')};
  el('protocolPick').value='offline';el('protocolPick').onchange();el('suitePick').value='all';el('allowCompare').checked=true;
  await el('startCompare').onclick();
- const records=JSON.parse(dom.window.localStorage.getItem('rp.comparison.offline.v2'));
+ const records=JSON.parse(dom.window.localStorage.getItem('rp.comparison.offline.v5'));
  assert.equal(calls,0);assert.equal(records.length,20);
  const passed=records.filter(r=>r.status==='passed');
  console.log('Offline',el('caseCount').textContent,passed.map(r=>r.id),records.reduce((a,r)=>a+r.trials.length,0),'trials');
@@ -110,7 +110,7 @@ self.assertEqual(subject.wrap('aaaa bbbb cccc',4),['aaaa','bbbb','cccc'])`};
  assert.equal(result.failed,0,result.first);
  console.log(row.id,'extra checks passed');
  }
- fs.writeFileSync('../offline-v2.json',JSON.stringify({protocol:'Offline rules v2. Pyodide 0.27.7, no model. Timings use a reused runtime.',results:records},null,2));
+ fs.writeFileSync('../offline-v5.json',JSON.stringify({protocol:'Offline rules v5. Pyodide 0.27.7, no model. Timings use a reused runtime.',results:records},null,2));
  el('multiDemo').click();el('trustProject').checked=true;el('searchMode').value='hybrid';el('searchMode').onchange();
  await el('team').onclick();assert(el('reviewLabel').textContent.includes('3 project tests passed'),el('events').textContent);assert.equal(calls,0);
  el('discardAI').click();

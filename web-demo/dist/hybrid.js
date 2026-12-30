@@ -1,4 +1,4 @@
-// Candidate construction uses only Python expression sites and source, never case IDs or expected answers.
+// Candidate construction uses source, Python expression sites and execution coverage, never case IDs or expected answers.
 const hybridRepair=(()=>{
  const budget=8;
  function menu(ctx,src){
@@ -84,6 +84,14 @@ const hybridRepair=(()=>{
     add(site,'chunks and len(chunks[-1]) > width and (cur_len < width or not cur_line)','Avoid calling _handle_long_word with zero remaining width so trailing whitespace is dropped',4);
    }
   }
+  // Preserve the curated rules, then spend unused attempts on reached sites.
+  // Round-robin across sites so a large expression cannot consume every trial.
+  for(let round=0;round<8;round++){
+   for(const site of ctx.sites){
+    const option=site.alternatives?.[round];
+    if(option && site.failing) add(site,option.expression,option.reason,0);
+   }
+  }
   return candidates.sort((a,b)=>b.priority-a.priority).slice(0,16).map((c,i)=>({...c,id:String(i+1)}));
  }
  // Normalize only wrappers that match the selected statement.
@@ -127,6 +135,8 @@ const hybridRepair=(()=>{
    try{patch=build(ctx,data,src)}
    catch(e){t.outcome=e.message;progress(t.outcome);return}
    t.line=patch.line;t.edit=patch.edit;
+   const site=ctx.sites.find(s=>s.id===t.site);
+   if(site?.failing)t.coverage={failing:site.failing,passing:site.passing,exception:site.exception};
    progress(origin+' · line '+t.line+' · '+t.reason);
    let result;
    try{result=await test(patch.edit)}

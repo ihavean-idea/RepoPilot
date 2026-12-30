@@ -173,7 +173,7 @@ class T(unittest.TestCase):
     'routing.js': sha256('routing.js'),
   };
 
-  console.log('=== FROZEN V4 RULE HASHES ===');
+  console.log('=== V5 RULE HASHES ===');
   console.log(JSON.stringify(hashes, null, 2));
 
   const results = [];
@@ -226,5 +226,5 @@ class T(unittest.TestCase):
   console.log(`  Generalization variants: ${vPass.length} / ${vRepro.length}`);
   console.log(`  Unseen functions/shapes: ${uPass.length} / ${uRepro.length}`);
 
-  fs.writeFileSync('../v4-heldout-results.json', JSON.stringify({ hashes, results }, null, 2));
+  fs.writeFileSync('../v5-legacy-heldout-results.json', JSON.stringify({ hashes, results }, null, 2));
 })().catch(e => { console.error(e.stack || e); process.exitCode = 1; }).finally(() => dom.window.close());

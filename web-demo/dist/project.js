@@ -36,7 +36,7 @@ const projectSuite=String.raw`
 import contextlib, io, json, os, sys, unittest, traceback
 from pathlib import Path
 import ast
-from collections import deque
+from collections import Counter, deque
 
 def expression_sites(src, config):
     # AST column offsets are UTF-8 byte offsets. JS edits use UTF-16 units.
@@ -60,7 +60,7 @@ def expression_sites(src, config):
         start = offset(expr.lineno, expr.col_offset)
         end = offset(expr.end_lineno, expr.end_col_offset)
         if 0 < end-start <= 480:
-            sites.append(dict(line=expr.lineno,kind=type(node).__name__,start=start,end=end))
+            sites.append(dict(line=expr.lineno,column=expr.col_offset,kind=type(node).__name__,start=start,end=end))
     return sorted(sites, key=lambda x:x['start'])
 
 def prepare(files, config):
@@ -109,12 +109,106 @@ def prepare(files, config):
                 setattr(node,attr,child)
     raise ValueError('Edit changed surrounding syntax')
 
-def capture(config, events):
+# Baseline only. No test source, expected answers or reference patch enters
+# proposal generation. A candidate replaces one approved expression root.
+def mutations(expr, parameters):
+    changes = []
+    def offer(node, attr, value, why):
+        original = getattr(node, attr)
+        try:
+            setattr(node, attr, value)
+            text = ast.unparse(expr)
+            if len(text) <= 800 and not any(c['expression'] == text for c in changes):
+                changes.append(dict(expression=text, reason=why))
+        finally:
+            setattr(node, attr, original)
+
+    bounds = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
+    arithmetic = {ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Div,
+                  ast.Div: ast.Mult, ast.BitAnd: ast.BitOr, ast.BitOr: ast.BitAnd}
+    for node in ast.walk(expr):
+        if len(changes) >= 8:
+            break
+        if isinstance(node, ast.Compare) and len(node.ops) == 1:
+            op = type(node.ops[0])
+            if op in bounds:
+                offer(node, 'ops', [bounds[op]()], 'Change endpoint inclusion')
+            if op in (ast.Eq, ast.NotEq, ast.Is, ast.IsNot):
+                other = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+                offer(node, 'ops', [other[op]()], 'Reverse comparison polarity')
+            if op in (ast.Eq, ast.NotEq) and isinstance(node.left, ast.Name) and isinstance(node.comparators[0], ast.Name):
+                # Preserve value comparison, but recognize non-reflexive objects.
+                identity = ast.Compare(left=node.left, ops=[], comparators=node.comparators)
+                identity.ops = [ast.Is() if op is ast.Eq else ast.IsNot()]
+                combo = ast.Or() if op is ast.Eq else ast.And()
+                if node is expr:
+                    combined = ast.BoolOp(op=combo, values=[identity, node])
+                    changes.append(dict(expression=ast.unparse(combined), reason='Check identity before comparing values'))
+        elif isinstance(node, ast.BinOp) and type(node.op) in arithmetic:
+            offer(node, 'op', arithmetic[type(node.op)](), 'Try the complementary binary operator')
+        elif isinstance(node, ast.BoolOp):
+            offer(node, 'op', ast.Or() if isinstance(node.op, ast.And) else ast.And(),
+                  'Change how conditions are combined')
+        elif isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice):
+            for attr in ('lower', 'upper'):
+                end = getattr(node.slice, attr)
+                if isinstance(end, ast.Name) or (isinstance(end, ast.Constant) and type(end.value) is int):
+                    for op in (ast.Add, ast.Sub):
+                        offer(node.slice, attr, ast.BinOp(left=end, op=op(), right=ast.Constant(value=1)),
+                              'Shift the slice boundary by one')
+        elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            for alt in parameters:
+                if alt != node.value.id:
+                    offer(node, 'value', ast.Name(id=alt, ctx=ast.Load()), 'Read the attribute from another parameter')
+    return changes[:8]
+
+
+def annotate_sites(src, sites, failed, passed, errors, failures):
+    from math import sqrt
+    by_line = {}
+    for site in sites:
+        line = site['line']
+        f, p = failed[line], passed[line]
+        if f:
+            site.update(failing=f, passing=p, exception=errors[line],
+                        score=f / sqrt(failures * (f + p)))
+            by_line.setdefault(line, []).append(site)
+    if not by_line:
+        return
+
+    tree = ast.parse(src)
+    parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.If, ast.Return, ast.Assign, ast.AnnAssign)):
+            continue
+        expr = node.test if hasattr(node, 'test') else node.value
+        if expr is None or expr.lineno not in by_line:
+            continue
+        parent = parents.get(node)
+        params = []
+        while parent is not None:
+            if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                args = parent.args
+                params = [a.arg for a in args.posonlyargs + args.args + args.kwonlyargs][:6]
+                break
+            if isinstance(parent, ast.While):
+                break
+            parent = parents.get(parent)
+        if isinstance(parent, ast.While):
+            continue
+        for site in by_line[expr.lineno]:
+            if site['column'] == expr.col_offset and site['kind'] == type(node).__name__:
+                site['alternatives'] = mutations(expr, params)
+                break
+
+def capture(config, events, covered):
     path = str(Path('/tmp/workspace')/config['target'])
     def trace(frame,event,arg):
         if frame.f_code.co_filename != path:
             return None
         if event in ('line','return','exception') and config['lo']<=frame.f_lineno<=config['hi']:
+            if event == 'line':
+                covered.add(frame.f_lineno)
             values={}
             for key,v in frame.f_locals.items():
                 if len(values)>=8: break
@@ -174,23 +268,44 @@ def execute(payload):
         if not ids:
             return {'problem':'No unittest.TestCase tests found. Include test_*.py files with test methods.'}
         events=deque(maxlen=8)
+        covered = set()
+        failed_lines, passed_lines, error_lines = Counter(), Counter(), Counter()
+        tracing = config and 'edit' not in config
+        target_path = str(root / config['target']) if tracing else None
         class Result(unittest.TestResult):
             failure_trace=None
             def startTest(self,test):
                 events.clear()
+                covered.clear()
+                self.before = len(self.errors) + len(self.failures)
                 super().startTest(test)
+            def addSuccess(self, test):
+                passed_lines.update(covered)
+                super().addSuccess(test)
+            def addError(self, test, err):
+                # Count the innermost target frame, not exceptions caught internally.
+                frames = [line for frame, line in traceback.walk_tb(err[2])
+                          if frame.f_code.co_filename == target_path]
+                if frames:
+                    error_lines[frames[-1]] += 1
+                super().addError(test, err)
             def stopTest(self,test):
-                if self.failure_trace is None and (self.errors or self.failures):
-                    self.failure_trace=list(events)
+                if len(self.errors) + len(self.failures) > self.before:
+                    failed_lines.update(covered)
+                    if self.failure_trace is None:
+                        self.failure_trace=list(events)
                 super().stopTest(test)
         result=Result()
-        if config and 'edit' not in config:
-            sys.settrace(capture(config,events))
+        if tracing:
+            sys.settrace(capture(config,events,covered))
         try:
             suite.run(result)
         finally:
             sys.settrace(None)
     errors=result.errors+result.failures
+    if tracing and failed_lines:
+        src = next(f['text'] for f in files if f['path'] == config['target'] and not f['test'])
+        annotate_sites(src, sites, failed_lines, passed_lines, error_lines, len(errors))
     return dict(sites=sites, trace=result.failure_trace or [], ids=ids,total=result.testsRun,failed=len(errors)+len(result.unexpectedSuccesses),
                 skipped=len(result.skipped)+len(result.expectedFailures),
                 first=(errors[0][0].id()+' '+errors[0][1][-900:]) if errors else '',version=sys.version.split()[0])
