@@ -70,6 +70,23 @@ The agent targets small Python changes in projects using `unittest` or standard 
 
 ## Benchmark results
 
+### Web demo · v4 release candidate
+
+The [v4 report](benchmarks/HYBRID-V3-AND-V4.md) separates rule repairs from model contributions. Each denominator counts only cases that failed before repair.
+
+| Suite | Reproduced | Passed with rules | Already passing |
+| --- | ---: | ---: | ---: |
+| Development | 17 of 20 | 14/17 (82.4%) | 3 |
+| Held out | 7 of 10 | 5/7 | 3 |
+
+On the development set, Qwen fixed **0 of the 3** cases left after rules. The held-out run used rules alone. Five of its seven reproduced failures were variants of familiar problems. The two remaining cases tested new shapes, and one passed.
+
+Run `cd web-demo && npm ci && npm run heldout` to repeat the held-out evaluation. The [v5 benchmark protocol](benchmarks/V5.md) describes the next evaluation. No v5 score is available yet.
+
+### Earlier local Python comparison
+
+The local runner used different fixtures and checks. Its results are separate from the web demo scores.
+
 On 20 issue-derived CPython examples, **13 failures reproduced** and seven examples already passed. With constrained selection, 22 of 24 AI proposals reached testing. Two passed all available checks.
 
 ![AI proposals reaching tests increased from 0 of 26 to 22 of 24. Total AI-mode runtime fell from 673 to 344 seconds.](docs/assets/benchmark.svg)
