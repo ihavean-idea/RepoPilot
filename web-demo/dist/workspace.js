@@ -797,7 +797,7 @@ const independent=()=>el('protocolPick').value==='syntax';
 const adaptive=()=>el('protocolPick').value==='adaptive';
 const batchModels=()=>searchMode()?[searchMode()==='hybrid'?'Hybrid · Qwen 9B':'Offline rules']:independent()?['Independent AST']:adaptive()?['Adaptive team']:modelTags;
 const hybridMode=()=>searchMode()==='hybrid';
-const batchKey=()=>hybridMode()?'rp.comparison.hybrid.v5':searchMode()?'rp.comparison.offline.v5':independent()?'rp.comparison.ast.v5':adaptive()?'rp.comparison.adaptive.v1':'rp.comparison.v2';
+const batchKey=()=>hybridMode()?'rp.comparison.hybrid.v5.1':searchMode()?'rp.comparison.offline.v5.1':independent()?'rp.comparison.ast.v5':adaptive()?'rp.comparison.adaptive.v1':'rp.comparison.v2';
 const originalNote=el('protocolNote').textContent;
 const sessions=new Map();
 function loadBatch(){
@@ -834,10 +834,12 @@ function exportPrevious(version){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 el('legacyExport').onclick=()=>exportPrevious('v1');
+el('legacyV5').onclick=()=>exportPrevious('v5');
 el('legacyV3').onclick=()=>exportPrevious('v3');
 el('legacyV2').onclick=()=>exportPrevious('v2');
 const finished=r=>!['error','awaiting model'].includes(r.status);
 function renderBatch(){
+ el('legacyV5').hidden=!searchMode()||!previousBatch('v5').length;
  el('legacyV3').hidden=!hybridMode()||!previousBatch('v3').length;
  el('legacyV2').hidden=!searchMode()||!previousBatch('v2').length;
  el('legacyExport').hidden=!previousBatch().length;
@@ -996,7 +998,7 @@ el('startCompare').onclick=async()=>{
  if(missing.length)throw Error('Missing local models: '+missing.join(', '));
  return required.map(tag=>models.find(m=>m.name===tag).digest).join('/');
  }
- const signature=searchMode()?'offline-v5':await installed(modelTags);
+ const signature=searchMode()?'offline-v5.1':await installed(modelTags);
  if(!hybridMode()&&records.some(r=>r.signature!==signature))throw Error('Model versions changed. Export and clear old results before restarting.');
  let i=0;const cases=batchCases();
  for(const f of cases){
@@ -1055,7 +1057,7 @@ el('clearCompare').onclick=()=>{
 };
 el('exportCompare').onclick=()=>{
  const a=document.createElement('a');a.download=searchMode()?'repopilot-'+searchMode()+'.json':independent()?'repopilot-ast.json':adaptive()?'repopilot-adaptive.json':'repopilot-models.json';
- a.href=URL.createObjectURL(new Blob([JSON.stringify({protocol:searchMode()?searchMode()+' v5'+', up to eight rules'+(searchMode()==='hybrid'?', rules first then up to three Qwen 9B feedback-guided edits, seed 42':', no model'):independent()?'independent AST v5, 3B then 7B then 9B, seed 42, baseline trace only, no fallback':adaptive()?'adaptive v1, 3B then 7B then 9B, seed 42, no cross-case memory or fallback':'three edits, fixed seed 42, no memory or fallback',results:records.filter(r=>batchCases().some(f=>f.id===r.id))},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({protocol:searchMode()?searchMode()+' v5.1'+', up to eight rules'+(searchMode()==='hybrid'?', rules first then up to three Qwen 9B feedback-guided edits, seed 42':', no model'):independent()?'independent AST v5, 3B then 7B then 9B, seed 42, baseline trace only, no fallback':adaptive()?'adaptive v1, 3B then 7B then 9B, seed 42, no cross-case memory or fallback':'three edits, fixed seed 42, no memory or fallback',results:records.filter(r=>batchCases().some(f=>f.id===r.id))},null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 renderBatch();

@@ -1,4 +1,4 @@
-# RepoPilot Web (v5 development)
+# RepoPilot Web (v5.1 development)
 
 Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute in Pyodide (`0.27.7`, Python `3.12.7`). Local AI requests use a visitor-run Ollama server (`127.0.0.1:11434` or `11435`); no hosted model server is required.
 
@@ -9,7 +9,7 @@ Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute 
 | Mode | Behavior | Inference required |
 | --- | --- | --- |
 | **Offline rules** | Runs up to 8 deterministic, AST-bounded rule candidates per case. | None |
-| **Hybrid · Qwen 9B · v5** | Runs the full deterministic rule pass across all selected cases first; only unresolved cases are queued for `qwen3.5:9b` (up to 3 feedback-guided retries, seed `42`). | Local Ollama (`qwen3.5:9b`) |
+| **Hybrid · Qwen 9B · v5.1** | Runs the full deterministic rule pass across all selected cases first; only unresolved cases are queued for `qwen3.5:9b` (up to 3 feedback-guided retries, seed `42`). | Local Ollama (`qwen3.5:9b`) |
 | **Independent AST** | Queries `3B`, `7B`, and `9B` independently on the original function and failing trace; no rule fallback. | Local Ollama (all 3 models) |
 | **Adaptive team** | Escalates `3B → 7B → 9B` with prior trial feedback. | Local Ollama (all 3 models) |
 | **Fixed models** | Compares individual models separately with fixed seed `42`. | Local Ollama (all 3 models) |
@@ -18,7 +18,17 @@ Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute 
 
 On the initial run, a line counts at most once per test. We prioritize the innermost target frame of an uncaught test error, then use the Ochiai score `f / sqrt(F * (f + p))`. Here `F` counts failing tests, and `f` and `p` count failing and passing tests that reached the line. The short event trace breaks ties. Multiple statements on one line share coverage.
 
-Search keeps the existing specialized rules first. Unused slots in the eight-attempt budget go to expression edits on lines executed by failing tests. The generator cycles across sites, trying changes to comparisons, Boolean and arithmetic operators, slice bounds and attribute receivers. Trials include coverage counts. Every candidate starts from the original source and must pass the AST verifier and test inventory checks. The broader proposals can overfit weak tests. Review the diff and run more tests before use.
+Search ranks specialized rules and structured edits before generic mutations. All share the eight-attempt rule budget. Rule and model patches must preserve the list of tests discovered and the IDs actually started, including multiplicity.
+
+Three structured changes are available to the offline rules on reached statements.
+
+- Move a collection conversion before an adjacent empty-input check.
+- Reuse an earlier constant return for empty input after a transformation.
+- In a for loop, skip a missing value observed at an uncaught type or attribute error.
+
+Each change must fit the selected range. The Python verifier regenerates allowed blocks from the original source, checks the exact offsets and text, compiles the result and reruns the tests. The model still receives expression sites only. A guard can change behavior on untested inputs, so inspect every diff.
+
+For other edits, the generator cycles across sites, trying changes to comparisons, Boolean and arithmetic operators, slice bounds and attribute receivers. Trials include coverage counts. Every candidate starts from the original source and must pass the AST verifier and test inventory checks. The broader proposals can overfit weak tests. Review the diff and run more tests before use.
 
 Run `cd dist && node ../localization.cjs` for independent development examples. See [frozen evaluation](../benchmarks/V5.md) for the separate 50-case protocol. The older ten-case suite now writes `v5-legacy-heldout-results.json` so the previous report is preserved.
 

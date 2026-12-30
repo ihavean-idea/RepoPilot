@@ -46,7 +46,7 @@ const assert=require('node:assert/strict');
  let n=0;
  dom.window.fetch=async(url,opt)=>url.endsWith('tags')?Response.json({models:[{name:'qwen3.5:9b',digest:'mock'}]}):Response.json({response:JSON.stringify({site:target.id,expression:++n===1?'TextWrapper(width=width, width=len(text), max_lines=1, **kwargs)':'TextWrapper(width=width+2, max_lines=1, **kwargs)'})});
  await el('startCompare').onclick();
- const rec=JSON.parse(dom.window.localStorage.getItem('rp.comparison.hybrid.v5'))[0];
+ const rec=JSON.parse(dom.window.localStorage.getItem('rp.comparison.hybrid.v5.1'))[0];
  assert.equal(rec.status,'unresolved');assert.equal(rec.trials.filter(t=>t.origin==='Model fallback').length,3);
  assert.equal(rec.modelCalls,3);
  assert(rec.trials.filter(t=>t.origin==='Rule search').length<=8);

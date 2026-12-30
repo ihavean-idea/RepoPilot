@@ -126,6 +126,78 @@ token = Proxy()
     'self.assertFalse(s.same(s.token, s.Proxy()))',
   ], 'a is b or a == b');
 
+  async function expectBlock(src, assertions, pattern) {
+    const job = start(src, assertions);
+    const {winner} = await job.search();
+    assert(winner, 'missing block repair for '+src);
+    const edit = winner.edit;
+    assert.match(edit.block, pattern);
+    assert.equal(winner.next, src.slice(0,edit.start)+edit.block+src.slice(edit.end));
+    assert.equal(job.run(edit).failed, 0);
+    assert.equal(start(winner.next, assertions).base.failed, 0);
+    assert.throws(()=>job.run({...edit, block:edit.block+'\\npass'}), /Unrecognized statement edit/);
+    assert.throws(()=>job.run({...edit, start:edit.start+1}), /Unrecognized statement edit/);
+    assert.throws(()=>job.run({pair:[edit,edit]}), /overlapping/);
+    const partial = syntaxRepair.setup(job.base,src,0,edit.end-1);
+    assert(!hybridRepair.menu(partial,src).some(c=>c.block && c.block.end===edit.end));
+    const good = job.run(edit);
+    assert(!syntaxRepair.passed(job.base,{...good,executed:good.ids.map(()=>good.ids[0])}));
+    assert(!syntaxRepair.passed(job.base,{...good,executed:undefined}));
+    assert(!syntaxRepair.passed(job.base,{...good,skipped:1}));
+  }
+
+  await expectBlock(`# title 🍀
+def first(rows):
+    if not rows:
+        raise ValueError('no rows')
+    rows = list(rows)
+    return rows[0]
+`, [
+    'self.assertRaises(ValueError, s.first, iter([]))',
+    'self.assertEqual(s.first(iter([7, 8])), 7)',
+    'self.assertRaises(ValueError, s.first, [])',
+  ], /rows = list\(rows\)\n    if not rows/);
+
+  await expectBlock(`def initials(word):
+    if not word:
+        return None
+    if word.startswith('@'):
+        word = word[1:]
+    return word[0]
+`.replaceAll('\n','\r\n'), [
+    'self.assertIsNone(s.initials("@"))',
+    'self.assertEqual(s.initials("@Sam"), "S")',
+    'self.assertIsNone(s.initials(""))',
+    'self.assertEqual(s.initials("Rio"), "R")',
+  ], /if not word:\r\n +return None/);
+
+  await expectBlock(`def titles(rows):
+    output = []
+    for row in rows:
+        title = row.upper()
+        output.append(title)
+    return output
+`, [
+    'self.assertEqual(s.titles(["x", None, "y"]), ["X", "Y"])',
+    'self.assertEqual(s.titles([""]), [""])',
+    'self.assertEqual(s.titles([]), [])',
+  ], /if row is None:\n +continue/);
+
+  const controls = start(`def fee(values):
+    if not values:
+        raise ValueError('bad input')
+    values = list(values)
+    return values[0]
+`, [
+    'self.assertRaises(ValueError, s.fee, iter([]))',
+    'self.assertRaises(ValueError, s.fee, None)',
+    'self.assertEqual(s.fee([4]), 4)',
+  ]);
+  const rejected = await controls.search();
+  assert(!rejected.winner);
+  assert(rejected.trials.some(t=>t.edit?.block && t.outcome.includes('failed')));
+  console.log('Structured edits, scope, inventory, preview and control regressions passed');
+
   const unsolved = start(`def value(x):
     return x + 2
 `, ['self.assertEqual(s.value(5), 15)', 'self.assertEqual(s.value(0), 2)']);

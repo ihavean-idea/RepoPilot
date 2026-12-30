@@ -84,6 +84,13 @@ const hybridRepair=(()=>{
     add(site,'chunks and len(chunks[-1]) > width and (cur_len < width or not cur_line)','Avoid calling _handle_long_word with zero remaining width so trailing whitespace is dropped',4);
    }
   }
+  for(const site of ctx.sites){
+   for(const block of site.blocks||[]){
+    if(!candidates.some(c=>c.block && c.block.start===block.edit.start && c.block.block===block.edit.block)){
+     candidates.push({site:site.id,block:block.edit,line:site.line,reason:block.reason,priority:2});
+    }
+   }
+  }
   // Preserve the curated rules, then spend unused attempts on reached sites.
   // Round-robin across sites so a large expression cannot consume every trial.
   for(let round=0;round<8;round++){
@@ -130,9 +137,18 @@ const hybridRepair=(()=>{
    const t={origin,reason:String(data?.reason||'').slice(0,200),outcome:'Pending'};
    trials.push(t);
    let patch;
-   t.proposal=String(data?.expression||'').slice(0,800);
+   const structured=origin==='Rule search' && data?.block;
+   t.proposal=String(structured?data.block.block:data?.expression||'').slice(0,800);
    t.site=String(data?.site||'').slice(0,5);
-   try{patch=build(ctx,data,src)}
+   try{
+    if(structured){
+     const edit=data.block;
+     const next=src.slice(0,edit.start)+edit.block+src.slice(edit.end);
+     if(ctx.seen.has(next))throw Error('Repeated edit. No tests counted.');
+     ctx.seen.add(next);
+     patch={next,line:data.line,edit};
+    }else patch=build(ctx,data,src);
+   }
    catch(e){t.outcome=e.message;progress(t.outcome);return}
    t.line=patch.line;t.edit=patch.edit;
    const site=ctx.sites.find(s=>s.id===t.site);

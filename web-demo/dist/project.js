@@ -63,6 +63,124 @@ def expression_sites(src, config):
             sites.append(dict(line=expr.lineno,column=expr.col_offset,kind=type(node).__name__,start=start,end=end))
     return sorted(sites, key=lambda x:x['start'])
 
+def block_options(src, config):
+    """Enumerate exact, local rewrites. Never accept free-form statement text."""
+    tree = ast.parse(src)
+    lines = src.splitlines(keepends=True)
+    offsets = [0]
+    for line in lines:
+        offsets.append(offsets[-1] + len(line.encode('utf-16-le')) // 2)
+    parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+
+    def empty_guard(stmt):
+        if (isinstance(stmt, ast.If) and not stmt.orelse and len(stmt.body) == 1
+                and isinstance(stmt.body[0], (ast.Return, ast.Raise, ast.Continue))
+                and isinstance(stmt.test, ast.UnaryOp) and isinstance(stmt.test.op, ast.Not)
+                and isinstance(stmt.test.operand, ast.Name)):
+            return stmt.test.operand.id
+
+    def inside_for(stmt):
+        while stmt in parents:
+            child, stmt = stmt, parents[stmt]
+            if isinstance(stmt, ast.For):
+                return child in stmt.body
+            if isinstance(stmt, (ast.While, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                return False
+        return False
+
+    def option(stmt, last, replacement, reason, name=None):
+        lo, hi = stmt.lineno, last.end_lineno
+        if not config['lo'] <= lo <= hi <= config['hi'] or hi - lo > 5:
+            return
+        old = ''.join(lines[lo-1:hi]).rstrip('\r\n')
+        if any(len(line.splitlines()) != 1 for line in lines[lo-1:hi]):
+            return
+        if len(old) > 600 or '#' in old or ';' in old or '\\' in old:
+            return
+        indent = ' ' * stmt.col_offset
+        if not old.startswith(indent) or old[len(indent):].startswith((' ', '\t')):
+            return
+        start = offsets[lo-1] + len(indent)
+        end = offsets[lo-1] + len(old.encode('utf-16-le')) // 2
+        text = replacement.rstrip('\r\n')[len(indent):]
+        if len(text) > 800:
+            return
+        if '\r\n' in lines[lo-1]:
+            text = text.replace('\r\n', '\n').replace('\n', '\r\n')
+        yield dict(line=lo, reason=reason, name=name,
+                   edit=dict(start=start, end=end, block=text))
+
+    for parent in ast.walk(tree):
+        for _, group in ast.iter_fields(parent):
+            if not isinstance(group, list) or not group or not isinstance(group[0], ast.stmt):
+                continue
+            for i, stmt in enumerate(group):
+                if not config['lo'] <= stmt.lineno <= config['hi']:
+                    continue
+                if isinstance(stmt, (ast.Assign, ast.If, ast.Return)) and inside_for(stmt):
+                    expr = stmt.test if isinstance(stmt, ast.If) else stmt.value
+                    if expr is not None and expr.lineno == stmt.lineno:
+                        pad = ' ' * stmt.col_offset
+                        old = ''.join(lines[stmt.lineno-1:stmt.end_lineno])
+                        for key in sorted({n.id for n in ast.walk(expr) if isinstance(n, ast.Name)}):
+                            guard = pad + 'if ' + key + ' is None:\n' + pad + '    continue\n'
+                            yield from option(stmt, stmt, guard + old, 'Skip a missing loop input', key)
+
+                if i + 1 >= len(group):
+                    continue
+                name = empty_guard(stmt)
+                following = group[i+1]
+                if not name or following.lineno != stmt.end_lineno + 1:
+                    continue
+                guard = ''.join(lines[stmt.lineno-1:stmt.end_lineno])
+                if isinstance(following, ast.Assign) and len(following.targets) == 1:
+                    target, value = following.targets[0], following.value
+                    if not isinstance(target, ast.Name) or target.id != name:
+                        continue
+                    if not (isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
+                            and value.func.id in ('list', 'tuple', 'set', 'dict', 'sorted', 'frozenset')
+                            and len(value.args) == 1 and not value.keywords
+                            and isinstance(value.args[0], ast.Name) and value.args[0].id == name):
+                        continue
+                    normalized = ''.join(lines[following.lineno-1:following.end_lineno])
+                    if not normalized.endswith('\n'):
+                        normalized += '\n'
+                    yield from option(stmt, following, normalized + guard,
+                                      'Normalize the input before checking whether it is empty')
+
+    # Repeat an earlier empty-input guard after a length-changing operation.
+    for stmt in ast.walk(tree):
+        if not (isinstance(stmt, ast.Assign) and len(stmt.targets) == 1
+                and isinstance(stmt.targets[0], ast.Name) and stmt.lineno == stmt.end_lineno
+                and config['lo'] <= stmt.lineno <= config['hi']):
+            continue
+        name, value = stmt.targets[0].id, stmt.value
+        if not (isinstance(value, (ast.Subscript, ast.Call))
+                and any(isinstance(x, ast.Name) and x.id == name for x in ast.walk(value))):
+            continue
+        child = stmt
+        while child in parents:
+            parent = parents[child]
+            for _, group in ast.iter_fields(parent):
+                if not isinstance(group, list) or child not in group:
+                    continue
+                for earlier in reversed(group[:group.index(child)]):
+                    if empty_guard(earlier) != name or earlier.lineno < config['lo']:
+                        continue
+                    if not isinstance(earlier.body[0], ast.Return):
+                        continue
+                    ret = earlier.body[0].value
+                    if ret is not None and not isinstance(ret, ast.Constant):
+                        continue
+                    pad = ' ' * stmt.col_offset
+                    old = lines[stmt.lineno-1].rstrip('\r\n')
+                    new = old + '\n' + pad + 'if not ' + name + ':\n' + pad + '    ' + ast.unparse(earlier.body[0])
+                    yield from option(stmt, stmt, new, 'Recheck the empty-input guard after transformation')
+                    break
+            if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.While, ast.For)):
+                break
+            child = parent
+
 def prepare(files, config):
     if not config:
         return []
@@ -72,12 +190,21 @@ def prepare(files, config):
     if 'edit' not in config:
         return sites
     edit = config['edit']
+    if 'block' in edit:
+        if not any(edit == item['edit'] for item in block_options(src, config)):
+            raise ValueError('Unrecognized statement edit')
+        raw = src.encode('utf-16-le')
+        candidate = (raw[:2*edit['start']].decode('utf-16-le') + edit['block']
+                     + raw[2*edit['end']:].decode('utf-16-le'))
+        compile(candidate, f['path'], 'exec')
+        f['text'] = candidate
+        return []
     if 'pair' in edit:
         edits = sorted(edit['pair'], key=lambda e:e['start'], reverse=True)
         if len(edits)!=2 or edits[0]['start'] < edits[1]['end']:
             raise ValueError('Choose two distinct non-overlapping expressions')
         for part in edits:
-            if 'pair' in part or not any(s['start']==part['start'] and s['end']==part['end'] for s in sites):
+            if 'block' in part or 'pair' in part or not any(s['start']==part['start'] and s['end']==part['end'] for s in sites):
                 raise ValueError('Invalid paired site')
             prepare(files, dict(config,edit=part))
         return []
@@ -269,12 +396,15 @@ def execute(payload):
             return {'problem':'No unittest.TestCase tests found. Include test_*.py files with test methods.'}
         events=deque(maxlen=8)
         covered = set()
+        started = []
+        missing = set()
         failed_lines, passed_lines, error_lines = Counter(), Counter(), Counter()
         tracing = config and 'edit' not in config
         target_path = str(root / config['target']) if tracing else None
         class Result(unittest.TestResult):
             failure_trace=None
             def startTest(self,test):
+                started.append(test.id())
                 events.clear()
                 covered.clear()
                 self.before = len(self.errors) + len(self.failures)
@@ -284,10 +414,13 @@ def execute(payload):
                 super().addSuccess(test)
             def addError(self, test, err):
                 # Count the innermost target frame, not exceptions caught internally.
-                frames = [line for frame, line in traceback.walk_tb(err[2])
+                frames = [(frame, line) for frame, line in traceback.walk_tb(err[2])
                           if frame.f_code.co_filename == target_path]
                 if frames:
-                    error_lines[frames[-1]] += 1
+                    frame, line = frames[-1]
+                    error_lines[line] += 1
+                    if isinstance(err[1], (TypeError, AttributeError)):
+                        missing.update((line, k) for k, v in frame.f_locals.items() if v is None)
                 super().addError(test, err)
             def stopTest(self,test):
                 if len(self.errors) + len(self.failures) > self.before:
@@ -306,7 +439,13 @@ def execute(payload):
     if tracing and failed_lines:
         src = next(f['text'] for f in files if f['path'] == config['target'] and not f['test'])
         annotate_sites(src, sites, failed_lines, passed_lines, error_lines, len(errors))
-    return dict(sites=sites, trace=result.failure_trace or [], ids=ids,total=result.testsRun,failed=len(errors)+len(result.unexpectedSuccesses),
+        reached = {s['line']: s for s in sites if s.get('failing')}
+        for item in block_options(src, config):
+            site = reached.get(item['line'])
+            if site is None or (item['name'] and (item['line'], item['name']) not in missing):
+                continue
+            site.setdefault('blocks', []).append(item)
+    return dict(executed=sorted(started), sites=sites, trace=result.failure_trace or [], ids=ids,total=result.testsRun,failed=len(errors)+len(result.unexpectedSuccesses),
                 skipped=len(result.skipped)+len(result.expectedFailures),
                 first=(errors[0][0].id()+' '+errors[0][1][-900:]) if errors else '',version=sys.version.split()[0])
 try:

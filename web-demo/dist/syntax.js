@@ -14,7 +14,7 @@ const syntaxRepair=(()=>{
   const sites=(base.sites||[]).filter(s=>Number.isInteger(s.start)&&Number.isInteger(s.end)&&s.start>=lo&&s.end<=hi&&s.start<s.end)
    .sort((a,b)=>(b.exception||0)-(a.exception||0) ||
        (b.score||0)-(a.score||0) || Number(reached.has(b.line))-Number(reached.has(a.line))).slice(0,40)
-   .map((s,i)=>({...s,id:String(i+1),original:src.slice(s.start,s.end)}));
+   .map((s,i)=>({...s,blocks:(s.blocks||[]).filter(b=>b.edit.start>=lo&&b.edit.end<=hi),id:String(i+1),original:src.slice(s.start,s.end)}));
   if(!sites.length)throw Error('No editable Python expressions in this selection. Select the function or use text edits.');
   return {sites,trace,choices:sites.map(s=>s.id),seen:new Set()};
  }
@@ -36,6 +36,8 @@ const syntaxRepair=(()=>{
  }
  function passed(base,r){
   return base.failed>0&&base.total>0&&!base.skipped&&r.version===base.version&&r.total===base.total&&
+   (!base.executed||(JSON.stringify(base.executed)===JSON.stringify(base.ids) &&
+    JSON.stringify(r.executed)===JSON.stringify(base.ids)))&&
    JSON.stringify(r.ids)===JSON.stringify(base.ids)&&r.failed===0&&r.skipped===0;
  }
  return {scope,setup,prompt,candidate,passed,fields};

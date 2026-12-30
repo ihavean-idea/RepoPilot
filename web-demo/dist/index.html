@@ -108,11 +108,11 @@ launchctl setenv OLLAMA_ORIGINS <span class="allowedOrigin"></span></pre>
 <div class="spread"><h2>Compare repair methods</h2><small id="backendNote">Python · no model</small></div>
 <p><span id="protocolNote">Test up to eight deterministic AST rule candidates per case in your browser using Pyodide. No Ollama server or API key is required.</span></p>
 <div class="filters">
-<select id="protocolPick" aria-label="Comparison mode"><option value="offline" selected>Offline rules · v5 (no Ollama)</option><option value="hybrid">Hybrid · rules first + Qwen 9B</option><option value="fixed">Fixed models (Ollama)</option><option value="adaptive">Adaptive team (Ollama)</option><option value="syntax">Independent AST (Ollama)</option></select>
+<select id="protocolPick" aria-label="Comparison mode"><option value="offline" selected>Offline rules · v5.1 (no Ollama)</option><option value="hybrid">Hybrid · rules first + Qwen 9B</option><option value="fixed">Fixed models (Ollama)</option><option value="adaptive">Adaptive team (Ollama)</option><option value="syntax">Independent AST (Ollama)</option></select>
 <select id="suitePick" aria-label="Cases to compare"><option value="158753">Median overflow · #158753</option><option value="all">All 20 CPython cases</option></select>
 <select id="benchPort" aria-label="Ollama comparison port" hidden><option>11435</option><option>11434</option></select>
 <button class="primary" id="startCompare">Run comparison</button><button id="stopCompare" hidden>Stop</button>
-<button class="light" id="exportCompare" disabled>Export results</button><button id="clearCompare">Clear</button><button id="legacyExport" hidden>Export v1 results</button><button id="legacyV2" hidden>Export v2 results</button><button id="legacyV3" hidden>Export v3 results</button></div>
+<button class="light" id="exportCompare" disabled>Export results</button><button id="clearCompare">Clear</button><button id="legacyExport" hidden>Export v1 results</button><button id="legacyV2" hidden>Export v2 results</button><button id="legacyV3" hidden>Export v3 results</button><button id="legacyV5" hidden>Export v5 results</button></div>
 <p><label><input type="checkbox" id="allowCompare"> Allow generated edits to run in temporary browser workers for this comparison.</label></p>
 <small id="compareState" role="status">Zero setup required for Offline rules. Check the box above and click Run comparison.</small>
 <small id="caseCount" style="display:block;margin-top:8px"></small>
