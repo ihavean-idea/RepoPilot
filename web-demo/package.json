@@ -1,0 +1,13 @@
+{
+  "name": "repopilot-web",
+  "version": "4.0.0-rc.1",
+  "private": true,
+  "scripts": {
+    "check": "sh check.sh",
+    "heldout": "cd dist && node ../heldout-eval.cjs"
+  },
+  "dependencies": {
+    "jsdom": "^26.1.0",
+    "pyodide": "^0.27.7"
+  }
+}

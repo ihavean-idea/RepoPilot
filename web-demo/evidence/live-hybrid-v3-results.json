@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "deployment": "dist snapshot (byte-for-byte match to https://repopilot-aii.vercel.app/)",
+    "runtime": "jsdom 26.1.0 + Pyodide 0.27.7 (live local Ollama)",
+    "nodeVersion": "v25.9.0",
+    "platform": "darwin 25.6.0 arm64",
+    "cpu": "Apple M4",
+    "pythonVersion": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+    "ollamaBase": "http://127.0.0.1:11435",
+    "ollamaVersion": "0.40.26",
+    "modelTag": "qwen3.5:9b",
+    "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "modelSize": 7639229431,
+    "modelDetails": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "",
+      "runner": "mlx"
+    }
+  },
+  "mode": "hybrid",
+  "key": "rp.comparison.hybrid.v3",
+  "startedAt": "2026-12-29T21:05:29.157Z",
+  "finishedAt": "2026-12-29T21:19:54.899Z",
+  "elapsedSeconds": 865.74,
+  "statusText": "Comparison complete. Expand case results for the evidence.",
+  "countText": "20 / 20 runs completed · 3 already passing · 0 errors · 10 rule fixes · 0 model fixes · 0 awaiting model · 21 model calls",
+  "tagsChecks": 1,
+  "totalModelCalls": 21,
+  "callLog": [
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 46523,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:06:18.787352Z\",\"response\":\"{\\n\\\"site\\\": \\\"2\\\",\\n\\\"expression\\\": \\\"total \\u003c 0\\\",\\n\\\"reason\\\": \\\"The input values are positive (1e-320), so the sum of their reciprocals is positive. The condition `total \\u003c= 0` incorrectly triggers an error for valid positive results due to floating-point underflow making the reciprocal sum appear as infinity or zero in intermediate steps, but logically it should only fail if total is strictly negative.\\\"\\n}"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 33519,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:06:52.335594Z\",\"response\":\"{\\n  \\\"site\\\": \\\"3\\\",\\n  \\\"expression\\\": \\\"_convert(sum_weights / total, T)\\\",\\n  \\\"reason\\\": \\\"The input values (1e-320) are so small that their reciprocals (1e+320) exceed the maximum representable float, resulting in infinity. Dividing sum_weights (2) by infinity yields 0.0, causing precision loss. The fix is to check if total is infinite before performing the division; if it is, return 0.0 directly to avoid the inva"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 35093,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:07:27.453413Z\",\"response\":\"{\\n  \\\"site\\\": \\\"3\\\",\\n  \\\"expression\\\": \\\"_convert(sum_weights / total, T) if total \\u003e 0 else raise StatisticsError('Weighted sum must be positive')\\\",\\n  \\\"reason\\\": \\\"The invariant 'total \\u003e 0' is violated for very small positive numbers (e.g., 1e-320) due to floating-point underflow resulting in 'inf' or loss of precision, causing the division to return 0.0 instead of the expected value. The original check `"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 48813,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:08:16.433341Z\",\"response\":\"{\\n\\\"site\\\": \\\"4\\\",\\n\\\"expression\\\": \\\"(data[j - 1] * (n - delta) + data[j] * delta) / n if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) \\u003c float(\\\\\\\"inf\\\\\\\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\\\\\\\"inf\\\\\\\") else (data[j] * (n - delta) + data[j + 1] * delta) / n\\\",\\n\\\"reason\\\": \\\"The original expression attempts to handle infinity but f"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 89266,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:09:45.857022Z\",\"response\":\"{\\n\\\"site\\\": \\\"4\\\",\\n\\\"expression\\\": \\\"(data[j - 1] * (n - delta) + data[j] * delta) / n if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) \\u003c float(\\\\\\\"inf\\\\\\\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\\\\\\\"inf\\\\\\\") else (data[j] * (n - delta) + data[j + 1] * delta) / n\\\",\\n\\\"reason\\\": \\\"The original expression attempts to handle overflow by ch"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 44773,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:10:30.609369Z\",\"response\":\"{\\n\\\"site\\\": \\\"4\\\",\\n\\\"expression\\\": \\\"(data[j - 1] * (n - delta) + data[j] * delta) / n if j \\u003e 0 and j \\u003c ld else float('inf')\\\",\\n\\\"reason\\\": \\\"The original expression accesses data[j-1] without checking if j is at least 1. In the failing case with len=2, n=4, i=3, j becomes 1 (via clamping logic), but subsequent iterations or specific delta calculations might lead to j=0 or invalid indices causing IndexError"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 48334,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:11:19.121083Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"n \\u003c= 1\\\",\\n  \\\"reason\\\": \\\"The input contains two values (-1e160 and 1e160), so n=2. The condition `n \\u003c 1` is false, skipping the error check for insufficient data points. However, the subsequent calculation `ss / n` results in `inf` (since sum of squares is infinite). The code then attempts to access `.numerator` on this float result, causing an AttributeError. Chang"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 84965,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:12:44.085996Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"n \\u003c= 0\\\",\\n  \\\"reason\\\": \\\"The original condition 'n \\u003c 1' fails for the case where n=1 (e.g., data=[inf]), but more critically, the logic flow shows that when n=2 and ss is inf, mss becomes inf. The code then attempts to access .numerator on a float (mss), which causes an AttributeError. While the immediate error is accessing attributes on a float, the root cause in t"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 86550,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:14:10.639043Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"n \\u003c= 1\\\",\\n  \\\"reason\\\": \\\"The condition `n \\u003c 1` fails to catch the case where `n=2` but the sum of squares (`ss`) is infinite, leading to an attempt to access `.numerator` on a float. Changing it to `n \\u003c= 1` ensures that if `n` is valid (\\u003e=1), we proceed; however, the real issue is that `mss` becomes `inf` when `ss` is `inf`. The provided feedback indicates"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 16100,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:14:26.754728Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"w.fill(' '.join(text.strip().split())[:width])\\\",\\n  \\\"reason\\\": \\\"The original expression returns the full truncated string without ensuring it fits within the specified width when the text is extremely long and contains no spaces. By slicing the joined string to `:width`, we guarantee the result length does not exceed the requested width, fixing the assertion error where the "
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 74053,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:15:40.872041Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"w.fill(' '.join(text.strip().split())[:width])\\\",\\n  \\\"reason\\\": \\\"The original expression returns the full truncated string without adding the '...' placeholder. The test expects 'xxxx [...]' (prefix + ellipsis), but the current logic only returns the first N characters ('xxxx'). Adding [:width] ensures the output length matches the width constraint, allowing the subsequent lo"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 16641,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:15:57.516245Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"w.fill(' '.join(text.strip().split())[:width])\\\",\\n  \\\"reason\\\": \\\"The original expression truncates the entire joined string to `width` characters, losing the prefix before the ellipsis. The fix slices only the truncated part after joining, allowing the `TextWrapper` logic to prepend the ellipsis correctly.\\\"\\n,\\n  \\\"secondSite\\\": \\\"\\\",\\n  \\\"secondExpression\\\": \\\"\\\"\\n}\",\"done\""
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 20861,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:16:18.382767Z\",\"response\":\"{\\n  \\\"site\\\": \\\"1\\\",\\n  \\\"expression\\\": \\\"TextWrapper(width=width, len=len(text), **kwargs)\\\",\\n  \\\"reason\\\": \\\"The test expects the first line to be exactly 'Did you say' (length 12) without a trailing space. The default TextWrapper adds spaces after words if they fit within the width limit. By explicitly setting len=len(text), we force the wrapper to treat the input as a single block where no extra padding is added b"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 77996,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:17:36.449823Z\",\"response\":\"{\\n  \\\"site\\\": \\\"1\\\",\\n  \\\"expression\\\": \\\"TextWrapper(width=width, len=len(text), **kwargs)\\\",\\n  \\\"reason\\\": \\\"The error log indicates that TextWrapper.__init__() received an unexpected keyword argument 'len'. The original code passed 'len' as a kwarg to the constructor, which is invalid. However, the diagnostic feedback suggests checking boundaries and intermediate values. The test failure shows an extra space in the"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 17648,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:17:54.094677Z\",\"response\":\"{\\n  \\\"site\\\": \\\"1\\\",\\n  \\\"expression\\\": \\\"TextWrapper(width=width, len=len(text), **kwargs)\\\",\\n  \\\"reason\\\": \\\"The TextWrapper class does not accept a 'len' keyword argument; the length of text is handled internally or via other means. Passing len=len(text) causes a TypeError.\\\"\\n,\\n  \\\"secondSite\\\": \\\"\\\",\\n  \\\"secondExpression\\\": \\\"\\\"\\n}\",\"done\":true,\"done_reason\":\"stop\",\"context\":[248045,846,198,10071,364,264,32314,"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 16866,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:18:10.975131Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))\\\",\\n  \\\"reason\\\": \\\"The original expression returns the full filled string without truncation, causing 'hello w' instead of 'hello'. The fix truncates the joined text to the specified width and appends the placeholder.\\\"\\n}\",\"done\":true,\"done_reason\":\"stop\",\"context\":[248045,846,198,6347,279,2"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 26261,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:18:37.269606Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))\\\",\\n  \\\"reason\\\": \\\"The original expression passes the full collapsed text to `w.fill()`, which respects the width limit internally but appends the placeholder even when the truncated result fits within the width without needing truncation (causing 'hello w' instead of 'hello'). The fix manual"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 22809,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:19:00.109805Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))\\\",\\n  \\\"reason\\\": \\\"The original code returns the full wrapped text without truncation or placeholder handling. The test expects truncation at 'width' and appending an empty placeholder, resulting in 'hello'. The fix slices the joined text to fit within width and explicitly adds the placeholde"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 18455,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:19:18.579786Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"_joinrealpath(filename, filename, strict, {})\\\",\\n  \\\"reason\\\": \\\"The input '//foo' is an absolute path. The original code prepends an empty string (filename[:0]) to it before calling _joinrealpath, which treats the result as a relative path and resolves it to '/foo'. Removing the slice preserves the absolute nature of the input, resulting in '//foo'.\\\"\\n}\",\"done\":true,\"done_re"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 18579,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:19:37.23773Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"_joinrealpath(filename, filename, strict, {})\\\",\\n  \\\"reason\\\": \\\"The original call used `filename[:0]` which truncates the string to an empty prefix, causing leading slashes in paths like '//foo' to be lost during path joining. Removing the slice preserves the full input string, ensuring canonical paths with multiple leading slashes are handled correctly by the underlying logic"
+    },
+    {
+      "url": "http://127.0.0.1:11435/api/generate",
+      "status": 200,
+      "elapsedMs": 17639,
+      "model": "qwen3.5:9b",
+      "seed": 42,
+      "num_predict": 700,
+      "responsePreview": "{\"model\":\"qwen3.5:9b\",\"created_at\":\"2026-12-29T21:19:54.879395Z\",\"response\":\"{\\n  \\\"site\\\": \\\"2\\\",\\n  \\\"expression\\\": \\\"_joinrealpath(filename, filename, strict, {})\\\",\\n  \\\"reason\\\": \\\"The original call used `filename[:0]` which strips the leading slash from paths like '//foo', causing the result to be '/foo' instead of '//foo'. Changing it to `filename` preserves the leading slash for absolute paths while maintaining ordinary behavior for relative paths.\\\"\\n,\\n  \\\"secondSite\\\": \\\"\\\",\\n  \\\"seco"
+    }
+  ],
+  "results": [
+    {
+      "id": 161259,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1e-100,2e-100,3e-100],[1e-62,2e-62,3e-62]), 1.0)\nAssertionError: 0.8997827589086393 != 1.0\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "5",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1e-100,2e-100,3e-100],[1e-62,2e-62,3e-62]), 1.0)\nAssertionError: 0.8997827589086393 != 1.0\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.25,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 162743,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1075,8 +1075,8 @@\n         x = _rank(x, start=start)\n         y = _rank(y, start=start)\n     else:\n-        xbar = fsum(x) / n\n-        ybar = fsum(y) / n\n+        xbar = (Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n)\n+        ybar = (Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n)\n         x = [xi - xbar for xi in x]\n         y = [yi - ybar for yi in y]\n     sxy = sumprod(x, y)\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1700000000000000256,1700000000000000512,1700000000000000768],[1700000000000001280,1700000000000001536,1700000000000001792]), 1.0)\nAssertionError: -0.2 != 1.0\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.16,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158753,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Halve before adding only on float overflow",
+          "outcome": "Passed 16 tests",
+          "proposal": "data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2",
+          "site": "6",
+          "line": 622,
+          "edit": {
+            "start": 20066,
+            "end": 20093,
+            "expression": "data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2"
+          },
+          "model": "Rule search · Halve before adding only on float overflow",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -619,7 +619,7 @@\n         return data[n // 2]\n     else:\n         i = n // 2\n-        return (data[i - 1] + data[i]) / 2\n+        return (data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2)\n \n \n def median_low(data):\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.median([1e308,1e308]), 1e308)\nAssertionError: inf != 1e+308\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.09,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158752,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · -200],[-1e-200,1e-200]), 1.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1088, in correlation\n    raise StatisticsError('at least one of the inputs is constant')\nsubject.StatisticsError: at least one of the inputs is constant\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "11",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "2",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"/tmp/workspace/subject.py\", line 1086, in correlation\n    return sxy / sqrt(sxx * syy)\n           ~~~~^~~~~~~~~~~~~~~~~\nZeroDivisionError: float division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([-1e-200,1e-200],[-1e-200,1e-200]), 1.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1088, in correlation\n    raise StatisticsError('at least one of the inputs is constant')\nsubject.StatisticsError: at least one of the inputs is constant\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.25,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158755,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "total < 0",
+          "site": "2",
+          "line": 596,
+          "edit": {
+            "start": 19312,
+            "end": 19322,
+            "expression": "total < 0"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "n <= 1",
+          "site": "8",
+          "line": 572,
+          "edit": {
+            "start": 18439,
+            "end": 18444,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "x <= 0",
+          "site": "12",
+          "line": 577,
+          "edit": {
+            "start": 18649,
+            "end": 18654,
+            "expression": "x <= 0"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The input values are positive (1e-320), so the sum of their reciprocals is positive. The condition `total <= 0` incorrectly triggers an error for valid positive results due to floating-point underflow",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "total < 0",
+          "site": "2",
+          "model": "Model fallback · The input values are positive (1e-320), so the sum of their reciprocals is positive. The condition `total <= 0` incorrectly triggers an error for valid positive results due to floating-point underflow"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The input values (1e-320) are so small that their reciprocals (1e+320) exceed the maximum representable float, resulting in infinity. Dividing sum_weights (2) by infinity yields 0.0, causing precision",
+          "outcome": "Empty or unchanged expression. Change the operation itself.",
+          "proposal": "_convert(sum_weights / total, T)",
+          "site": "3",
+          "model": "Model fallback · The input values (1e-320) are so small that their reciprocals (1e+320) exceed the maximum representable float, resulting in infinity. Dividing sum_weights (2) by infinity yields 0.0, causing precision"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The invariant 'total > 0' is violated for very small positive numbers (e.g., 1e-320) due to floating-point underflow resulting in 'inf' or loss of precision, causing the division to return 0.0 instead",
+          "outcome": "Invalid AST edit. invalid syntax",
+          "proposal": "_convert(sum_weights / total, T) if total > 0 else raise StatisticsError('Weighted sum must be positive')",
+          "site": "3",
+          "line": 598,
+          "edit": {
+            "start": 19398,
+            "end": 19430,
+            "expression": "_convert(sum_weights / total, T) if total > 0 else raise StatisticsError('Weighted sum must be positive')"
+          },
+          "model": "Model fallback · The invariant 'total > 0' is violated for very small positive numbers (e.g., 1e-320) due to floating-point underflow resulting in 'inf' or loss of precision, causing the division to return 0.0 instead"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+      "modelCalls": 3,
+      "seconds": 115.59,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 158759,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Use exact intermediates for overflowing interpolation",
+          "outcome": "1 failed, 0 skipped · les([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-8.999999999999999e+307, 0.0, 8.999999999999999e+307] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-8.999999999999999e+307\n-9e+307\n\n- [-8.999999999999999e+307, 0.0, 8.999999999999999e+307]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "float((Fraction(data[j - 1]) * (n - delta) + Fraction(data[j]) * delta) / n) if type(data[j - 1]) is float and type(data[j]) is float and max(abs(data[j - 1]), abs(data[j])) < float(\"inf\") and abs((data[j - 1] * (n - delta) + data[j] * delta) / n) == float(\"inf\") else (data[j - 1] * (n - delta) + data[j] * delta) / n",
+          "site": "4",
+          "line": 862,
+          "edit": {
+            "start": 28658,
+            "end": 28707,
+            "expression": "float((Fraction(data[j - 1]) * (n - delta) + Fraction(data[j]) * delta) / n) if type(data[j - 1]) is float and type(data[j]) is float and max(abs(data[j - 1]), abs(data[j])) < float(\"inf\") and abs((data[j - 1] * (n - delta) + data[j] * delta) / n) == float(\"inf\") else (data[j - 1] * (n - delta) + data[j] * delta) / n"
+          },
+          "model": "Rule search · Use exact intermediates for overflowing interpolation"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Use exact intermediates for overflowing interpolation",
+          "outcome": "1 failed, 0 skipped · cent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "float((Fraction(data[j]) * (n - delta) + Fraction(data[j + 1]) * delta) / n) if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n",
+          "site": "14",
+          "line": 852,
+          "edit": {
+            "start": 28188,
+            "end": 28237,
+            "expression": "float((Fraction(data[j]) * (n - delta) + Fraction(data[j + 1]) * delta) / n) if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n"
+          },
+          "model": "Rule search · Use exact intermediates for overflowing interpolation"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · cent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "n <= 1",
+          "site": "6",
+          "line": 841,
+          "edit": {
+            "start": 27835,
+            "end": 27840,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · ject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 846, in quantiles\n    raise StatisticsError('must have at least two data points')\nsubject.StatisticsError: must have at least two data points\n",
+          "proposal": "ld <= 2",
+          "site": "9",
+          "line": 845,
+          "edit": {
+            "start": 27946,
+            "end": 27952,
+            "expression": "ld <= 2"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression attempts to handle infinity but fails because the condition `abs(...) == float('inf')` is evaluated on the result of the division, which causes an overflow before the check can",
+          "outcome": "3 failed, 0 skipped ·  < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n)\n                                                                                                         ~~~~^^^^^^^\nIndexError: list index out of range\n",
+          "proposal": "(data[j - 1] * (n - delta) + data[j] * delta) / n if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n",
+          "site": "4",
+          "line": 862,
+          "edit": {
+            "start": 28658,
+            "end": 28707,
+            "expression": "(data[j - 1] * (n - delta) + data[j] * delta) / n if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n"
+          },
+          "model": "Model fallback · The original expression attempts to handle infinity but fails because the condition `abs(...) == float('inf')` is evaluated on the result of the division, which causes an overflow before the check can"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "",
+          "outcome": "Invalid site or expression.",
+          "proposal": "",
+          "site": "",
+          "model": "Model fallback · "
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression accesses data[j-1] without checking if j is at least 1. In the failing case with len=2, n=4, i=3, j becomes 1 (via clamping logic), but subsequent iterations or specific delta ",
+          "outcome": "1 failed, 0 skipped · cent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "(data[j - 1] * (n - delta) + data[j] * delta) / n if j > 0 and j < ld else float('inf')",
+          "site": "4",
+          "line": 862,
+          "edit": {
+            "start": 28658,
+            "end": 28707,
+            "expression": "(data[j - 1] * (n - delta) + data[j] * delta) / n if j > 0 and j < ld else float('inf')"
+          },
+          "model": "Model fallback · The original expression accesses data[j-1] without checking if j is at least 1. In the failing case with len=2, n=4, i=3, j becomes 1 (via clamping logic), but subsequent iterations or specific delta "
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+      "modelCalls": 3,
+      "seconds": 183.48,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 158751,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · ssertEqual(subject.linear_regression([0.0,1e-200],[0.0,1e-200]), (1.0,0.0))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1147, in linear_regression\n    raise StatisticsError('x is constant')\nsubject.StatisticsError: x is constant\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "7",
+          "line": 1138,
+          "edit": {
+            "pair": [
+              {
+                "start": 37855,
+                "end": 37866,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 37882,
+                "end": 37893,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Scale both inner products by the same power of two",
+          "outcome": "Passed 16 tests",
+          "proposal": "sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0",
+          "site": "11",
+          "line": 1142,
+          "edit": {
+            "pair": [
+              {
+                "start": 38057,
+                "end": 38076,
+                "expression": "sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0"
+              },
+              {
+                "start": 38133,
+                "end": 38146,
+                "expression": "sumprod((v * 2.0**900 for v in x),x) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, x)"
+              }
+            ]
+          },
+          "model": "Rule search · Scale both inner products by the same power of two",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1139,8 +1139,8 @@\n         ybar = fsum(y) / n\n         x = [xi - xbar for xi in x]  # List because used three times below\n         y = (yi - ybar for yi in y)  # Generator because only used once below\n-    sxy = sumprod(x, y) + 0.0        # Add zero to coerce result to a float\n-    sxx = sumprod(x, x)\n+    sxy = (sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0)        # Add zero to coerce result to a float\n+    sxx = (sumprod((v * 2.0**900 for v in x),x) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, x))\n     try:\n         slope = sxy / sxx   # equivalent to:  covariance(x, y) / variance(x)\n     except ZeroDivisionError:\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"/tmp/workspace/subject.py\", line 1145, in linear_regression\n    slope = sxy / sxx   # equivalent to:  covariance(x, y) / variance(x)\n            ~~~~^~~~~\nZeroDivisionError: float division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.linear_regression([0.0,1e-200],[0.0,1e-200]), (1.0,0.0))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1147, in linear_regression\n    raise StatisticsError('x is constant')\nsubject.StatisticsError: x is constant\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.33,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158760,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Recompute overflowing centered products before division",
+          "outcome": "Passed 16 tests",
+          "proposal": "float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1)",
+          "site": "2",
+          "line": 1040,
+          "edit": {
+            "start": 34147,
+            "end": 34160,
+            "expression": "float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1)"
+          },
+          "model": "Rule search · Recompute overflowing centered products before division",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1037,7 +1037,7 @@\n     xbar = fsum(x) / n\n     ybar = fsum(y) / n\n     sxy = sumprod((xi - xbar for xi in x), (yi - ybar for yi in y))\n-    return sxy / (n - 1)\n+    return (float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1))\n \n \n def correlation(x, y, /, *, method='linear'):\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.covariance([-7e153,-7e153,7e153,7e153],[-7e153,-7e153,7e153,7e153]), 6.533333333333333e307)\nAssertionError: inf != 6.533333333333333e+307\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.08,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158756,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Accumulate large finite floats exactly and convert the mean back to float",
+          "outcome": "Passed 16 tests",
+          "proposal": "sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data)",
+          "site": "3",
+          "line": 510,
+          "edit": {
+            "pair": [
+              {
+                "start": 16429,
+                "end": 16439,
+                "expression": "sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data)"
+              },
+              {
+                "start": 16549,
+                "end": 16558,
+                "expression": "float(total / n)"
+              }
+            ]
+          },
+          "model": "Rule search · Accumulate large finite floats exactly and convert the mean back to float",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -507,10 +507,10 @@\n                 for n, x in enumerate(iterable, start=1):\n                     yield x\n             data = count(data)\n-        total = fsum(data)\n-        if not n:\n-            raise StatisticsError('fmean requires at least one data point')\n-        return total / n\n+        total = (sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data))\n+        if not n:\n+            raise StatisticsError('fmean requires at least one data point')\n+        return (float(total / n))\n     if not isinstance(weights, (list, tuple)):\n         weights = list(weights)\n     try:\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.fmean([1e308,1e308]), 1e308)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 510, in fmean\n    total = fsum(data)\n            ^^^^^^^^^^\nOverflowError: intermediate overflow in fsum\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.16,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158754,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · mu=0.0), 1e160)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 992, in pstdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n                               ^^^^^^^^^^^^^\nAttributeError: 'float' object has no attribute 'numerator'\n",
+          "proposal": "n <= 1",
+          "site": "2",
+          "line": 987,
+          "edit": {
+            "start": 32437,
+            "end": 32442,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The input contains two values (-1e160 and 1e160), so n=2. The condition `n < 1` is false, skipping the error check for insufficient data points. However, the subsequent calculation `ss / n` results in",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "n <= 1",
+          "site": "2",
+          "model": "Model fallback · The input contains two values (-1e160 and 1e160), so n=2. The condition `n < 1` is false, skipping the error check for insufficient data points. However, the subsequent calculation `ss / n` results in"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "",
+          "outcome": "Invalid site or expression.",
+          "proposal": "",
+          "site": "",
+          "model": "Model fallback · "
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "",
+          "outcome": "Invalid site or expression.",
+          "proposal": "",
+          "site": "",
+          "model": "Model fallback · "
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.pstdev([-1e160,1e160], mu=0.0), 1e160)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 992, in pstdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n                               ^^^^^^^^^^^^^\nAttributeError: 'float' object has no attribute 'numerator'\n",
+      "modelCalls": 3,
+      "seconds": 219.94,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 69364,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 16,
+      "status": "already passing",
+      "trials": [],
+      "message": "16 / 16 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 71100,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 16,
+      "status": "already passing",
+      "trials": [],
+      "message": "16 / 16 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 163030,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped ·  recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertTrue(subject.correlation([-96.58825002910613,-33.41758764126037,80.88757048749329,24.053051499453687],[-243.97798201783226,-86.05132604821785,199.7115692736663,57.62527180356729]) <= 1.0)\nAssertionError: False is not true\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "5",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertTrue(subject.correlation([-96.58825002910613,-33.41758764126037,80.88757048749329,24.053051499453687],[-243.97798201783226,-86.05132604821785,199.7115692736663,57.62527180356729]) <= 1.0)\nAssertionError: False is not true\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.25,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 160633,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression returns the full truncated string without ensuring it fits within the specified width when the text is extremely long and contains no spaces. By slicing the joined string to `:",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',width=10), 'xxxx [...]')\nAssertionError: 'xxxxxxxxxx' != 'xxxx [...]'\n- xxxxxxxxxx\n+ xxxx [...]\n\n",
+          "proposal": "w.fill(' '.join(text.strip().split())[:width])",
+          "site": "2",
+          "line": 411,
+          "edit": {
+            "start": 16932,
+            "end": 16970,
+            "expression": "w.fill(' '.join(text.strip().split())[:width])"
+          },
+          "model": "Model fallback · The original expression returns the full truncated string without ensuring it fits within the specified width when the text is extremely long and contains no spaces. By slicing the joined string to `:"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "",
+          "outcome": "Invalid site or expression.",
+          "proposal": "",
+          "site": "",
+          "model": "Model fallback · "
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression truncates the entire joined string to `width` characters, losing the prefix before the ellipsis. The fix slices only the truncated part after joining, allowing the `TextWrapper",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "w.fill(' '.join(text.strip().split())[:width])",
+          "site": "2",
+          "model": "Model fallback · The original expression truncates the entire joined string to `width` characters, losing the prefix before the ellipsis. The fix slices only the truncated part after joining, allowing the `TextWrapper"
+        }
+      ],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',width=10), 'xxxx [...]')\nAssertionError: '[...]' != 'xxxx [...]'\n- [...]\n+ xxxx [...]\n\n\nNo matching expression rules.",
+      "modelCalls": 3,
+      "seconds": 106.86,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 139065,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Model fallback",
+          "reason": "The test expects the first line to be exactly 'Did you say' (length 12) without a trailing space. The default TextWrapper adds spaces after words if they fit within the width limit. By explicitly sett",
+          "outcome": "4 failed, 0 skipped · ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 383, in wrap\n    w = (TextWrapper(width=width, len=len(text), **kwargs))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: TextWrapper.__init__() got an unexpected keyword argument 'len'\n",
+          "proposal": "TextWrapper(width=width, len=len(text), **kwargs)",
+          "site": "1",
+          "line": 383,
+          "edit": {
+            "start": 15810,
+            "end": 15844,
+            "expression": "TextWrapper(width=width, len=len(text), **kwargs)"
+          },
+          "model": "Model fallback · The test expects the first line to be exactly 'Did you say' (length 12) without a trailing space. The default TextWrapper adds spaces after words if they fit within the width limit. By explicitly sett"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "",
+          "outcome": "Invalid site or expression.",
+          "proposal": "",
+          "site": "",
+          "model": "Model fallback · "
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The TextWrapper class does not accept a 'len' keyword argument; the length of text is handled internally or via other means. Passing len=len(text) causes a TypeError.",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "TextWrapper(width=width, len=len(text), **kwargs)",
+          "site": "1",
+          "model": "Model fallback · The TextWrapper class does not accept a 'len' keyword argument; the length of text is handled internally or via other means. Passing len=len(text) causes a TypeError."
+        }
+      ],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.wrap('Did you say \"supercalifragilisticexpialidocious?\"',12), ['Did you say','\"supercalifr','agilisticexp','ialidocious?','\"'])\nAssertionError: Lists differ: ['Did you say ', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"'] != ['Did you say', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n\nFirst differing element 0:\n'Did you say '\n'Did you say'\n\n- ['Did you say ', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n?              -\n\n+ ['Did you say', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n\nNo matching expression rules.",
+      "modelCalls": 3,
+      "seconds": 116.58,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 87684,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression returns the full filled string without truncation, causing 'hello w' instead of 'hello'. The fix truncates the joined text to the specified width and appends the placeholder.",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('hello world!!!!!!', width=7, placeholder=''), 'hello')\nAssertionError: 'hello w' != 'hello'\n- hello w\n?      --\n+ hello\n\n",
+          "proposal": "return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))",
+          "site": "2",
+          "line": 411,
+          "edit": {
+            "start": 16932,
+            "end": 16970,
+            "expression": "w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))"
+          },
+          "model": "Model fallback · The original expression returns the full filled string without truncation, causing 'hello w' instead of 'hello'. The fix truncates the joined text to the specified width and appends the placeholder."
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original expression passes the full collapsed text to `w.fill()`, which respects the width limit internally but appends the placeholder even when the truncated result fits within the width without",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))",
+          "site": "2",
+          "model": "Model fallback · The original expression passes the full collapsed text to `w.fill()`, which respects the width limit internally but appends the placeholder even when the truncated result fits within the width without"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original code returns the full wrapped text without truncation or placeholder handling. The test expects truncation at 'width' and appending an empty placeholder, resulting in 'hello'. The fix sli",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "return w.fill(' '.join(text.strip().split())[:width] + kwargs.get('placeholder', ''))",
+          "site": "2",
+          "model": "Model fallback · The original code returns the full wrapped text without truncation or placeholder handling. The test expects truncation at 'width' and appending an empty placeholder, resulting in 'hello'. The fix sli"
+        }
+      ],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('hello world!!!!!!', width=7, placeholder=''), 'hello')\nAssertionError: 'hello w' != 'hello'\n- hello w\n?      --\n+ hello\n\n\nNo matching expression rules.",
+      "modelCalls": 3,
+      "seconds": 66.01,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 59250,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Measure indentation with normalized newlines and preserve original endings",
+          "outcome": "Passed 6 tests",
+          "proposal": "_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n'))",
+          "site": "8",
+          "line": 436,
+          "edit": {
+            "start": 17860,
+            "end": 17896,
+            "expression": "_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n'))"
+          },
+          "model": "Rule search · Measure indentation with normalized newlines and preserve original endings",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -433,7 +433,7 @@\n     # all lines.\n     margin = None\n     text = _whitespace_only_re.sub('', text)\n-    indents = _leading_whitespace_re.findall(text)\n+    indents = (_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n')))\n     for indent in indents:\n         if margin is None:\n             margin = indent\n"
+        }
+      ],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.dedent('  hello\\r\\n\\r\\n  world\\r\\n'), 'hello\\r\\n\\r\\nworld\\r\\n')\nAssertionError: '  hello\\r\\n\\r\\n  world\\r\\n' != 'hello\\r\\n\\r\\nworld\\r\\n'\n-   hello\r\n? --\n+ hello\r\n  \r\n-   world\r\n? --\n+ world\r\n\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.04,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 117201,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 9,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Preserve a shared double-slash root for text and byte paths",
+          "outcome": "Passed 9 tests",
+          "proposal": "sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0]",
+          "site": "3",
+          "line": 573,
+          "edit": {
+            "start": 17176,
+            "end": 17201,
+            "expression": "sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0]"
+          },
+          "model": "Rule search · Preserve a shared double-slash root for text and byte paths",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -570,7 +570,7 @@\n                 common = s1[:i]\n                 break\n \n-        prefix = sep if isabs else sep[:0]\n+        prefix = (sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0])\n         return prefix + sep.join(common)\n     except (TypeError, AttributeError):\n         genericpath._check_arg_types('commonpath', *paths)\n"
+        }
+      ],
+      "message": "8 / 9 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_00\n    self.assertEqual(subject.commonpath(['//foo/bar','//foo/baz']), '//foo')\nAssertionError: '/foo' != '//foo'\n- /foo\n+ //foo\n? +\n\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.06,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 117338,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 9,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Model fallback",
+          "reason": "The input '//foo' is an absolute path. The original code prepends an empty string (filename[:0]) to it before calling _joinrealpath, which treats the result as a relative path and resolves it to '/foo",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_00\n    self.assertEqual(subject.realpath('//foo'), '//foo')\nAssertionError: '/foo' != '//foo'\n- /foo\n+ //foo\n? +\n\n",
+          "proposal": "_joinrealpath(filename, filename, strict, {})",
+          "site": "2",
+          "line": 424,
+          "edit": {
+            "start": 12833,
+            "end": 12882,
+            "expression": "_joinrealpath(filename, filename, strict, {})"
+          },
+          "model": "Model fallback · The input '//foo' is an absolute path. The original code prepends an empty string (filename[:0]) to it before calling _joinrealpath, which treats the result as a relative path and resolves it to '/foo"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original call used `filename[:0]` which truncates the string to an empty prefix, causing leading slashes in paths like '//foo' to be lost during path joining. Removing the slice preserves the full",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "_joinrealpath(filename, filename, strict, {})",
+          "site": "2",
+          "model": "Model fallback · The original call used `filename[:0]` which truncates the string to an empty prefix, causing leading slashes in paths like '//foo' to be lost during path joining. Removing the slice preserves the full"
+        },
+        {
+          "origin": "Model fallback",
+          "reason": "The original call used `filename[:0]` which strips the leading slash from paths like '//foo', causing the result to be '/foo' instead of '//foo'. Changing it to `filename` preserves the leading slash ",
+          "outcome": "Repeated edit. No tests counted.",
+          "proposal": "_joinrealpath(filename, filename, strict, {})",
+          "site": "2",
+          "model": "Model fallback · The original call used `filename[:0]` which strips the leading slash from paths like '//foo', causing the result to be '/foo' instead of '//foo'. Changing it to `filename` preserves the leading slash "
+        }
+      ],
+      "message": "8 / 9 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_00\n    self.assertEqual(subject.realpath('//foo'), '//foo')\nAssertionError: '/foo' != '//foo'\n- /foo\n+ //foo\n? +\n\n\nNo matching expression rules.",
+      "modelCalls": 3,
+      "seconds": 54.76,
+      "signature": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911"
+    },
+    {
+      "id": 106498,
+      "model": "Hybrid · Qwen 9B",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 3,
+      "status": "already passing",
+      "trials": [],
+      "message": "3 / 3 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    }
+  ]
+}

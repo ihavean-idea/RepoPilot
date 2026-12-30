@@ -1,0 +1,107 @@
+{
+  "hashes": {
+    "hybrid.js": "f6a7e5a8915aae6f2acb21ce8d6a605cf24401dc1de789d18b5e32c2082233d1",
+    "syntax.js": "27e4b199dc0ddee92c651709c399f6361fede3511801c5ae7db44f60f9ff6ffa",
+    "routing.js": "829f710b7dc7b0bed07b4f9bcbadd8d6b3c5d195d45372afd145588d8a2cedd1"
+  },
+  "results": [
+    {
+      "id": "H01",
+      "group": "variant",
+      "status": "passed",
+      "desc": "stdev([-1e160, 1e160], xbar=0.0) — sibling caller of _ss",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": "Rule search",
+      "reason": "Use exact Fraction intermediates when known-mean squared deviation overflows"
+    },
+    {
+      "id": "H02",
+      "group": "variant",
+      "status": "unresolved",
+      "desc": "pvariance([-1e160, 1e160], mu=0.0) — sibling caller of _ss",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": null,
+      "reason": null
+    },
+    {
+      "id": "H03",
+      "group": "variant",
+      "status": "passed",
+      "desc": "harmonic_mean([1e-320, 2e-320], weights=[1, 2]) — weighted subnormals",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": "Rule search",
+      "reason": "Use exact Fraction reciprocals when positive subnormal floats overflow"
+    },
+    {
+      "id": "H04",
+      "group": "variant",
+      "status": "passed",
+      "desc": "quantiles([-6e307, 6e307], n=4, method=\"inclusive\") — inclusive branch",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": "Rule search",
+      "reason": "Use exact intermediates for overflowing interpolation"
+    },
+    {
+      "id": "H05",
+      "group": "variant",
+      "status": "passed",
+      "desc": "realpath(b\"//srv/a/../b\") == b\"//srv/b\" — bytes + parent traversal",
+      "baselineFailed": 1,
+      "totalTests": 3,
+      "trials": 1,
+      "origin": "Rule search",
+      "reason": "Preserve POSIX double-slash root while normalizing 1 or 3+ leading slashes"
+    },
+    {
+      "id": "H06",
+      "group": "variant",
+      "status": "already passing",
+      "desc": "wrap(\"one two three \\\"abcdefghijklmnopqrstuv\\\"\", 13) — exact boundary",
+      "trials": 0
+    },
+    {
+      "id": "H07",
+      "group": "unseen",
+      "status": "already passing",
+      "desc": "geometric_mean([1e-320, 1e-320]) — unseen function",
+      "trials": 0
+    },
+    {
+      "id": "H08",
+      "group": "unseen",
+      "status": "passed",
+      "desc": "median([-1.5e308, -1.5e308]) — negative overflow variant",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": "Rule search",
+      "reason": "Halve before adding only on float overflow"
+    },
+    {
+      "id": "H09",
+      "group": "unseen",
+      "status": "already passing",
+      "desc": "normpath(\"//a/b/../c\") — unseen function",
+      "trials": 0
+    },
+    {
+      "id": "H10",
+      "group": "unseen",
+      "status": "unresolved",
+      "desc": "variance([-1e200, 1e200]) — unseen large-float variance",
+      "baselineFailed": 1,
+      "totalTests": 2,
+      "trials": 1,
+      "origin": null,
+      "reason": null
+    }
+  ]
+}

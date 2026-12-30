@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "deployment": "dist snapshot (byte-for-byte match to https://repopilot-aii.vercel.app/)",
+    "runtime": "jsdom 26.1.0 + Pyodide 0.27.7 (live local Ollama)",
+    "nodeVersion": "v25.9.0",
+    "platform": "darwin 25.6.0 arm64",
+    "cpu": "Apple M4",
+    "pythonVersion": "3.12.7 (main, Jun  4 2025, 22:38:17) [Clang 19.0.0git (https:/github.com/llvm/llvm-project 0a8cd1ed1f4f35905df318015b",
+    "ollamaBase": "http://127.0.0.1:11435",
+    "ollamaVersion": "0.40.26",
+    "modelTag": "qwen3.5:9b",
+    "modelDigest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "modelSize": 7639229431,
+    "modelDetails": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "",
+      "runner": "mlx"
+    }
+  },
+  "mode": "offline",
+  "key": "rp.comparison.offline.v2",
+  "startedAt": "2026-12-29T21:05:25.634Z",
+  "finishedAt": "2026-12-29T21:05:29.103Z",
+  "elapsedSeconds": 3.47,
+  "statusText": "Comparison complete. Expand case results for the evidence.",
+  "countText": "20 / 20 runs completed · 3 already passing · 0 errors · 10 rule fixes · 0 model fixes",
+  "tagsChecks": 0,
+  "totalModelCalls": 0,
+  "callLog": [],
+  "results": [
+    {
+      "id": 161259,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1e-100,2e-100,3e-100],[1e-62,2e-62,3e-62]), 1.0)\nAssertionError: 0.8997827589086393 != 1.0\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "5",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1e-100,2e-100,3e-100],[1e-62,2e-62,3e-62]), 1.0)\nAssertionError: 0.8997827589086393 != 1.0\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.28,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 162743,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1075,8 +1075,8 @@\n         x = _rank(x, start=start)\n         y = _rank(y, start=start)\n     else:\n-        xbar = fsum(x) / n\n-        ybar = fsum(y) / n\n+        xbar = (Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n)\n+        ybar = (Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n)\n         x = [xi - xbar for xi in x]\n         y = [yi - ybar for yi in y]\n     sxy = sumprod(x, y)\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([1700000000000000256,1700000000000000512,1700000000000000768],[1700000000000001280,1700000000000001536,1700000000000001792]), 1.0)\nAssertionError: -0.2 != 1.0\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.17,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158753,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Halve before adding only on float overflow",
+          "outcome": "Passed 16 tests",
+          "proposal": "data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2",
+          "site": "6",
+          "line": 622,
+          "edit": {
+            "start": 20066,
+            "end": 20093,
+            "expression": "data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2"
+          },
+          "model": "Rule search · Halve before adding only on float overflow",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -619,7 +619,7 @@\n         return data[n // 2]\n     else:\n         i = n // 2\n-        return (data[i - 1] + data[i]) / 2\n+        return (data[i - 1] / 2 + data[i] / 2 if type(data[i - 1]) is float and type(data[i]) is float and abs(data[i - 1] + data[i]) == float(\"inf\") else (data[i - 1] + data[i]) / 2)\n \n \n def median_low(data):\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.median([1e308,1e308]), 1e308)\nAssertionError: inf != 1e+308\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.09,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158752,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · -200],[-1e-200,1e-200]), 1.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1088, in correlation\n    raise StatisticsError('at least one of the inputs is constant')\nsubject.StatisticsError: at least one of the inputs is constant\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "11",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "2",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"/tmp/workspace/subject.py\", line 1086, in correlation\n    return sxy / sqrt(sxx * syy)\n           ~~~~^~~~~~~~~~~~~~~~~\nZeroDivisionError: float division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.correlation([-1e-200,1e-200],[-1e-200,1e-200]), 1.0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1088, in correlation\n    raise StatisticsError('at least one of the inputs is constant')\nsubject.StatisticsError: at least one of the inputs is constant\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.28,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158755,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "total < 0",
+          "site": "2",
+          "line": 596,
+          "edit": {
+            "start": 19312,
+            "end": 19322,
+            "expression": "total < 0"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "n <= 1",
+          "site": "8",
+          "line": 572,
+          "edit": {
+            "start": 18439,
+            "end": 18444,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+          "proposal": "x <= 0",
+          "site": "12",
+          "line": 577,
+          "edit": {
+            "start": 18649,
+            "end": 18654,
+            "expression": "x <= 0"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.harmonic_mean([1e-320,1e-320]), 1e-320)\nAssertionError: 0.0 != 1e-320\n",
+      "modelCalls": 0,
+      "seconds": 0.25,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158759,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Use exact intermediates for overflowing interpolation",
+          "outcome": "1 failed, 0 skipped · les([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-8.999999999999999e+307, 0.0, 8.999999999999999e+307] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-8.999999999999999e+307\n-9e+307\n\n- [-8.999999999999999e+307, 0.0, 8.999999999999999e+307]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "float((Fraction(data[j - 1]) * (n - delta) + Fraction(data[j]) * delta) / n) if type(data[j - 1]) is float and type(data[j]) is float and max(abs(data[j - 1]), abs(data[j])) < float(\"inf\") and abs((data[j - 1] * (n - delta) + data[j] * delta) / n) == float(\"inf\") else (data[j - 1] * (n - delta) + data[j] * delta) / n",
+          "site": "4",
+          "line": 862,
+          "edit": {
+            "start": 28658,
+            "end": 28707,
+            "expression": "float((Fraction(data[j - 1]) * (n - delta) + Fraction(data[j]) * delta) / n) if type(data[j - 1]) is float and type(data[j]) is float and max(abs(data[j - 1]), abs(data[j])) < float(\"inf\") and abs((data[j - 1] * (n - delta) + data[j] * delta) / n) == float(\"inf\") else (data[j - 1] * (n - delta) + data[j] * delta) / n"
+          },
+          "model": "Rule search · Use exact intermediates for overflowing interpolation"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Use exact intermediates for overflowing interpolation",
+          "outcome": "1 failed, 0 skipped · cent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "float((Fraction(data[j]) * (n - delta) + Fraction(data[j + 1]) * delta) / n) if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n",
+          "site": "14",
+          "line": 852,
+          "edit": {
+            "start": 28188,
+            "end": 28237,
+            "expression": "float((Fraction(data[j]) * (n - delta) + Fraction(data[j + 1]) * delta) / n) if type(data[j]) is float and type(data[j + 1]) is float and max(abs(data[j]), abs(data[j + 1])) < float(\"inf\") and abs((data[j] * (n - delta) + data[j + 1] * delta) / n) == float(\"inf\") else (data[j] * (n - delta) + data[j + 1] * delta) / n"
+          },
+          "model": "Rule search · Use exact intermediates for overflowing interpolation"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · cent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+          "proposal": "n <= 1",
+          "site": "6",
+          "line": 841,
+          "edit": {
+            "start": 27835,
+            "end": 27840,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · ject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 846, in quantiles\n    raise StatisticsError('must have at least two data points')\nsubject.StatisticsError: must have at least two data points\n",
+          "proposal": "ld <= 2",
+          "site": "9",
+          "line": 845,
+          "edit": {
+            "start": 27946,
+            "end": 27952,
+            "expression": "ld <= 2"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.quantiles([-6e307,6e307], n=4), [-9e307,0.0,9e307])\nAssertionError: Lists differ: [-inf, 0.0, inf] != [-9e+307, 0.0, 9e+307]\n\nFirst differing element 0:\n-inf\n-9e+307\n\n- [-inf, 0.0, inf]\n+ [-9e+307, 0.0, 9e+307]\n",
+      "modelCalls": 0,
+      "seconds": 0.38,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158751,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped · ssertEqual(subject.linear_regression([0.0,1e-200],[0.0,1e-200]), (1.0,0.0))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1147, in linear_regression\n    raise StatisticsError('x is constant')\nsubject.StatisticsError: x is constant\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "7",
+          "line": 1138,
+          "edit": {
+            "pair": [
+              {
+                "start": 37855,
+                "end": 37866,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 37882,
+                "end": 37893,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Scale both inner products by the same power of two",
+          "outcome": "Passed 16 tests",
+          "proposal": "sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0",
+          "site": "11",
+          "line": 1142,
+          "edit": {
+            "pair": [
+              {
+                "start": 38057,
+                "end": 38076,
+                "expression": "sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0"
+              },
+              {
+                "start": 38133,
+                "end": 38146,
+                "expression": "sumprod((v * 2.0**900 for v in x),x) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, x)"
+              }
+            ]
+          },
+          "model": "Rule search · Scale both inner products by the same power of two",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1139,8 +1139,8 @@\n         ybar = fsum(y) / n\n         x = [xi - xbar for xi in x]  # List because used three times below\n         y = (yi - ybar for yi in y)  # Generator because only used once below\n-    sxy = sumprod(x, y) + 0.0        # Add zero to coerce result to a float\n-    sxx = sumprod(x, x)\n+    sxy = (sumprod((v * 2.0**900 for v in x),y) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, y) + 0.0)        # Add zero to coerce result to a float\n+    sxx = (sumprod((v * 2.0**900 for v in x),x) if type(x) in (list,tuple) and all(type(v) is float for v in x) and max(map(abs,x)) < 1e-150 and not proportional else sumprod(x, x))\n     try:\n         slope = sxy / sxx   # equivalent to:  covariance(x, y) / variance(x)\n     except ZeroDivisionError:\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"/tmp/workspace/subject.py\", line 1145, in linear_regression\n    slope = sxy / sxx   # equivalent to:  covariance(x, y) / variance(x)\n            ~~~~^~~~~\nZeroDivisionError: float division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.linear_regression([0.0,1e-200],[0.0,1e-200]), (1.0,0.0))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 1147, in linear_regression\n    raise StatisticsError('x is constant')\nsubject.StatisticsError: x is constant\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.32,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158760,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Recompute overflowing centered products before division",
+          "outcome": "Passed 16 tests",
+          "proposal": "float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1)",
+          "site": "2",
+          "line": 1040,
+          "edit": {
+            "start": 34147,
+            "end": 34160,
+            "expression": "float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1)"
+          },
+          "model": "Rule search · Recompute overflowing centered products before division",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1037,7 +1037,7 @@\n     xbar = fsum(x) / n\n     ybar = fsum(y) / n\n     sxy = sumprod((xi - xbar for xi in x), (yi - ybar for yi in y))\n-    return sxy / (n - 1)\n+    return (float(sum((Fraction(u)-Fraction(xbar))*(Fraction(v)-Fraction(ybar)) for u,v in zip(x,y)) / (n-1)) if abs(sxy)==float(\"inf\") and all(abs(t)<float(\"inf\") for seq in (x,y) for t in seq) else sxy / (n - 1))\n \n \n def correlation(x, y, /, *, method='linear'):\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.covariance([-7e153,-7e153,7e153,7e153],[-7e153,-7e153,7e153,7e153]), 6.533333333333333e307)\nAssertionError: inf != 6.533333333333333e+307\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.08,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158756,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Accumulate large finite floats exactly and convert the mean back to float",
+          "outcome": "Passed 16 tests",
+          "proposal": "sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data)",
+          "site": "3",
+          "line": 510,
+          "edit": {
+            "pair": [
+              {
+                "start": 16429,
+                "end": 16439,
+                "expression": "sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data)"
+              },
+              {
+                "start": 16549,
+                "end": 16558,
+                "expression": "float(total / n)"
+              }
+            ]
+          },
+          "model": "Rule search · Accumulate large finite floats exactly and convert the mean back to float",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -507,10 +507,10 @@\n                 for n, x in enumerate(iterable, start=1):\n                     yield x\n             data = count(data)\n-        total = fsum(data)\n-        if not n:\n-            raise StatisticsError('fmean requires at least one data point')\n-        return total / n\n+        total = (sum(map(Fraction, data)) if type(data) in (list,tuple) and all(type(v) is float and abs(v) < float(\"inf\") for v in data) and any(abs(v) > 1e300 for v in data) else fsum(data))\n+        if not n:\n+            raise StatisticsError('fmean requires at least one data point')\n+        return (float(total / n))\n     if not isinstance(weights, (list, tuple)):\n         weights = list(weights)\n     try:\n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.fmean([1e308,1e308]), 1e308)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 510, in fmean\n    total = fsum(data)\n            ^^^^^^^^^^\nOverflowError: intermediate overflow in fsum\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.16,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 158754,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · mu=0.0), 1e160)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 992, in pstdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n                               ^^^^^^^^^^^^^\nAttributeError: 'float' object has no attribute 'numerator'\n",
+          "proposal": "n <= 1",
+          "site": "2",
+          "line": 987,
+          "edit": {
+            "start": 32437,
+            "end": 32442,
+            "expression": "n <= 1"
+          },
+          "model": "Rule search · Change endpoint inclusion"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.pstdev([-1e160,1e160], mu=0.0), 1e160)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 992, in pstdev\n    return _float_sqrt_of_frac(mss.numerator, mss.denominator)\n                               ^^^^^^^^^^^^^\nAttributeError: 'float' object has no attribute 'numerator'\n",
+      "modelCalls": 0,
+      "seconds": 0.08,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 69364,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 16,
+      "status": "already passing",
+      "trials": [],
+      "message": "16 / 16 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 71100,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 16,
+      "status": "already passing",
+      "trials": [],
+      "message": "16 / 16 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 163030,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 16,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Center large integer coordinates before rounding",
+          "outcome": "1 failed, 0 skipped ·  recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertTrue(subject.correlation([-96.58825002910613,-33.41758764126037,80.88757048749329,24.053051499453687],[-243.97798201783226,-86.05132604821785,199.7115692736663,57.62527180356729]) <= 1.0)\nAssertionError: False is not true\n",
+          "proposal": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n",
+          "site": "14",
+          "line": 1078,
+          "edit": {
+            "pair": [
+              {
+                "start": 35616,
+                "end": 35627,
+                "expression": "Fraction(sum(x), n) if all(type(t) is int for t in x) and any(abs(t) >= 2**53 for t in x) else fsum(x) / n"
+              },
+              {
+                "start": 35643,
+                "end": 35654,
+                "expression": "Fraction(sum(y), n) if all(type(t) is int for t in y) and any(abs(t) >= 2**53 for t in y) else fsum(y) / n"
+              }
+            ]
+          },
+          "model": "Rule search · Center large integer coordinates before rounding"
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Rescale extreme vector norms and bound cosine rounding",
+          "outcome": "Passed 16 tests",
+          "proposal": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)",
+          "site": "5",
+          "line": 1086,
+          "edit": {
+            "start": 35823,
+            "end": 35844,
+            "expression": "max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0)"
+          },
+          "model": "Rule search · Rescale extreme vector norms and bound cosine rounding",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -1083,7 +1083,7 @@\n     sxx = sumprod(x, x)\n     syy = sumprod(y, y)\n     try:\n-        return sxy / sqrt(sxx * syy)\n+        return (max(min(((lambda max_x,max_y: (lambda a,b: sumprod(a,b) / sqrt(sumprod(a,a) * sumprod(b,b)))([u / max_x for u in x], [v / max_y for v in y]))(max(map(abs,x)),max(map(abs,y))) if sxx * syy < 2.2250738585072014e-308 or sxx * syy == float(\"inf\") else sxy / sqrt(sxx * syy)), 1.0), -1.0))\n     except ZeroDivisionError:\n         raise StatisticsError('at least one of the inputs is constant')\n \n"
+        }
+      ],
+      "message": "15 / 16 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertTrue(subject.correlation([-96.58825002910613,-33.41758764126037,80.88757048749329,24.053051499453687],[-243.97798201783226,-86.05132604821785,199.7115692736663,57.62527180356729]) <= 1.0)\nAssertionError: False is not true\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.25,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 160633,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',width=10), 'xxxx [...]')\nAssertionError: '[...]' != 'xxxx [...]'\n- [...]\n+ xxxx [...]\n\n\nNo matching expression rules.",
+      "modelCalls": 0,
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 139065,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.wrap('Did you say \"supercalifragilisticexpialidocious?\"',12), ['Did you say','\"supercalifr','agilisticexp','ialidocious?','\"'])\nAssertionError: Lists differ: ['Did you say ', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"'] != ['Did you say', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n\nFirst differing element 0:\n'Did you say '\n'Did you say'\n\n- ['Did you say ', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n?              -\n\n+ ['Did you say', '\"supercalifr', 'agilisticexp', 'ialidocious?', '\"']\n\nNo matching expression rules.",
+      "modelCalls": 0,
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 87684,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "unresolved",
+      "trials": [],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.shorten('hello world!!!!!!', width=7, placeholder=''), 'hello')\nAssertionError: 'hello w' != 'hello'\n- hello w\n?      --\n+ hello\n\n\nNo matching expression rules.",
+      "modelCalls": 0,
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 59250,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 6,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Measure indentation with normalized newlines and preserve original endings",
+          "outcome": "Passed 6 tests",
+          "proposal": "_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n'))",
+          "site": "8",
+          "line": 436,
+          "edit": {
+            "start": 17860,
+            "end": 17896,
+            "expression": "_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n'))"
+          },
+          "model": "Rule search · Measure indentation with normalized newlines and preserve original endings",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -433,7 +433,7 @@\n     # all lines.\n     margin = None\n     text = _whitespace_only_re.sub('', text)\n-    indents = _leading_whitespace_re.findall(text)\n+    indents = (_leading_whitespace_re.findall(text.replace('\\r\\n', '\\n')))\n     for indent in indents:\n         if margin is None:\n             margin = indent\n"
+        }
+      ],
+      "message": "5 / 6 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 4, in test_00\n    self.assertEqual(subject.dedent('  hello\\r\\n\\r\\n  world\\r\\n'), 'hello\\r\\n\\r\\nworld\\r\\n')\nAssertionError: '  hello\\r\\n\\r\\n  world\\r\\n' != 'hello\\r\\n\\r\\nworld\\r\\n'\n-   hello\r\n? --\n+ hello\r\n  \r\n-   world\r\n? --\n+ world\r\n\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.04,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 117201,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 9,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Preserve a shared double-slash root for text and byte paths",
+          "outcome": "Passed 9 tests",
+          "proposal": "sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0]",
+          "site": "3",
+          "line": 573,
+          "edit": {
+            "start": 17176,
+            "end": 17201,
+            "expression": "sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0]"
+          },
+          "model": "Rule search · Preserve a shared double-slash root for text and byte paths",
+          "patch": "--- a/subject.py\n+++ b/subject.py\n@@ -570,7 +570,7 @@\n                 common = s1[:i]\n                 break\n \n-        prefix = sep if isabs else sep[:0]\n+        prefix = (sep * 2 if all(p.startswith(sep * 2) and not p.startswith(sep * 3) for p in paths) else sep if isabs else sep[:0])\n         return prefix + sep.join(common)\n     except (TypeError, AttributeError):\n         genericpath._check_arg_types('commonpath', *paths)\n"
+        }
+      ],
+      "message": "8 / 9 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_00\n    self.assertEqual(subject.commonpath(['//foo/bar','//foo/baz']), '//foo')\nAssertionError: '/foo' != '//foo'\n- /foo\n+ //foo\n? +\n\n",
+      "modelCalls": 0,
+      "origin": "Rule search",
+      "seconds": 0.05,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 117338,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 1,
+      "total": 9,
+      "status": "unresolved",
+      "trials": [],
+      "message": "8 / 9 passed · 1 failed · 0 skipped · Python 3.12.7\nrp_test_0.Regression.test_00 Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_00\n    self.assertEqual(subject.realpath('//foo'), '//foo')\nAssertionError: '/foo' != '//foo'\n- /foo\n+ //foo\n? +\n\n\nNo matching expression rules.",
+      "modelCalls": 0,
+      "seconds": 0,
+      "signature": "offline-v2"
+    },
+    {
+      "id": 106498,
+      "model": "Offline rules",
+      "python": "3.12.7",
+      "baseline": 0,
+      "total": 3,
+      "status": "already passing",
+      "trials": [],
+      "message": "3 / 3 passed · 0 failed · 0 skipped · Python 3.12.7\n",
+      "seconds": 0,
+      "signature": "offline-v2"
+    }
+  ]
+}

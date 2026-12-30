@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoPilot · Explore automated Python repairs</title>
+<meta name="description" content="Analyze a public GitHub issue, edit Python and export a diff. Replay two investigations, test a repair in your browser and explore 20 CPython benchmark cases. Built by Ranveer Hajari.">
+<meta property="og:title" content="RepoPilot · Python repair explorer">
+<meta property="og:description" content="See a patch pass, catch a regression and try your own repair.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="public.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#eef5ea 0%,#f6f7f3 42%);color:#162d28;font:16px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}header{background:#0f2b24;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #091d1822}.wrap{width:min(1160px,92%);margin:auto}.row,nav,.brand,.spread,.controls{display:flex;align-items:center;gap:14px}.spread{justify-content:space-between;flex-wrap:wrap}nav{min-height:72px;gap:26px}.brand{font-size:22px;font-weight:760;letter-spacing:-.8px;gap:10px}nav a{margin-left:auto;color:#e5f3e9;font-size:14px}a{color:#12674f;text-underline-offset:4px}button,a{cursor:pointer}button{font:inherit;color:inherit;background:none;border:0;padding:10px 14px;border-radius:8px;font-weight:600;font-size:14px}button:hover{background:#e1ebe4}nav button{color:#bcd0c7;border-radius:0;align-self:stretch;padding:0 3px;border-bottom:3px solid transparent}nav button:hover,nav button[aria-pressed=true]{background:none;border-color:#bcf878;color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #489b88;outline-offset:4px}main{padding:47px 0 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,51px);letter-spacing:-.055em;line-height:1.14;margin:10px 0 12px}h2{font-size:24px;letter-spacing:-.04em;line-height:1.25}h3{font-size:16px;letter-spacing:-.02em}p,small{color:#51675f}p{max-width:740px}small{font-size:13px}.mono,code,pre,.eyebrow,.pill{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.eyebrow{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.4px;color:#386859}.cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:25px;margin-top:32px}.card{border-radius:17px;background:white;border:1px solid #dce4de;overflow:hidden;min-width:0}.pad{padding:26px}.case{text-align:left;width:100%;padding:18px;display:grid;gap:8px;background:white;border:1px solid #dce4de;border-radius:13px;font-size:16px;margin:12px 0}.case[aria-pressed=true]{border-color:#236749;background:#e9f4e1;box-shadow:inset 3px 0 #236749}.case small{font-weight:500}.pill{display:inline-block;width:fit-content;font-size:12px;background:#dcf5db;color:#145330;border-radius:30px;padding:4px 10px;font-weight:650}.warn{background:#fff0cd;color:#835104}.steps{display:flex;gap:8px;margin:22px 0 24px}.steps button{flex:1;text-align:left;border-top:4px solid #dce5de;border-radius:0;padding:10px 0 0;color:#60766d}.steps button[aria-pressed=true]{border-color:#22775a;color:#155941}.steps button.done{border-color:#8cc4a3}.terminal{border-radius:12px;overflow:hidden;background:#112e28;color:#edf6f2;margin:18px 0}.file{font:12px monospace;color:#c5d6cd;padding:13px 18px;background:#1e3d35;display:flex;align-items:center;gap:9px}.file:before{content:'●  ●  ●';color:#b3e581;letter-spacing:2px}pre{font-size:14px;margin:0;padding:20px;line-height:1.85;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.plus{color:#bdf78e}.minus{color:#ffa79a}.muted{color:#b4cbc1}.primary{background:#164837;color:white}.primary:hover{background:#276349}.bottom{border-top:1px solid #e1e7e2;padding:15px 25px}.controls{gap:6px}.quiet{font-size:14px;color:#5b7169}.case+small{display:block}.aside{margin:25px 6px;font-size:14px}footer{border-top:1px solid #dce4de;padding:22px 0;font-size:14px;color:#50685d}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 20px}.tiles strong{display:block;font-size:36px;letter-spacing:-1.8px}.bar{height:12px;border-radius:9px;background:#e7eee8;overflow:hidden}.bar i{display:block;background:#298160;height:100%}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}th,td{padding:16px 10px;border-bottom:1px solid #e0e9e2}input[type=range]{width:100%;accent-color:#185944;margin:23px 0}label{font-weight:600}#lab .cols{grid-template-columns:1fr 1.3fr}.switch{background:#ebf1ec;border-radius:10px;display:flex;padding:4px;gap:4px;margin:16px 0}.switch button{flex:1}.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #102e2730}.space{margin:18px 0}.intro{font-size:17px}button:disabled{opacity:.42;cursor:default} [hidden]{display:none!important}
+@media(max-width:820px){nav{gap:12px;flex-wrap:wrap;padding:14px 0 0}.brand{width:60%;order:-2}nav a{order:-1}nav button{padding:9px 0}main{padding-top:26px}.cols,#lab .cols{grid-template-columns:1fr;gap:10px}.cases{display:flex;gap:8px}.case{font-size:14px;padding:12px;margin:0}.aside,aside>.eyebrow{display:none}.tiles{grid-template-columns:1fr}.pad{padding:18px}.steps button{font-size:12px}.bottom{padding:14px}.controls{margin-left:auto}pre{font-size:12px;padding:14px}nav button{font-size:13px}}
+</style>
+<link rel="stylesheet" href="workspace.css"></head>
+<body><header><nav class="wrap"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#bdf579"/><path d="M11 26V10m0 12c0-8 13-3 13-12" fill="none" stroke="#17241e" stroke-width="2.7"/><g fill="#17241e"><circle cx="11" cy="10" r="3.2"/><circle cx="11" cy="26" r="3.2"/><circle cx="24" cy="10" r="3.2"/></g></svg>RepoPilot</div>
+<button data-view="workspace">Workspace</button><button data-view="replay" aria-pressed="true">Repair replay</button><button data-view="lab">Try a fix</button><button data-view="bench">Benchmarks</button>
+<a href="https://github.com/ihavean-idea/RepoPilot">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section id="workspace" hidden>
+<div class="eyebrow">Python repair workspace</div>
+<h1>From GitHub issue to patch</h1>
+<p>Find Python files related to an issue, edit the source and export a patch for local testing. <strong>Try Load example or Multi-file demo with zero setup</strong> — Ollama is only needed for local AI generation.</p>
+<form id="inspect" class="row"><input id="issueURL" type="url" required aria-label="Public GitHub issue URL" placeholder="https://github.com/owner/repo/issues/123" value="https://github.com/sktime/sktime/issues/12377"><button class="primary">Analyze issue →</button><button type="button" id="sample" class="light">Load example</button><button id="multiDemo" type="button" class="light">Multi-file demo</button></form>
+<small id="notice" role="status"></small>
+<div class="card issuebox"><div class="spread"><a id="origin" target="_blank" rel="noopener"></a><span class="pill" id="revision"></span></div>
+<h2 id="subject"></h2><details><summary>Issue description</summary><p id="story"></p></details></div>
+<div class="cols">
+<aside class="card"><div class="tools"><h3>Python files</h3><small id="filesTotal"></small>
+<input id="filterFiles" type="search" placeholder="Filter paths…" aria-label="Filter Python files"></div>
+<div id="paths"></div><small class="tools" id="explain"></small></aside>
+<article class="card">
+<div class="spread tools"><strong class="mono" id="filename"></strong><div><button id="editMode">Edit</button><button id="previewMode">Diff</button></div></div>
+<section class="card project" id="project" hidden>
+<div class="spread"><h3>Repository context</h3><button class="light" id="gather">Find related files</button></div>
+<small id="indexState" role="status">Select a source file, then retrieve related code and tests.</small>
+<div id="contextItems"></div>
+<div id="testControls" hidden>
+<label><input type="checkbox" id="trustProject"> I trust these files and allow Python tests of agent edits.</label>
+<small>Only run reviewed projects. Selected code runs in a temporary browser worker with a 60-second limit. Supports standard-library unittest suites. Imported dependencies must be included. Model edits can change behavior.</small>
+<div style="margin:10px 0"><label for="searchMode">Candidate search </label><select id="searchMode"><option value="">Standard</option><option value="offline">Offline rules</option><option value="hybrid">Hybrid</option></select>
+<small style="display:block" id="searchNote"></small><label id="syntaxLabel"><input type="checkbox" id="useSyntax"> Independent AST repairs</label>
+<small id="syntaxNote" style="display:block">Run agents sends numeric locals, collection lengths and line numbers from the failing test to your selected on-device model. Each attempt replaces one Python expression. Previous edits and repair memory are excluded.</small></div>
+<div class="row"><button class="primary" id="runProject">Run project tests</button><button id="cancelProject" hidden>Stop</button></div>
+<pre id="projectResult" role="status" hidden></pre>
+</div></section>
+<div id="assistantBar">
+<div class="spread"><div class="eyebrow">AI patch assistant</div><small>On this device · No API key</small></div>
+<div class="row aiInput"><input id="guidance" maxlength="500" aria-label="Optional repair instructions" placeholder="Optional instructions, e.g. preserve tie behavior">
+<select id="engine" aria-label="Local AI engine"><option value="ollama">Ollama · 11434</option><option value="alternate">Ollama · 11435</option><option value="browser">Browser AI</option></select>
+<select id="modelPick" aria-label="Ollama model"><option value="qwen2.5-coder:7b">Qwen Coder 7B</option><option value="qwen3.5:9b">Qwen 3.5 9B</option><option value="qwen2.5-coder:3b">Qwen Coder 3B</option></select>
+<button id="team" class="primary">Run agents</button><button id="generate" class="light">Generate patch</button><button id="cancelAI" hidden>Cancel</button></div>
+<div id="routingRow" style="margin:12px 0"><label><input type="checkbox" id="autoRoute"> Automatically switch models on retry</label>
+<small style="display:block">Run agents starts with the smallest installed Qwen model and moves up after a failed edit (3B, 7B, 9B). Generate patch always uses your selection.</small></div>
+<small style="display:block;margin:4px 0">Run agents tries up to 3 edits. The bundled closest-event example tests loop conditions in Python. If Python cannot load, agents use labeled simulations. Enable project tests above for selected files. Otherwise agents use model review.</small>
+<small id="aiStatus" role="status" aria-live="polite"></small>
+<details id="historyBox">
+<summary id="memoryTitle">Repair memory</summary>
+<p>Stored in this browser for this issue, source and test selection. Agents reuse edit locations and test outcomes. Source text, model replies and tracebacks stay out of storage.</p>
+<label><input id="remember" type="checkbox" checked> Remember agent attempts on this device</label>
+<ol id="recall"></ol><button id="erase" class="light">Clear all repair memory</button>
+</details>
+<section id="activity" hidden><div class="spread"><strong>Repair activity</strong><small id="runState"></small></div><ol id="events" aria-live="polite"></ol></section>
+<div id="pyBox"><div class="spread"><strong>Python regression suite</strong><div><button id="runPython" class="light">Run Python tests</button><button id="stopPython" hidden>Stop</button><button id="exportTest">Save test script</button></div></div><small id="pyResult" role="status">3,767 cases · Tests the proposed patch first, otherwise the editor.</small></div>
+<button id="checkLocal" class="light">Check connection</button>
+<details id="aiHelp"><summary>Setup and privacy</summary>
+<p>Generation uses the issue, your instructions and this file or selected lines. The closest-event suite downloads Pyodide from jsDelivr and runs in a separate worker. Only restricted loop expressions in the bundled helper can run. Selected project files run only with your permission. Related snippets enter local model prompts. Check the diff and test changes locally.</p>
+<p><strong>Port 11434 already in use?</strong> Start a separate server in Terminal, leave it running and choose Ollama · 11435 above. Press Control+C in that Terminal to stop it.</p>
+<pre>OLLAMA_HOST=127.0.0.1:11435 OLLAMA_ORIGINS=<span class="allowedOrigin"></span> ollama serve</pre>
+<p><strong>Browser connection blocked?</strong> Download the request containing your selected code and issue. Save it to Downloads. Run the command below on your Mac with Ollama running on the selected port. Paste the resulting clipboard text into the reply box and choose Review reply.</p>
+<button id="requestFile" class="light">Download request</button><pre id="macCmd" hidden></pre><button id="copyCmd" hidden class="light">Copy Terminal command</button>
+<p>For Ollama, install <span class="modelText">qwen2.5-coder:7b</span>. On macOS, allow this site using the commands below, then fully quit and reopen the Ollama app. Allow local network access if prompted. This replaces any custom origin setting.</p>
+<pre>ollama pull <span class="modelText">qwen2.5-coder:7b</span>
+launchctl setenv OLLAMA_ORIGINS <span class="allowedOrigin"></span></pre>
+<p>Browser AI uses the built-in language model on supported devices. First use may need a large download. You can also copy the prompt for a local chat and paste its JSON reply here.</p>
+<button class="light" id="copyAI">Copy prompt</button>
+<textarea id="manualAI" aria-label="Local model JSON reply" placeholder="Paste JSON reply here" maxlength="25000"></textarea>
+<button class="light" id="parseAI">Review reply</button></details>
+<div id="candidate" hidden><strong id="reviewLabel">Proposed change · Untested</strong><p id="why"></p><pre id="proposal"></pre>
+<button class="primary" id="acceptAI">Apply to editor</button><button id="discardAI">Discard</button></div>
+</div>
+<div id="panel"><textarea id="sourceText" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Python source editor"></textarea><div id="patchText" tabindex="0" hidden></div></div>
+<div class="spread tools"><small id="changes" role="status"></small><div><button id="suggest" class="light">Apply example fix</button><button id="undoFile">Reset file</button><button id="savePatch" class="primary">Download patch ↓</button></div></div>
+</article></div>
+<div class="spread bridge"><p>Edits stay in this tab until reload. The sample runs on your device. Test repository changes locally.</p><a href="https://github.com/ihavean-idea/RepoPilot#local-dashboard">Run locally ↗</a></div>
+<details id="license"><summary>Sample source and license</summary><pre id="terms"></pre></details>
+</section>
+<section id="replay"><div class="eyebrow">Recorded runs · CPython 3.12.16</div><h1>How RepoPilot tests a fix</h1>
+<p class="intro">Trace a Python bug from its first failing test to the final diff. Then try a repair in your browser.</p>
+<div class="row modes-strip" aria-label="Runtime modes"><span class="pill">Recorded replays · Instant</span><span class="pill neutral">Browser Python · Pyodide, no install</span><span class="pill neutral">Local AI · Optional Ollama</span></div>
+<div class="cols"><aside><div class="eyebrow">Choose a case</div><div class="cases">
+<button class="case" data-case="0" aria-pressed="true"><small class="mono">urllib.parse · #84774</small>Preserve double slashes<span class="pill">Passed checks</span></button>
+<button class="case" data-case="1" aria-pressed="false"><small class="mono">shlex · #51860</small>Keep a literal hash<span class="pill warn">Withheld</span></button></div>
+<p class="aside">These are recorded development examples. The public project runs Python and optional Ollama inference locally.</p></aside>
+<article class="card"><div class="pad"><div class="spread"><h2 id="caseTitle"></h2><div class="row"><button id="share" class="light">Copy link</button><a class="quiet" id="issue">GitHub issue ↗</a></div></div>
+<div class="steps"><button>1 · Reproduce</button><button>2 · Locate</button><button>3 · Edit</button><button>4 · Verify</button></div><div id="stage" aria-live="polite"></div></div>
+<div class="bottom spread"><div class="row"><button id="play" class="light">▶ Play</button><small id="counter"></small></div><div class="controls"><button id="prev">← Back</button><button id="next" class="primary">Next step →</button></div></div></article></div><div class="bridge spread"><div><h3>What happens when rules run before the model?</h3><p>Compare deterministic AST rules, live in-browser Python checks, and optional local Qwen 9B fallback.</p></div><button data-go="bench" class="primary">Explore 20 cases →</button></div></section>
+<section id="lab" hidden><div class="eyebrow">Interactive example · In your browser</div><h1>Repair a boundary condition</h1><p>An enabled account qualifies at 18 or older. Try the original rule, then select a different comparison and check all 54 inputs.</p>
+<div class="cols"><article class="card pad"><label for="age">Age <output id="ageOut">18</output></label><input id="age" type="range" min="0" max="26" value="18"><label><input id="enabled" type="checkbox" checked> Account enabled</label><div class="switch"><button data-op="0" aria-pressed="true">Original &gt;</button><button data-op="1">Try ≥</button><button data-op="2">Try &lt;</button></div><button id="reset">Reset example</button></article><article class="card pad" aria-live="polite"><div class="spread"><h3>Selected rule</h3><span id="status" class="pill"></span></div><div class="terminal"><pre id="rule"></pre></div><h2 id="pass"></h2><div class="bar space"><i id="fill"></i></div><p id="explain"></p></article></div><article class="card pad space"><div class="spread"><h2>Test every age</h2><div class="row quiet"><span class="key good">Pass</span><span class="key bad">Fail</span></div></div>
+<p class="space">Pick a cell to inspect its input. The outline marks your current selection.</p>
+<div id="matrix"></div><div class="spread space"><button id="failure" class="light">Inspect first failure</button><button data-go="bench" class="primary">View benchmark →</button></div></article><p class="quiet space">This illustration evaluates three fixed conditions in JavaScript. No code or data is sent to a model.</p></section>
+<section id="bench" hidden><div class="eyebrow">CPython · Verified results &amp; live runner</div><h1>Repair benchmarks</h1>
+<div class="tiles">
+<article class="card pad"><small>Frozen v3 · Live qwen3.5:9b</small><strong>10 / 17</strong><div class="bar space"><i style="width:58.82%"></i></div><p>Rule fixes · 0/7 model fixes · 0 calls on 13 settled cases</p></article>
+<article class="card pad"><small>v4 Release Candidate · Dev suite</small><strong>14 / 17</strong><div class="bar space"><i style="width:82.35%"></i></div><p>Rule fixes · 0/3 live model fixes · 2.1× faster hybrid (403.7s)</p></article>
+<article class="card pad"><small>v4 Frozen Rules · Held-out suite</small><strong>5 / 7</strong><div class="bar space"><i style="width:71.43%"></i></div><p>4/5 variants · 1/2 unseen shapes · 0 model calls · <a href="https://github.com/ihavean-idea/RepoPilot/blob/main/benchmarks/HYBRID-V3-AND-V4.md" target="_blank" rel="noopener">Full report ↗</a></p></article>
+</div>
+<article class="card pad" id="compareLive">
+<div class="spread"><h2>Compare repair methods</h2><small id="backendNote">Python · no model</small></div>
+<p><span id="protocolNote">Test up to eight deterministic AST rule candidates per case in your browser using Pyodide. No Ollama server or API key is required.</span></p>
+<div class="filters">
+<select id="protocolPick" aria-label="Comparison mode"><option value="offline" selected>Offline rules · v4 (no Ollama)</option><option value="hybrid">Hybrid · rules first + Qwen 9B</option><option value="fixed">Fixed models (Ollama)</option><option value="adaptive">Adaptive team (Ollama)</option><option value="syntax">Independent AST (Ollama)</option></select>
+<select id="suitePick" aria-label="Cases to compare"><option value="158753">Median overflow · #158753</option><option value="all">All 20 CPython cases</option></select>
+<select id="benchPort" aria-label="Ollama comparison port" hidden><option>11435</option><option>11434</option></select>
+<button class="primary" id="startCompare">Run comparison</button><button id="stopCompare" hidden>Stop</button>
+<button class="light" id="exportCompare" disabled>Export results</button><button id="clearCompare">Clear</button><button id="legacyExport" hidden>Export v1 results</button><button id="legacyV2" hidden>Export v2 results</button></div>
+<p><label><input type="checkbox" id="allowCompare"> Allow generated edits to run in temporary browser workers for this comparison.</label></p>
+<small id="compareState" role="status">Zero setup required for Offline rules. Check the box above and click Run comparison.</small>
+<small id="caseCount" style="display:block;margin-top:8px"></small>
+<div class="scroll"><table class="case-table"><thead><tr><th>Model</th><th>Passed / evaluated</th><th>Attempts</th><th>Time</th><th>Errors</th></tr></thead><tbody id="liveScores"></tbody></table></div>
+<details><summary>Case results and proposed edits</summary><div id="liveLog"></div></details>
+<small>Already passing cases are excluded. Errors are listed separately. Completed results and edits stay in this browser until cleared. The suite uses known development cases.</small>
+</article>
+<article id="study" class="card pad space">
+<div class="spread"><div class="eyebrow">Additional audit · CPython 3.12.16 · Linux</div><button id="getStudy" class="light">Download both runs ↓</button></div>
+<h2>What survived stricter tests?</h2>
+<p>20 separate CPython issue reports across four modules. Offline search reproduced 17 examples. Five patches passed initially. Only the median overflow fix passed after two correlation checks were added.</p>
+<p>Four edits silently swapped ordinary and ranked correlation. For inputs [0, 1, 2] and [0, 1, 4], the ordinary result is about 0.961 and the ranked result is 1.0. The original checks missed this difference.</p>
+<div class="row"><select id="studyFilter" aria-label="Filter audit"><option value="all">All 20 reports</option><option value="changed">Lost on retest</option><option value="passed">Passed expanded checks</option><option value="unresolved">Unresolved</option><option value="already">Already passing</option></select><small id="studyCount"></small></div>
+<div class="scroll"><table><thead><tr><th>Issue</th><th>Example</th><th>Original checks</th><th>Expanded checks</th><th>Workspace</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+<details class="space"><summary>Scope, limitations and reproduction</summary>
+<p>These are known development cases with manually chosen expectations. Some concern the same behavior. Three already passed, and seven individual attempts timed out in the expanded run. The midpoint rule was designed using this suite. A passing example does not establish an upstream fix or performance on unseen bugs.</p>
+<p>Both runs used the RepoPilot CLI search engine with a 12-edit budget, without an AI model. From the repository root, run <code>python3 benchmark.py --out original</code>, then save the expanded script as rerun.py and run <code>python3 rerun.py expanded</code>. Use fresh output folders.</p>
+<p>Open a case to test the selected function on your device. Browser runs use a different interpreter, expose the controls to the model and do not change the recorded results.</p>
+<div class="row"><a href="rerun.txt" download="rerun.py">Expanded script ↓</a><a href="python-license.txt" target="_blank" rel="noopener">CPython source license ↗</a></div></details>
+</article>
+<h2 class="space">Earlier macOS comparison · Python 3.13.7 · 20 different reports</h2><p>RepoPilot gave Qwen2.5-Coder 7B a choice of valid operations. More proposals reached the test suite. Search alone still matched the model’s repair count.</p>
+<div class="tiles"><article class="card pad"><small>AI proposals reaching tests</small><strong>22 / 24</strong><div class="bar space"><i style="width:91.67%"></i></div><p>Previously 0 of 26</p></article><article class="card pad"><small>Reproduced cases</small><strong>13 / 20</strong><div class="bar space"><i style="width:65%"></i></div><p>Seven already passed</p></article><article class="card pad"><small>Passing cases per mode</small><strong>2 / 13</strong><div class="bar space"><i style="width:15.38%"></i></div><p>One shared URL behavior</p></article></div>
+<article class="card pad"><div class="spread"><h2>Compare all three modes</h2><a class="quiet" href="https://github.com/ihavean-idea/RepoPilot/blob/main/benchmarks/COMPARISON.md">Method &amp; data ↗</a></div><div class="scroll"><table><thead><tr><th>Mode</th><th>Previous time</th><th>Updated time</th><th>Model calls</th><th>Passes</th></tr></thead><tbody><tr><td>Search</td><td>12.3 s</td><td>22.2 s</td><td>0</td><td>2</td></tr><tr><td>AI selection</td><td>673.0 s</td><td>344.5 s</td><td>24</td><td>2</td></tr><tr><td>Hybrid</td><td>673.5 s</td><td>347.9 s</td><td>24</td><td>2</td></tr></tbody></table></div><p class="quiet space">Both passing examples used the same built-in rule, developed after observing the failures. The model selected the edits. These figures describe one recorded run per version and do not estimate performance on new repositories.</p></article>
+<article class="card pad space"><div class="spread"><h2>Issue explorer</h2><button class="light" id="download">Download CSV ↓</button></div>
+<div class="filters">
+<input type="search" id="query" aria-label="Search issue examples" placeholder="Search issue, module or number">
+<select id="mode" aria-label="Repair mode"><option value="ai">AI selection</option><option value="hybrid">Hybrid</option><option value="search">Search</option></select>
+<select id="outcome" aria-label="Outcome"><option value="">All outcomes</option><option value="passed">Passed checks</option><option value="unresolved">Unresolved</option><option value="generated checks already pass">Already passing</option></select>
+<button class="light" id="clear">Clear</button></div>
+<div class="spread"><small id="count" aria-live="polite"></small><small>Open an issue number to read the original report.</small></div>
+<div class="scroll"><table class="case-table"><thead><tr><th>Issue</th><th>Example</th><th>Attempts</th><th>Calls</th><th>Time</th><th>Outcome</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="space" id="empty" hidden>No cases match. Clear the filters to start again.</p></article>
+</section></main>
+<footer class="wrap spread"><span>RepoPilot · Ranveer Hajari</span><a href="https://github.com/ihavean-idea/RepoPilot#local-dashboard">Run locally ↗</a></footer><script src="cases.js"></script><script src="app.js"></script><script src="sample.js"></script><script src="checks.js"></script><script src="runner.js"></script><script src="python-client.js"></script><script src="project.js"></script><script src="study.js"></script><script src="routing.js"></script><script src="syntax.js"></script><script src="hybrid.js"></script><script src="workspace.js"></script></body></html>

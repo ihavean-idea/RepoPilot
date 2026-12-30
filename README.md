@@ -2,7 +2,7 @@
 
 **A local Python repair agent that tests its own patches.** Give RepoPilot a bug report and a trusted checkout. It traces failing tests, ranks the code they reach, and tries small edits in temporary copies. You get a diff to review and a record of why other attempts failed.
 
-**[Open the live demo](https://repopilot-aii.vercel.app)** · [Try a fix](https://repopilot-aii.vercel.app/#lab) · [Explore 20 cases](https://repopilot-aii.vercel.app/#bench) · [Live Hybrid v3 & v4 results](benchmarks/HYBRID-V3-AND-V4.md)
+**[Open the live demo](https://repopilot-aii.vercel.app)** · [Try a fix](https://repopilot-aii.vercel.app/#lab) · [Explore 20 cases](https://repopilot-aii.vercel.app/#bench) · [Live Hybrid v3 & v4 results](benchmarks/HYBRID-V3-AND-V4.md) · [Web demo source](web-demo/)
 
 [Quick start](#local-dashboard) · [Architecture](#how-a-repair-works) · [Benchmark results](#benchmark-results) · [User guide](docs/guide.md)
 

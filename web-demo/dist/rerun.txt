@@ -1,0 +1,10 @@
+import benchmark as b
+from pathlib import Path
+import sys
+out=Path(sys.argv[1])
+out.mkdir()
+b.CONTROLS["statistics"].extend(["correlation([0,1,2],[0,1,4]) == 0.9607689228305228","correlation([0,1,2],[0,1,4],method='ranked') == 1.0"])
+rows=[]
+for case in b.CASES:
+    rows.append(b.evaluate(case,out,None))
+    b.render(out,rows,"offline with added correlation controls")

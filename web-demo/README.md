@@ -1,0 +1,44 @@
+# RepoPilot Web (`4.0.0-rc.1`)
+
+Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute in Pyodide (`0.27.7`, Python `3.12.7`). Local AI requests use a visitor-run Ollama server (`127.0.0.1:11434` or `11435`); no hosted model server is required.
+
+> **Human review required:** Passing checks only mean the supplied tests succeeded. Always inspect the unified diff and run upstream repository tests before applying any patch or publishing a contribution.
+
+## Benchmark modes (`#bench`)
+
+| Mode | Behavior | Inference required |
+| --- | --- | --- |
+| **Offline rules** | Runs up to 8 deterministic, AST-bounded rule candidates per case. | None |
+| **Hybrid · Qwen 9B · v3** | Runs the full deterministic rule pass across all selected cases first; only unresolved cases are queued for `qwen3.5:9b` (up to 3 feedback-guided retries, seed `42`). | Local Ollama (`qwen3.5:9b`) |
+| **Independent AST** | Queries `3B`, `7B`, and `9B` independently on the original function and failing trace; no rule fallback. | Local Ollama (all 3 models) |
+| **Adaptive team** | Escalates `3B → 7B → 9B` with prior trial feedback. | Local Ollama (all 3 models) |
+| **Fixed models** | Compares individual models separately with fixed seed `42`. | Local Ollama (all 3 models) |
+
+## Demo: passing vs. withheld patch
+
+- **Passing replay (`#replay/84774/1`):** Follows a recorded URL repair from reproduction and localization through edit verification.
+- **Withheld replay (`#replay/51860/4`):** Shows a candidate whose initial check appeared green but was withheld because it broke comment/regression behavior.
+
+## Verified results (kept strictly separate)
+
+### 1. Frozen v3 snapshot (live Vercel `https://repopilot-aii.vercel.app/`)
+
+- **Offline rules v2:** `10 / 17` reproduced failures (`58.8%`), `7` unresolved, `3` already passing, `0` model calls (`3.47s`).
+- **Hybrid v3 with live `qwen3.5:9b`** (Apple M4, Ollama `0.40.26`, MLX runner, digest `d63f830f28d5...`): `10 / 17` rule fixes, **`0 / 7` incremental model fixes**, `7` unresolved, `3` already passing, `21` HTTP 200 calls, `0` timeouts (`865.74s`). All 13 previously settled cases triggered `0` model calls.
+
+### 2. v4 release candidate (`transfer-v4/`, separate from frozen v3)
+
+- **20-case development suite (offline):** **`14 / 17`** strict rule fixes (`82.4%`, `3.29s`, `0` model calls), `3` unresolved, `3` already passing. All 4 newly passing cases (`#117338`, `#139065`, `#158754`, `#158755`) passed extra regression controls.
+  - `#158759` (`quantiles([-6e307, 6e307], n=4)`) passed the exact IEEE-754 oracle (`float(Fraction(-6e307) * 3 / 2)`) separately; it remains counted as `unresolved` against the strict decimal literal `-9e307` (1 ULP difference).
+  - `#160633` and `#87684` (`textwrap.shorten` / `_wrap_chunks` `max_lines` + `placeholder`) remain unresolved.
+- **10-case held-out suite (frozen v4 rules, SHA-256 recorded in `v4-heldout-results.json`):** **`5 / 7`** reproduced passed (`4 / 5` generalization variants, `1 / 2` unseen shapes; `3` already passing excluded).
+
+## Clean-install verification
+
+```sh
+npm ci
+sh check.sh
+cd dist && node ../heldout-eval.cjs
+```
+
+All six scripts in `check.sh` (`rules-first`, `disconnected`, `verify-v3`, `retry-v3`, `ast-check`, `test-rp`) use scripted model replies in jsdom + Pyodide to verify routing, retry limits, AST validation, and resume behavior. They do **not** measure real Qwen accuracy.
