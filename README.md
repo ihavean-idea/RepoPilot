@@ -64,9 +64,9 @@ flowchart TD
 - [Localization](repo_agent.py) uses test coverage and calls named in the reproducer to prioritize up to five functions and 20 edit sites.
 - [Edit selection](edit_ops.py) derives operations from existing source. For example, RepoPilot can change one comparison inside an `and` expression while preserving the other conditions.
 - [Regression tests](regression.py) turn literal examples into executable checks for an approved function. The dashboard flags automatically inferred expectations for human review.
-- [Verification](repo_worker.py) records test outcomes and traces. RepoPilot checks the test inventory and keeps model-written, model-selected and search-generated edits separate.
+- [Verification](repo_worker.py) records test outcomes and traces for both `unittest` and [`pytest`](pytest_worker.py) (`--runner {unittest,pytest,auto}`). RepoPilot checks the test inventory and keeps model-written, model-selected and search-generated edits separate.
 
-The agent targets small Python changes in projects using `unittest`. It does not handle arbitrary pytest fixtures or multi-file repairs. It never pushes a proposed fix to the target repository.
+The agent targets small Python changes in projects using `unittest` or standard `pytest` functions. It does not handle complex multi-file repairs. It never pushes a proposed fix to the target repository.
 
 ## Benchmark results
 

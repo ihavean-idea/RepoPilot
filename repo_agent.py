@@ -27,6 +27,27 @@ from repopilot import Index, terms
 from regression import install, from_prose
 
 WORKER = Path(__file__).with_name("repo_worker.py").resolve()
+PYTEST_WORKER = Path(__file__).with_name("pytest_worker.py").resolve()
+
+
+def choose_runner(base, requested="unittest"):
+    """Select unittest or pytest worker for a trusted checkout."""
+    if requested in ("unittest", "pytest"):
+        return requested
+    root = Path(base)
+    has_pytest_cfg = (
+        (root / "pytest.ini").exists()
+        or (root / "conftest.py").exists()
+        or ((root / "pyproject.toml").exists()
+            and "[tool.pytest" in (root / "pyproject.toml").read_text(encoding="utf-8", errors="ignore"))
+    )
+    if has_pytest_cfg:
+        return "pytest"
+    for path in root.rglob("test*.py"):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if "def test_" in text and "unittest.TestCase" not in text:
+            return "pytest"
+    return "unittest"
 
 
 def snapshot(root, dest):
@@ -37,7 +58,7 @@ def snapshot(root, dest):
     shutil.copytree(root, dest, ignore=ignore)
 
 
-def run_suite(base, timeout, change=None, tests=(), trace=False):
+def run_suite(base, timeout, change=None, tests=(), trace=False, runner="unittest"):
     with TemporaryDirectory() as folder:
         root = Path(folder) / "checkout"
         shutil.copytree(base, root)
@@ -48,7 +69,8 @@ def run_suite(base, timeout, change=None, tests=(), trace=False):
         env = {"PATH": os.defpath, "HOME": folder, "TMPDIR": folder}
         if trace:
             env["REPOPILOT_TRACE"] = "1"
-        proc = subprocess.Popen([sys.executable, "-I", "-B", str(WORKER), str(output), *tests],
+        worker = PYTEST_WORKER if choose_runner(root, runner) == "pytest" else WORKER
+        proc = subprocess.Popen([sys.executable, "-I", "-B", str(worker), str(output), *tests],
                                 cwd=root, env=env, start_new_session=True,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                 stderr=subprocess.DEVNULL)
@@ -330,11 +352,11 @@ def unified(path, before, after):
                    for line in diff)
 
 
-def check(base, change, baseline, timeout):
+def check(base, change, baseline, timeout, runner="unittest"):
     failed = sorted(baseline["failures"])
     for phase, selected in [("focused", failed), ("regression", [])]:
         emit("Tests", "Running failing tests" if selected else "Checking the full suite")
-        run = run_suite(base, timeout, change, selected)
+        run = run_suite(base, timeout, change, selected, runner=runner)
         if not run["ok"] or run["failures"]:
             return dict(outcome="failed", phase=phase, failures=dict(list(run["failures"].items())[:3]))
         if (run["tests"] != (selected or baseline["tests"]) or
@@ -372,8 +394,8 @@ def probe_objection(base, change, generated, assertion, timeout):
         return dict(status="inconclusive", error=str(exc))
 
 
-def execute(base, change, baseline, timeout, extra_check, report, attempt):
-    result = check(base, change, baseline, timeout)
+def execute(base, change, baseline, timeout, extra_check, report, attempt, runner="unittest"):
+    result = check(base, change, baseline, timeout, runner=runner)
     if result["outcome"] == "passed" and extra_check:
         verdict = extra_check(base, report, attempt)
         attempt["additional_checks"] = verdict
@@ -383,11 +405,11 @@ def execute(base, change, baseline, timeout, extra_check, report, attempt):
     return result
 
 
-def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False, single_line_guard=False, allow_search=True):
-    report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline")
+def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, generated=None, extra_check=None, team=False, audit_veto=False, single_line_guard=False, allow_search=True, runner="unittest"):
+    report = dict(issue=issue, status="unresolved", attempts=[], model=MODEL if model else "offline", runner=choose_runner(base, runner))
     roles = RepairTeam(model, report) if team and model else None
     emit("Baseline", "Discovering tests and tracing function calls")
-    baseline = run_suite(base, timeout, trace=True)
+    baseline = run_suite(base, timeout, trace=True, runner=runner)
     report["baseline"] = {k: v for k, v in baseline.items() if k not in {"coverage", "lines"}}
     if generated:
         report["generated"] = generated
@@ -549,7 +571,7 @@ def solve(base, issue, memory, model=propose, retries=3, budget=12, timeout=30, 
                         vetoes[key] = attempt
                     continue
             attempt["phase"] = "execution"
-            args = (base, (path, after), baseline, timeout, extra_check, report, attempt)
+            args = (base, (path, after), baseline, timeout, extra_check, report, attempt, runner)
             result = roles.call("executor", execute, *args) if roles else execute(*args)
             attempt.update(result)
             if result["outcome"] == "passed":
@@ -619,6 +641,8 @@ def main():
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--budget", type=int, default=12)
     parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument("--runner", choices=("unittest", "pytest", "auto"), default="unittest",
+                        help="Test runner for the checkout (default: unittest)")
     args = parser.parse_args()
     root = args.root.resolve()
     if not root.is_dir() or args.out.exists():
@@ -639,7 +663,8 @@ def main():
             if args.generate_for:
                 generated = install(base, issue, args.generate_for, None if args.offline else from_prose)
             report = solve(base, issue, args.memory, None if args.offline else propose,
-                           args.retries, args.budget, args.timeout, generated, team=args.team)
+                           args.retries, args.budget, args.timeout, generated, team=args.team,
+                           runner=args.runner)
         report["seconds"] = round(time.monotonic() - start, 2)
         publish(report, args.out)
     except (ValueError, SyntaxError, TypeError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
