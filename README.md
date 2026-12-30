@@ -81,7 +81,12 @@ The [v4 report](benchmarks/HYBRID-V3-AND-V4.md) separates rule repairs from mode
 
 On the development set, Qwen fixed **0 of the 3** cases left after rules. The held-out run used rules alone. Five of its seven reproduced failures were variants of familiar problems. The two remaining cases tested new shapes, and one passed.
 
-Run `cd web-demo && npm ci && npm run heldout` to repeat the held-out evaluation. The [v5 benchmark protocol](benchmarks/V5.md) describes the next evaluation. No v5 score is available yet.
+Run `cd web-demo && npm ci && npm run heldout` to repeat the held-out evaluation.
+### Frozen v5 evaluation · v4 rules baseline
+
+On [50 new CPython issue reductions](benchmarks/V5-SOURCES.md), the same v4 rules passed **0/50**. They proposed six edits across three cases and no edits for the other 47. All 50 failures reproduced and all 178 tests passed with the reference fixes. This run used no model.
+
+[Failure analysis](benchmarks/V5-BASELINE.md) · [Replay the benchmark](benchmarks/V5.md) · [Raw results](benchmarks/v5-v4-baseline.json)
 
 ### Earlier local Python comparison
 

@@ -1,0 +1,448 @@
+{
+  "digest": "09954557a0d82ae7f084e4512985b1035121a5f5e6db37b43b8a8547286912f9",
+  "mode": "rules-only",
+  "node": "v22.19.0",
+  "pyodide": "0.27.7",
+  "engine": {
+    "project.js": "c12c3b5f8926bdf808b9b533cd365fdacb3c063c5bc2c29d4b679affb84d0921",
+    "workspace.js": "b53b151b47b9c6195c146bc3c10de13b60707fdeea5303d0bbf50b28acd994d6",
+    "syntax.js": "27e4b199dc0ddee92c651709c399f6361fede3511801c5ae7db44f60f9ff6ffa",
+    "routing.js": "829f710b7dc7b0bed07b4f9bcbadd8d6b3c5d195d45372afd145588d8a2cedd1",
+    "hybrid.js": "f6a7e5a8915aae6f2acb21ce8d6a605cf24401dc1de789d18b5e32c2082233d1"
+  },
+  "passed": 0,
+  "total": 50,
+  "results": [
+    {
+      "id": "python/cpython#117566",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#110196",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#130959",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#119189",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#102840",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80486",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#101360",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#106330",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#114610",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#110488",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#105002",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#78079",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#93156",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#114709",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#103220",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#161966",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#159304",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#145831",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#134151",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#135307",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#117313",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80361",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#95087",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#61448",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#112006",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#120200",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#118404",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#120381",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#92062",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#96073",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#103925",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#105497",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#130285",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · aceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in sample\n    total = totals.pop()\n            ^^^^^^^^^^^^\nIndexError: pop from empty list\n",
+          "proposal": "total < 0",
+          "site": "4",
+          "line": 10,
+          "edit": {
+            "start": 274,
+            "end": 284,
+            "expression": "total < 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#149221",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "2 failed, 0 skipped · _cases.py\", line 5, in test_bug\n    self.assertEqual(s.successes(3, 0.5, [0.0, 0.5, 0.5]), 1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in successes\n    y += floor(log2(draw) / c) + 1\n               ^^^^^^^^^^\nValueError: math domain error\n",
+          "proposal": "y >= n",
+          "site": "6",
+          "line": 10,
+          "edit": {
+            "start": 198,
+            "end": 203,
+            "expression": "y >= n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#162028",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#131884",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#138697",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#61181",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#124321",
+      "failedBefore": 1,
+      "tests": 5,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80259",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#109475",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80448",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#130941",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#163819",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#145546",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped · ost recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([1, 2, 2, 3], []) != ([2, 3], [])\n\nFirst differing element 0:\n[1, 2, 2, 3]\n[2, 3]\n\n- ([1, 2, 2, 3], [])\n?   ---  ---\n\n+ ([2, 3], [])\n",
+          "proposal": "a <= b",
+          "site": "8",
+          "line": 8,
+          "edit": {
+            "start": 210,
+            "end": 215,
+            "expression": "a <= b"
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped ·  (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([2, 2, 3], [1]) != ([2, 3], [])\n\nFirst differing element 0:\n[2, 2, 3]\n[2, 3]\n\n- ([2, 2, 3], [1])\n?      ---     -\n\n+ ([2, 3], [])\n",
+          "proposal": "b <= a",
+          "site": "9",
+          "line": 10,
+          "edit": {
+            "start": 260,
+            "end": 265,
+            "expression": "b <= a"
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped · ost recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([1, 2, 2, 3], []) != ([2, 3], [])\n\nFirst differing element 0:\n[1, 2, 2, 3]\n[2, 3]\n\n- ([1, 2, 2, 3], [])\n?   ---  ---\n\n+ ([2, 3], [])\n",
+          "proposal": "a < b",
+          "site": "10",
+          "line": 12,
+          "edit": {
+            "start": 311,
+            "end": 317,
+            "expression": "a < b"
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped ·  (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([2, 2, 3], [1]) != ([2, 3], [])\n\nFirst differing element 0:\n[2, 2, 3]\n[2, 3]\n\n- ([2, 2, 3], [1])\n?      ---     -\n\n+ ([2, 3], [])\n",
+          "proposal": "b < a",
+          "site": "13",
+          "line": 15,
+          "edit": {
+            "start": 411,
+            "end": 417,
+            "expression": "b < a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#144050",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#152692",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#86165",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#116764",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#131045",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    }
+  ]
+}
