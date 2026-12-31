@@ -1,5 +1,5 @@
-// Post-run review of the first v5 report only. Do not load this in search.
-// From web-demo: node review-v5.cjs. Use only the reviewed fixtures and report.
+// Post-run review of the archived v5 reports. Do not load this in search.
+// From web-demo: node review-v5.cjs [01|02]. Use only the reviewed fixtures and report.
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -7,8 +7,14 @@ const {loadPyodide} = require('pyodide');
 const read = path => fs.readFileSync(__dirname + '/' + path, 'utf8');
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
 const cases = read('v5-cases.json');
-const raw = read('../benchmarks/v5-run-01.json');
-assert.equal(sha(raw), '8baaafdf9694ed0fec1182bbb38afcd75e0aa111508c8d76f7bb1e0ff7b051bc');
+const run = process.argv[2] || '01';
+const hashes = {
+  '01': '8baaafdf9694ed0fec1182bbb38afcd75e0aa111508c8d76f7bb1e0ff7b051bc',
+  '02': '256243431538675c0fba379dbc958d4f9d2a0129b45358bee1debcf15336124c',
+};
+assert(Object.hasOwn(hashes, run));
+const raw = read('../benchmarks/v5-run-' + run + '.json');
+assert.equal(sha(raw), hashes[run]);
 const report = JSON.parse(raw);
 assert.equal(sha(cases), report.digest);
 
@@ -43,15 +49,41 @@ assert counts([0, False, 1], False) == 2
 `
 };
 
+if (run === '02') {
+  checks[95087] = `
+for zone in ('UTC', '', '1984'):
+    assert year_token(',', zone) is None
+    assert year_token('', zone) is None
+    assert year_token('7,', zone) == '7'
+    assert year_token('2026', zone) == '2026'
+    assert year_token('GMT,', zone) == zone
+`;
+  checks[130941] = `
+values = dict(a='hello', b=None, c='$a!', d='', e='None')
+assert expand(['b', 'a', 'b', 'd', 'e', 'c', 'b'], values) == 'helloNonehello!'
+assert expand(['b', 'b'], values) == ''
+assert expand([], values) == ''
+try:
+    expand(['b', 'absent'], values)
+except KeyError:
+    pass
+else:
+    raise AssertionError('missing option must raise')
+`;
+}
+
 async function main() {
   const py = await loadPyodide();
   assert.equal(py.version, report.pyodide);
   const winners = report.results.filter(row => row.status === 'passed');
   assert.equal(winners.length, Object.keys(checks).length);
+  const reviewed = [], withheld = [];
   for (const row of winners) {
     const fixture = JSON.parse(cases).find(c => c.id === row.id);
-    const {start, end, expression} = row.trials.at(-1).edit;
-    const patched = fixture.source.slice(0, start) + '(' + expression + ')' + fixture.source.slice(end);
+    const {start, end, expression, block} = row.trials.at(-1).edit;
+    assert(typeof block === 'string' || typeof expression === 'string');
+    const replacement = block ?? '(' + expression + ')';
+    const patched = fixture.source.slice(0, start) + replacement + fixture.source.slice(end);
     const probes = checks[row.id.split('#')[1]];
     assert(probes);
     py.globals.set('candidate', patched);
@@ -70,6 +102,12 @@ else:
 f'{verdict}, reference AST match={same}'
 `);
     console.log(row.id, result);
+    if (result === 'extra checks passed, reference AST match=True') reviewed.push(row.id);
+    else withheld.push(row.id);
   }
+  assert.deepEqual(withheld.sort(), ['python/cpython#101360', 'python/cpython#130959']);
+  assert.equal(reviewed.length, run === '02' ? 4 : 2);
+  console.log('Reference matches passing additional checks:', reviewed.length, '/', report.total);
+  console.log('Withheld:', withheld.join(', '));
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

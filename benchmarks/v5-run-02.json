@@ -1,0 +1,2213 @@
+{
+  "digest": "09954557a0d82ae7f084e4512985b1035121a5f5e6db37b43b8a8547286912f9",
+  "mode": "rules-only",
+  "node": "v22.19.0",
+  "pyodide": "0.27.7",
+  "engine": {
+    "project.js": "eb4d71c34278073257e9c653bd5cbe54fac9a51813e1d39cc18a779b3c194de9",
+    "workspace.js": "4a6256ccc1880a795e5bf530c530765aded6e87701a723610236d5a39601be42",
+    "syntax.js": "586cd496789a3f40f18fdf4ab8d753bb0d1d6dd372b0774054518a34ae19c61e",
+    "routing.js": "829f710b7dc7b0bed07b4f9bcbadd8d6b3c5d195d45372afd145588d8a2cedd1",
+    "hybrid.js": "b1b1d9e475a1eac2733f377eae0a3f62193856563773f42fda192d0c75b0610f"
+  },
+  "passed": 6,
+  "total": 50,
+  "results": [
+    {
+      "id": "python/cpython#117566",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.loopback('::1'), True)\nAssertionError: False != True\n",
+          "proposal": "int(addr) != 1",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 95,
+            "end": 109,
+            "expression": "int(addr) != 1"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110196",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#130959",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.micros, '400 ')\nAssertionError: ValueError not raised by micros\n",
+          "proposal": "int(fraction[:size]) / 10 ** (6 - size)",
+          "site": "1",
+          "line": 5,
+          "edit": {
+            "start": 174,
+            "end": 213,
+            "expression": "int(fraction[:size]) / 10 ** (6 - size)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Shift the slice boundary by one",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.micros, '400 ')\nAssertionError: ValueError not raised by micros\n",
+          "proposal": "not all(('0' <= c <= '9' for c in fraction[size + 1:]))",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 62,
+            "end": 111,
+            "expression": "not all(('0' <= c <= '9' for c in fraction[size + 1:]))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Shift the slice boundary by one",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.micros, '400 ')\nAssertionError: ValueError not raised by micros\n",
+          "proposal": "int(fraction[:size + 1]) * 10 ** (6 - size)",
+          "site": "1",
+          "line": 5,
+          "edit": {
+            "start": 174,
+            "end": 213,
+            "expression": "int(fraction[:size + 1]) * 10 ** (6 - size)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Shift the slice boundary by one",
+          "outcome": "Passed 4 tests",
+          "proposal": "not all(('0' <= c <= '9' for c in fraction[size - 1:]))",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 62,
+            "end": 111,
+            "expression": "not all(('0' <= c <= '9' for c in fraction[size - 1:]))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#119189",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#102840",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80486",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#101360",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.match('C:/b.py', 'd:/*.py'), False)\nAssertionError: True != False\n",
+          "proposal": "(PureWindowsPath(pattern.lower()), PureWindowsPath(pattern.lower()))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 115,
+            "end": 178,
+            "expression": "(PureWindowsPath(pattern.lower()), PureWindowsPath(pattern.lower()))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.match('c:/b.py', '*:/*.py'), True)\nAssertionError: False != True\n",
+          "proposal": "pattern.drive or pattern.drive != path.drive",
+          "site": "3",
+          "line": 6,
+          "edit": {
+            "start": 186,
+            "end": 231,
+            "expression": "pattern.drive or pattern.drive != path.drive"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.match('C:/b.py', 'd:/*.py'), False)\nAssertionError: True != False\n",
+          "proposal": "(PureWindowsPath(path.lower()), PureWindowsPath(path.lower()))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 115,
+            "end": 178,
+            "expression": "(PureWindowsPath(path.lower()), PureWindowsPath(path.lower()))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.match('c:/b.py', '*:/*.py'), True)\nAssertionError: False != True\n",
+          "proposal": "path.drive and pattern.drive != path.drive",
+          "site": "3",
+          "line": 6,
+          "edit": {
+            "start": 186,
+            "end": 231,
+            "expression": "path.drive and pattern.drive != path.drive"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "Passed 4 tests",
+          "proposal": "pattern.drive and pattern.drive == path.drive",
+          "site": "3",
+          "line": 6,
+          "edit": {
+            "start": 186,
+            "end": 231,
+            "expression": "pattern.drive and pattern.drive == path.drive"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#106330",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.component_matches('file', '[^/]+'), True)\nAssertionError: False != True\n",
+          "proposal": "re.fullmatch(expression, text) is None",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 133,
+            "end": 175,
+            "expression": "re.fullmatch(expression, text) is None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · omponent_matches('', '[^/]+'), False)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in component_matches\n    return (path.fullmatch(expression, text) is not None)\n            ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'fullmatch'\n",
+          "proposal": "path.fullmatch(expression, text) is not None",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 133,
+            "end": 175,
+            "expression": "path.fullmatch(expression, text) is not None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · ches('', '[^/]+'), False)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in component_matches\n    return (expression.fullmatch(expression, text) is not None)\n            ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'fullmatch'\n",
+          "proposal": "expression.fullmatch(expression, text) is not None",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 133,
+            "end": 175,
+            "expression": "expression.fullmatch(expression, text) is not None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114610",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · ^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 5, in rename\n    return (str(path.with_name(stem + p.suffix)))\n                ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'with_name'\n",
+          "proposal": "str(path.with_name(stem + p.suffix))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(path.with_name(stem + p.suffix))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · ^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 5, in rename\n    return (str(stem.with_name(stem + p.suffix)))\n                ^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'with_name'\n",
+          "proposal": "str(stem.with_name(stem + p.suffix))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(stem.with_name(stem + p.suffix))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "4 failed, 0 skipped · \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 5, in rename\n    return (str(p.with_name(stem - p.suffix)))\n                            ~~~~~^~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "str(p.with_name(stem - p.suffix))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(p.with_name(stem - p.suffix))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped ·  \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 5, in rename\n    return (str(p.with_name(stem + path.suffix)))\n                                   ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'suffix'\n",
+          "proposal": "str(p.with_name(stem + path.suffix))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(p.with_name(stem + path.suffix))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped ·  \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 5, in rename\n    return (str(p.with_name(stem + stem.suffix)))\n                                   ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'suffix'\n",
+          "proposal": "str(p.with_name(stem + stem.suffix))",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(p.with_name(stem + stem.suffix))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110488",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · ^^^^^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 4, in replace_name\n    return (parts[:-1] - [name])\n            ~~~~~~~~~~~^~~~~~~~\nTypeError: unsupported operand type(s) for -: 'list' and 'list'\n",
+          "proposal": "parts[:-1] - [name]",
+          "site": "1",
+          "line": 4,
+          "edit": {
+            "start": 115,
+            "end": 134,
+            "expression": "parts[:-1] - [name]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.replace_name, ['a', 'b'], '.')\nAssertionError: ValueError not raised by replace_name\n",
+          "proposal": "not name and '/' in name",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 38,
+            "end": 61,
+            "expression": "not name and '/' in name"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105002",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped ·  step), target.relative_to(path)))\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/pathlib.py\", line 682, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: 'a/b' is not in the subpath of 'a/c'\n",
+          "proposal": "start.is_relative_to(path)",
+          "site": "1",
+          "line": 6,
+          "edit": {
+            "start": 197,
+            "end": 224,
+            "expression": "start.is_relative_to(path)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · se.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 7, in relative\n    return (str(PurePosixPath(*['..'] / step, target.relative_to(path))))\n                               ~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for /: 'list' and 'int'\n",
+          "proposal": "str(PurePosixPath(*['..'] / step, target.relative_to(path)))",
+          "site": "2",
+          "line": 7,
+          "edit": {
+            "start": 245,
+            "end": 307,
+            "expression": "str(PurePosixPath(*['..'] / step, target.relative_to(path)))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.relative, 'b', 'a/..')\nAssertionError: ValueError not raised by relative\n",
+          "proposal": "str(PurePosixPath(*['..'] * step, start.relative_to(path)))",
+          "site": "2",
+          "line": 7,
+          "edit": {
+            "start": 245,
+            "end": 307,
+            "expression": "str(PurePosixPath(*['..'] * step, start.relative_to(path)))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#78079",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.normalize_root('//host/share', ''), '/')\nAssertionError: '' != '/'\n+ /\n\n",
+          "proposal": "root.startswith('/')",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 40,
+            "end": 61,
+            "expression": "root.startswith('/')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#93156",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '/a' != '/'\n- /a\n?  -\n+ /\n\n",
+          "proposal": "str(PurePosixPath(*parts[:-idx + 1]))",
+          "site": "1",
+          "line": 8,
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "str(PurePosixPath(*parts[:-idx + 1]))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '.' != '/'\n- .\n+ /\n\n",
+          "proposal": "len(parts) + 1",
+          "site": "3",
+          "line": 5,
+          "edit": {
+            "start": 107,
+            "end": 121,
+            "expression": "len(parts) + 1"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '.' != '/'\n- .\n+ /\n\n",
+          "proposal": "idx >= size and idx < -size",
+          "site": "4",
+          "line": 6,
+          "edit": {
+            "start": 129,
+            "end": 155,
+            "expression": "idx >= size and idx < -size"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '.' != '/'\n- .\n+ /\n\n",
+          "proposal": "idx > size or idx < -size",
+          "site": "4",
+          "line": 6,
+          "edit": {
+            "start": 129,
+            "end": 155,
+            "expression": "idx > size or idx < -size"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '.' != '/'\n- .\n+ /\n\n",
+          "proposal": "idx >= size or idx <= -size",
+          "site": "4",
+          "line": 6,
+          "edit": {
+            "start": 129,
+            "end": 155,
+            "expression": "idx >= size or idx <= -size"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114709",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped ·  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 7, in common\n    paths = (tuple(map(paths.fspath, paths)))\n                       ^^^^^^^^^^^^\nAttributeError: 'list_iterator' object has no attribute 'fspath'\n",
+          "proposal": "tuple(map(paths.fspath, paths))",
+          "site": "2",
+          "line": 7,
+          "edit": {
+            "start": 120,
+            "end": 148,
+            "expression": "tuple(map(paths.fspath, paths))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103220",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · s.join('\\\\\\\\computer\\\\', '', 'share'), '\\\\\\\\computer\\\\share')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in join\n    return (drive + '\\\\' - path)\n            ~~~~~~~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "drive + '\\\\' - path",
+          "site": "1",
+          "line": 3,
+          "edit": {
+            "start": 102,
+            "end": 121,
+            "expression": "drive + '\\\\' - path"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · gression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.join('\\\\\\\\computer\\\\', '', 'share'), '\\\\\\\\computer\\\\share')\nAssertionError: '\\\\\\\\computer\\\\\\\\share' != '\\\\\\\\computer\\\\share'\n- \\\\computer\\\\share\n?            -\n+ \\\\computer\\share\n\n",
+          "proposal": "path or not root or drive or (drive[-1:] != ':')",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 36,
+            "end": 85,
+            "expression": "path or not root or drive or (drive[-1:] != ':')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · tEqual(s.join('\\\\\\\\computer\\\\', '', 'share'), '\\\\\\\\computer\\\\share')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in join\n    return (drive - '\\\\' + path)\n            ~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "drive - '\\\\' + path",
+          "site": "1",
+          "line": 3,
+          "edit": {
+            "start": 102,
+            "end": 121,
+            "expression": "drive - '\\\\' + path"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped · .Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.join('\\\\\\\\host\\\\share', '', 'a'), '\\\\\\\\host\\\\share\\\\a')\nAssertionError: '\\\\\\\\host\\\\sharea' != '\\\\\\\\host\\\\share\\\\a'\n- \\\\host\\sharea\n+ \\\\host\\share\\a\n?             +\n\n",
+          "proposal": "path and (not root) and drive and (drive[-1:] == ':')",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 36,
+            "end": 85,
+            "expression": "path and (not root) and drive and (drive[-1:] == ':')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#161966",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · (s.read_text(' foo]'), ('', ' foo]'))\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 10, in read_text\n    return ((fragment, value[i - 1:]))\n                             ^\nUnboundLocalError: cannot access local variable 'i' where it is not associated with a value\n",
+          "proposal": "(fragment, value[i - 1:])",
+          "site": "1",
+          "line": 10,
+          "edit": {
+            "start": 239,
+            "end": 262,
+            "expression": "(fragment, value[i - 1:])"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · tEqual(s.read_text(' foo]'), ('', ' foo]'))\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in read_text\n    fragment = (value.split('[ \\\\t]+', value, 1)[0])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: split() takes at most 2 arguments (3 given)\n",
+          "proposal": "value.split('[ \\\\t]+', value, 1)[0]",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 88,
+            "end": 120,
+            "expression": "value.split('[ \\\\t]+', value, 1)[0]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#159304",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(len(s.find(s.multipart([]), s.multipart([s.EmailMessage()]))), 1)\nAssertionError: 0 != 1\n",
+          "proposal": "[item for item in outer.get_payload() if not item.is_attachment()]",
+          "site": "1",
+          "line": 6,
+          "edit": {
+            "start": 171,
+            "end": 236,
+            "expression": "[item for item in outer.get_payload() if not item.is_attachment()]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in find\n    return [item for item in part.get_payload() if not item.is_attachment()]\n                                                       ^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'is_attachment'\n",
+          "proposal": "part.get_content_maintype() != 'multipart' and (not outer.is_multipart())",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 70,
+            "end": 140,
+            "expression": "part.get_content_maintype() != 'multipart' and (not outer.is_multipart())"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.find(s.multipart([]), s.multipart('raw')), [])\nAssertionError: Lists differ: ['r', 'a', 'w'] != []\n\nFirst list contains 3 additional elements.\nFirst extra element 0:\n'r'\n\n- ['r', 'a', 'w']\n+ []\n",
+          "proposal": "[item for item in part.get_payload() if not outer.is_attachment()]",
+          "site": "1",
+          "line": 6,
+          "edit": {
+            "start": 171,
+            "end": 236,
+            "expression": "[item for item in part.get_payload() if not outer.is_attachment()]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped · essage()), [])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in find\n    return [item for item in part.get_payload() if not item.is_attachment()]\n                             ^^^^^^^^^^^^^^^^^^\nTypeError: 'NoneType' object is not iterable\n",
+          "proposal": "part.get_content_maintype() == 'multipart' or not outer.is_multipart()",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 70,
+            "end": 140,
+            "expression": "part.get_content_maintype() == 'multipart' or not outer.is_multipart()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.find(s.multipart([]), s.multipart('raw')), [])\nAssertionError: Lists differ: ['r', 'a', 'w'] != []\n\nFirst list contains 3 additional elements.\nFirst extra element 0:\n'r'\n\n- ['r', 'a', 'w']\n+ []\n",
+          "proposal": "[item for item in part.get_payload() if not part.is_attachment()]",
+          "site": "1",
+          "line": 6,
+          "edit": {
+            "start": 171,
+            "end": 236,
+            "expression": "[item for item in part.get_payload() if not part.is_attachment()]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in find\n    return [item for item in part.get_payload() if not item.is_attachment()]\n                                                       ^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'is_attachment'\n",
+          "proposal": "outer.get_content_maintype() != 'multipart' or not outer.is_multipart()",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 70,
+            "end": 140,
+            "expression": "outer.get_content_maintype() != 'multipart' or not outer.is_multipart()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "Passed 3 tests",
+          "proposal": "part.get_content_maintype() != 'multipart' or not part.is_multipart()",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 70,
+            "end": 140,
+            "expression": "part.get_content_maintype() != 'multipart' or not part.is_multipart()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145831",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · ))))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in <genexpr>\n    decoded = (''.join((line - eol for line in encoded.splitlines())))\n                        ~~~~~^~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "''.join((line - eol for line in encoded.splitlines()))",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 40,
+            "end": 92,
+            "expression": "''.join((line - eol for line in encoded.splitlines()))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "3 failed, 0 skipped ·  test_control_3\n    self.assertEqual(s.decode('', '\\r\\n'), '')\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in decode\n    if (encoded or encoded[-1] not in '\\r\\n' or decoded.endswith(eol)):\n                   ~~~~~~~^^^^\nIndexError: string index out of range\n",
+          "proposal": "encoded or encoded[-1] not in '\\r\\n' or decoded.endswith(eol)",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 100,
+            "end": 163,
+            "expression": "encoded or encoded[-1] not in '\\r\\n' or decoded.endswith(eol)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: '\\r' != 'a\\r\\nb'\n- \r\n+ a\r\n? +\n+ b\n\n",
+          "proposal": "''.join((line + eol for line in eol.splitlines()))",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 40,
+            "end": 92,
+            "expression": "''.join((line + eol for line in eol.splitlines()))"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: 'a\\r\\nb\\r\\n' != 'a\\r\\nb'\n  a\r\n- b\r\n?  -\n+ b\n- \n\n",
+          "proposal": "encoded and encoded[-1] not in '\\r\\n' and encoded.endswith(eol)",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 100,
+            "end": 163,
+            "expression": "encoded and encoded[-1] not in '\\r\\n' and encoded.endswith(eol)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: 'a\\r\\nb\\r' != 'a\\r\\nb'\n  a\r\n- b\r\n?  -\n+ b\n\n",
+          "proposal": "encoded and encoded[-1] not in '\\r\\n' and eol.endswith(eol)",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 100,
+            "end": 163,
+            "expression": "encoded and encoded[-1] not in '\\r\\n' and eol.endswith(eol)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#134151",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#135307",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "2 failed, 0 skipped · ts(['hello'], None), True)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in fits\n    return (max(map(len, lines), default=0) < limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'int' and 'NoneType'\n",
+          "proposal": "max(map(len, lines), default=0) < limit",
+          "site": "1",
+          "line": 5,
+          "edit": {
+            "start": 85,
+            "end": 125,
+            "expression": "max(map(len, lines), default=0) < limit"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#117313",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80361",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped ·                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 7, in decode\n    return (content_type.decode(charset, 'replace'))\n            ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?\n",
+          "proposal": "content_type.decode(charset, 'replace')",
+          "site": "1",
+          "line": 7,
+          "edit": {
+            "start": 185,
+            "end": 216,
+            "expression": "content_type.decode(charset, 'replace')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · st')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in decode\n    charset = (content_type.get_param('charset', 'ascii'))\n               ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'get_param'\n",
+          "proposal": "content_type.get_param('charset', 'ascii')",
+          "site": "4",
+          "line": 6,
+          "edit": {
+            "start": 140,
+            "end": 173,
+            "expression": "content_type.get_param('charset', 'ascii')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · 3\\xb6st'), 'pöst')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in decode\n    charset = (data.get_param('charset', 'ascii'))\n               ^^^^^^^^^^^^^^\nAttributeError: 'bytes' object has no attribute 'get_param'\n",
+          "proposal": "data.get_param('charset', 'ascii')",
+          "site": "4",
+          "line": 6,
+          "edit": {
+            "start": 140,
+            "end": 173,
+            "expression": "data.get_param('charset', 'ascii')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#95087",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Recheck the empty-input guard after transformation",
+          "outcome": "Passed 3 tests",
+          "proposal": "year = year[:-1]\n        if not year:\n            return None",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 97,
+            "end": 113,
+            "block": "year = year[:-1]\n        if not year:\n            return None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61448",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · rkspace/subject.py\", line 4, in format_args\n    return '(' + ', '.join(map(render, names)) + ')'\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return (name + '=' - repr(values[name]))\n                              ~~~~~~^^^^^^\nKeyError: 'x'\n",
+          "proposal": "name + '=' - repr(values[name])",
+          "site": "1",
+          "line": 3,
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name + '=' - repr(values[name])"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · rkspace/subject.py\", line 4, in format_args\n    return ('(' + ', '.join(map(render, names)) - ')')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return name + '=' + repr(values[name])\n                             ~~~~~~^^^^^^\nKeyError: 'x'\n",
+          "proposal": "'(' + ', '.join(map(render, names)) - ')'",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 112,
+            "end": 153,
+            "expression": "'(' + ', '.join(map(render, names)) - ')'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped ·  in format_args\n    return '(' + ', '.join(map(render, names)) + ')'\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return (name - '=' + repr(values[name]))\n            ~~~~~^~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "name - '=' + repr(values[name])",
+          "site": "1",
+          "line": 3,
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name - '=' + repr(values[name])"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · rkspace/subject.py\", line 4, in format_args\n    return ('(' - ', '.join(map(render, names)) + ')')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return name + '=' + repr(values[name])\n                             ~~~~~~^^^^^^\nKeyError: 'x'\n",
+          "proposal": "'(' - ', '.join(map(render, names)) + ')'",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 112,
+            "end": 153,
+            "expression": "'(' - ', '.join(map(render, names)) + ')'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#112006",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#120200",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.marked(s.mark(s.SimpleNamespace())), True)\nAssertionError: False != True\n",
+          "proposal": "getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker",
+          "site": "1",
+          "line": 6,
+          "edit": {
+            "start": 96,
+            "end": 162,
+            "expression": "getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#118404",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.is_builtin(object), True)\nAssertionError: False != True\n",
+          "proposal": "inspect.isbuiltin(obj) and obj in (type, object)",
+          "site": "1",
+          "line": 11,
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "inspect.isbuiltin(obj) and obj in (type, object)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · assertEqual(s.is_builtin(s.Callable()), False)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 11, in is_builtin\n    return (obj.isbuiltin(obj) or obj in (type, object))\n            ^^^^^^^^^^^^^\nAttributeError: 'Callable' object has no attribute 'isbuiltin'\n",
+          "proposal": "obj.isbuiltin(obj) or obj in (type, object)",
+          "site": "1",
+          "line": 11,
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "obj.isbuiltin(obj) or obj in (type, object)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120381",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.method_descriptor(s.Delete()), False)\nAssertionError: True != False\n",
+          "proposal": "hasattr(t, '__get__') or not hasattr(t, '__set__')",
+          "site": "2",
+          "line": 10,
+          "edit": {
+            "start": 169,
+            "end": 220,
+            "expression": "hasattr(t, '__get__') or not hasattr(t, '__set__')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#92062",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "4 failed, 0 skipped · e \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 4, in parameter\n    if (not positional_only.isidentifier()):\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'bool' object has no attribute 'isidentifier'\n",
+          "proposal": "not positional_only.isidentifier()",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 67,
+            "end": 90,
+            "expression": "not positional_only.isidentifier()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#96073",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#103925",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · \n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in sniff\n    match = (data.search('(?P<delim>[^\\\\w\\\\n\"])(?P<quote>\").*?(?P=quote)(?:$|\\\\n)', data))\n             ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'search'\n",
+          "proposal": "data.search('(?P<delim>[^\\\\w\\\\n\"])(?P<quote>\").*?(?P=quote)(?:$|\\\\n)', data)",
+          "site": "1",
+          "line": 4,
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "data.search('(?P<delim>[^\\\\w\\\\n\"])(?P<quote>\").*?(?P=quote)(?:$|\\\\n)', data)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "2 failed, 0 skipped · , line 7, in test_control_1\n    self.assertEqual(s.sniff('1;\"a,b\"\\n'), ';')\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in sniff\n    return (data.group('delim') if match else None)\n            ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'group'\n",
+          "proposal": "data.group('delim') if match else None",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 124,
+            "end": 163,
+            "expression": "data.group('delim') if match else None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105497",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#130285",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "1 failed, 0 skipped · aceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in sample\n    total = totals.pop()\n            ^^^^^^^^^^^^\nIndexError: pop from empty list\n",
+          "proposal": "total < 0",
+          "site": "4",
+          "line": 10,
+          "edit": {
+            "start": 274,
+            "end": 284,
+            "expression": "total < 0"
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · st recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in sample\n    total = (population.pop())\n             ^^^^^^^^^^^^^^^^\nIndexError: pop from empty list\n",
+          "proposal": "population.pop()",
+          "site": "1",
+          "line": 9,
+          "edit": {
+            "start": 254,
+            "end": 266,
+            "expression": "population.pop()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "3 failed, 0 skipped · on.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 8, in sample\n    raise ValueError('length mismatch')\nValueError: length mismatch\n",
+          "proposal": "len(totals) == len(population)",
+          "site": "3",
+          "line": 7,
+          "edit": {
+            "start": 166,
+            "end": 196,
+            "expression": "len(totals) == len(population)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · st recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in sample\n    total = (k.pop())\n             ^^^^^\nAttributeError: 'int' object has no attribute 'pop'\n",
+          "proposal": "k.pop()",
+          "site": "1",
+          "line": 9,
+          "edit": {
+            "start": 254,
+            "end": 266,
+            "expression": "k.pop()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · back (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in sample\n    total = (counts.pop())\n             ^^^^^^^^^^^^\nIndexError: pop from empty list\n",
+          "proposal": "counts.pop()",
+          "site": "1",
+          "line": 9,
+          "edit": {
+            "start": 254,
+            "end": 266,
+            "expression": "counts.pop()"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#149221",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "2 failed, 0 skipped · _cases.py\", line 5, in test_bug\n    self.assertEqual(s.successes(3, 0.5, [0.0, 0.5, 0.5]), 1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in successes\n    y += floor(log2(draw) / c) + 1\n               ^^^^^^^^^^\nValueError: math domain error\n",
+          "proposal": "y >= n",
+          "site": "6",
+          "line": 10,
+          "edit": {
+            "start": 198,
+            "end": 203,
+            "expression": "y >= n"
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · _cases.py\", line 5, in test_bug\n    self.assertEqual(s.successes(3, 0.5, [0.0, 0.5, 0.5]), 1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in successes\n    y += floor(log2(draw) / c) + 1\n               ^^^^^^^^^^\nValueError: math domain error\n",
+          "proposal": "log2(1.0 + p)",
+          "site": "2",
+          "line": 4,
+          "edit": {
+            "start": 66,
+            "end": 79,
+            "expression": "log2(1.0 + p)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#162028",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · t call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.location('\"ab\\\\x\"'), 3)\n                     ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 13, in location\n    return (text.pos)\n            ^^^^^^^^\nAttributeError: 'str' object has no attribute 'pos'\n",
+          "proposal": "text.pos",
+          "site": "1",
+          "line": 13,
+          "edit": {
+            "start": 319,
+            "end": 326,
+            "expression": "text.pos"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 0,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131884",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · es.py\", line 5, in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 7, in encode\n    result = ('{' - newline)\n              ~~~~^~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "'{' - newline",
+          "site": "1",
+          "line": 7,
+          "edit": {
+            "start": 134,
+            "end": 147,
+            "expression": "'{' - newline"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · ine 5, in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 17, in encode\n    return (result + '\\n' - '}')\n            ~~~~~~~~~~~~~~^~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "result + '\\n' - '}'",
+          "site": "4",
+          "line": 17,
+          "edit": {
+            "start": 401,
+            "end": 420,
+            "expression": "result + '\\n' - '}'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · , in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in encode\n    newline = ('\\n' - ' ' * indent)\n               ~~~~~^~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "'\\n' - ' ' * indent",
+          "site": "5",
+          "line": 6,
+          "edit": {
+            "start": 101,
+            "end": 120,
+            "expression": "'\\n' - ' ' * indent"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · py\", line 5, in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 17, in encode\n    return (result - '\\n' + '}')\n            ~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+          "proposal": "result - '\\n' + '}'",
+          "site": "4",
+          "line": 17,
+          "edit": {
+            "start": 401,
+            "end": 420,
+            "expression": "result - '\\n' + '}'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · , in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in encode\n    newline = ('\\n' + ' ' / indent)\n                      ~~~~^~~~~~~~\nTypeError: unsupported operand type(s) for /: 'str' and 'int'\n",
+          "proposal": "'\\n' + ' ' / indent",
+          "site": "5",
+          "line": 6,
+          "edit": {
+            "start": 101,
+            "end": 120,
+            "expression": "'\\n' + ' ' / indent"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#138697",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped ·  'qux')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in destination\n    long = ([x for x in options if options.startswith('--')])\n                                   ^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'startswith'\n",
+          "proposal": "[x for x in options if options.startswith('--')]",
+          "site": "1",
+          "line": 2,
+          "edit": {
+            "start": 37,
+            "end": 79,
+            "expression": "[x for x in options if options.startswith('--')]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "3 failed, 0 skipped ·  test_bug\n    self.assertEqual(s.destination(['-y', '-qux', '-Y']), 'qux')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in destination\n    option = ((long and options)[0])\n              ~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n",
+          "proposal": "(long and options)[0]",
+          "site": "2",
+          "line": 3,
+          "edit": {
+            "start": 93,
+            "end": 113,
+            "expression": "(long and options)[0]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · Equal(s.destination(['-y', '-qux', '-Y']), 'qux')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in destination\n    return (options.lstrip('-').replace('-', '_'))\n            ^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'lstrip'\n",
+          "proposal": "options.lstrip('-').replace('-', '_')",
+          "site": "3",
+          "line": 4,
+          "edit": {
+            "start": 125,
+            "end": 161,
+            "expression": "options.lstrip('-').replace('-', '_')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61181",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "3 failed, 0 skipped · l_3\n    self.assertEqual(s.valid(None, 'xy'), True)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in valid\n    return (choices is None and value in choices)\n                                ^^^^^^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n",
+          "proposal": "choices is None and value in choices",
+          "site": "1",
+          "line": 2,
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "choices is None and value in choices"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped ·   self.assertEqual(s.valid(None, 'xy'), True)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in valid\n    return (choices is not None or value in choices)\n                                   ^^^^^^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n",
+          "proposal": "choices is not None or value in choices",
+          "site": "1",
+          "line": 2,
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "choices is not None or value in choices"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#124321",
+      "failedBefore": 1,
+      "tests": 5,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "5 failed, 0 skipped · n test_bug\n    self.assertEqual(s.negative('-.5'), True)\n                     ^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in negative\n    matcher = (token.compile('^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$'))\n               ^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'compile'\n",
+          "proposal": "token.compile('^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$')",
+          "site": "1",
+          "line": 4,
+          "edit": {
+            "start": 46,
+            "end": 85,
+            "expression": "token.compile('^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$')"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 4,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "4 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 8, in test_control_1\n    self.assertEqual(s.negative('-1.25'), True)\nAssertionError: False != True\n",
+          "proposal": "matcher.match(token) is None",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 97,
+            "end": 129,
+            "expression": "matcher.match(token) is None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 4,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "5 failed, 0 skipped · \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.negative('-.5'), True)\n                     ^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in negative\n    return (token.match(token) is not None)\n            ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'match'\n",
+          "proposal": "token.match(token) is not None",
+          "site": "2",
+          "line": 5,
+          "edit": {
+            "start": 97,
+            "end": 129,
+            "expression": "token.match(token) is not None"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 4,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80259",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#109475",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#80448",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "2 failed, 0 skipped · ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 3, in next_option\n    return (option[0] - explicit[0])\n                        ~~~~~~~~^^^\nIndexError: string index out of range\n",
+          "proposal": "option[0] - explicit[0]",
+          "site": "1",
+          "line": 3,
+          "edit": {
+            "start": 97,
+            "end": 120,
+            "expression": "option[0] - explicit[0]"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 1,
+            "exception": 1
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change how conditions are combined",
+          "outcome": "2 failed, 0 skipped · ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 3, in next_option\n    return option[0] + explicit[0]\n                       ~~~~~~~~^^^\nIndexError: string index out of range\n",
+          "proposal": "count == 0 or option[1] != '-'",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 49,
+            "end": 80,
+            "expression": "count == 0 or option[1] != '-'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "1 failed, 0 skipped · st_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.next_option('-x', 'yz', 0), '-y')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in next_option\n    raise ValueError('unexpected explicit argument')\nValueError: unexpected explicit argument\n",
+          "proposal": "count != 0 and option[1] != '-'",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 49,
+            "end": 80,
+            "expression": "count != 0 and option[1] != '-'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "2 failed, 0 skipped · st_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.next_option('-x', 'yz', 0), '-y')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in next_option\n    raise ValueError('unexpected explicit argument')\nValueError: unexpected explicit argument\n",
+          "proposal": "count == 0 and option[1] == '-'",
+          "site": "2",
+          "line": 2,
+          "edit": {
+            "start": 49,
+            "end": 80,
+            "expression": "count == 0 and option[1] == '-'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#130941",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Skip a missing loop input",
+          "outcome": "Passed 4 tests",
+          "proposal": "if value is None:\n            continue\n        if '$' in value:\n            value = Template(value).substitute(values)",
+          "site": "1",
+          "line": 7,
+          "edit": {
+            "start": 132,
+            "end": 203,
+            "block": "if value is None:\n            continue\n        if '$' in value:\n            value = Template(value).substitute(values)"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#163819",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "passed",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "4 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.counts([s.nan, []], s.nan), 1)\nAssertionError: 2 != 1\n",
+          "proposal": "item != element",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 96,
+            "end": 111,
+            "expression": "item != element"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Check identity before comparing values",
+          "outcome": "Passed 4 tests",
+          "proposal": "item is element or item == element",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 96,
+            "end": 111,
+            "expression": "item is element or item == element"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145546",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped · ost recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([1, 2, 2, 3], []) != ([2, 3], [])\n\nFirst differing element 0:\n[1, 2, 2, 3]\n[2, 3]\n\n- ([1, 2, 2, 3], [])\n?   ---  ---\n\n+ ([2, 3], [])\n",
+          "proposal": "a <= b",
+          "site": "4",
+          "line": 8,
+          "edit": {
+            "start": 210,
+            "end": 215,
+            "expression": "a <= b"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped ·  (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([2, 2, 3], [1]) != ([2, 3], [])\n\nFirst differing element 0:\n[2, 2, 3]\n[2, 3]\n\n- ([2, 2, 3], [1])\n?      ---     -\n\n+ ([2, 3], [])\n",
+          "proposal": "b <= a",
+          "site": "5",
+          "line": 10,
+          "edit": {
+            "start": 260,
+            "end": 265,
+            "expression": "b <= a"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped · ost recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([1, 2, 2, 3], []) != ([2, 3], [])\n\nFirst differing element 0:\n[1, 2, 2, 3]\n[2, 3]\n\n- ([1, 2, 2, 3], [])\n?   ---  ---\n\n+ ([2, 3], [])\n",
+          "proposal": "a < b",
+          "site": "6",
+          "line": 12,
+          "edit": {
+            "start": 311,
+            "end": 317,
+            "expression": "a < b"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Change endpoint inclusion",
+          "outcome": "3 failed, 0 skipped ·  (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([2, 2, 3], [1]) != ([2, 3], [])\n\nFirst differing element 0:\n[2, 2, 3]\n[2, 3]\n\n- ([2, 2, 3], [1])\n?      ---     -\n\n+ ([2, 3], [])\n",
+          "proposal": "b < a",
+          "site": "9",
+          "line": 15,
+          "edit": {
+            "start": 411,
+            "end": 417,
+            "expression": "b < a"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#144050",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "4 failed, 0 skipped · rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.kind(0o77777), '?')\nAssertionError: 'l' != '?'\n- l\n+ ?\n\n",
+          "proposal": "mode & bit != bit",
+          "site": "2",
+          "line": 7,
+          "edit": {
+            "start": 284,
+            "end": 301,
+            "expression": "mode & bit != bit"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        },
+        {
+          "origin": "Rule search",
+          "reason": "Try the complementary binary operator",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.kind(s.S_IFDIR | 0o755), 'd')\nAssertionError: '?' != 'd'\n- ?\n+ d\n\n",
+          "proposal": "mode | bit == bit",
+          "site": "2",
+          "line": 7,
+          "edit": {
+            "start": 284,
+            "end": 301,
+            "expression": "mode | bit == bit"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#152692",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Reverse comparison polarity",
+          "outcome": "3 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.display(len), 'len')\nAssertionError: 'builtins.len' != 'len'\n- builtins.len\n+ len\n\n",
+          "proposal": "module != 'builtins'",
+          "site": "3",
+          "line": 3,
+          "edit": {
+            "start": 57,
+            "end": 77,
+            "expression": "module != 'builtins'"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 3,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#86165",
+      "failedBefore": 1,
+      "tests": 3,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "1 failed, 0 skipped · rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.offset(s.SimpleNamespace(tm_gmtoff=0), 3600), s.timedelta(0))\nAssertionError: datetime.timedelta(seconds=3600) != datetime.timedelta(0)\n",
+          "proposal": "local_seconds.tm_gmtoff",
+          "site": "2",
+          "line": 6,
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "local_seconds.tm_gmtoff"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#116764",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": []
+    },
+    {
+      "id": "python/cpython#131045",
+      "failedBefore": 1,
+      "tests": 4,
+      "status": "unresolved",
+      "trials": [
+        {
+          "origin": "Rule search",
+          "reason": "Read the attribute from another parameter",
+          "outcome": "3 failed, 0 skipped · ertEqual(s.contains(s.Color, 7), True)\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 11, in contains\n    return (value in value._value2member_map_)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'int' object has no attribute '_value2member_map_'\n",
+          "proposal": "value in value._value2member_map_",
+          "site": "1",
+          "line": 11,
+          "edit": {
+            "start": 170,
+            "end": 201,
+            "expression": "value in value._value2member_map_"
+          },
+          "coverage": {
+            "failing": 1,
+            "passing": 2,
+            "exception": 0
+          }
+        }
+      ]
+    }
+  ]
+}
