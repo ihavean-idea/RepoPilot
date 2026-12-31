@@ -88,11 +88,11 @@ On [50 reduced CPython issues](benchmarks/V5-SOURCES.md), v5.1 proposed edits fo
 
 [Latest results and replay instructions](benchmarks/V5-RUN-02.md) · [First v5 run](benchmarks/V5-RUN-01.md) · [v4 baseline](benchmarks/V5-BASELINE.md) · [Protocol](benchmarks/V5.md)
 
-### Local model fallback on the frozen set
+### Live local models on the frozen set
 
-Qwen2.5-Coder 3B added **one reviewed repair** beyond the four verified rule fixes. The combined run passed the supplied checks on 7/50 cases. Five of those seven also passed additional review. One more patch passed only after offline processing of the saved replies and is excluded from the live total. A separate infill run added no repairs.
+Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. The combined run passed the supplied tests on 12/50 cases and additional checks on 8/50. Qwen2.5-Coder 3B and 7B each added two reviewed repairs, for 6/50 with rules. This comparison used the local benchmark runner. The browser demo has its own protocol.
 
-[Live comparison, post-run checks and reproduction](benchmarks/V5-LOCAL.md)
+[Paired results and reproduction](benchmarks/V5-MODELS.md) · [Detailed review](benchmarks/model-review.json) · [Earlier 3B experiment](benchmarks/V5-LOCAL.md)
 
 ### Earlier local Python comparison
 

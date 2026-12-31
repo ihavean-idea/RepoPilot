@@ -36,7 +36,14 @@ async function api(route,body){
   const r=await fetch('http://127.0.0.1:11434/api/'+route,{
     method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,
     headers:{'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(150000)});
-  if(!r.ok)throw Error('Ollama HTTP '+r.status+' '+(await r.text()).slice(0,200));
+  if(!r.ok){
+    const detail=(await r.text()).slice(0,200);
+    // Count a generation abort against its attempt budget. Do not drop the case.
+    if(route==='generate' && r.status===500 && detail.includes('token repeat limit reached')){
+      return {model:body.model,response:'',errorRecorded:'Ollama HTTP 500: token repeat limit reached'};
+    }
+    throw Error('Ollama HTTP '+r.status+' '+detail);
+  }
   const data=await r.json();
   if(data.error)throw Error(data.error);
   return data;
@@ -87,7 +94,8 @@ async function main(){
       const msg=await api('generate',request(model,prompt,choices));
       assert.equal(msg.model,model);
       const clean=normalize(msg.response,c.source,sites);
-      replies.push({raw:msg.response,adjusted:clean?.adjusted||false});
+      replies.push({raw:msg.response,adjusted:clean?.adjusted||false,
+        ...(msg.errorRecorded?{generationError:msg.errorRecorded}:{})});
       Atomics.store(flag,0,0);
       watch.postMessage(true);
       return {...msg,response:clean?JSON.stringify(clean.result):''};

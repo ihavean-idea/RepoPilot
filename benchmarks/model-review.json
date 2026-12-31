@@ -1,0 +1,251 @@
+[
+  {
+    "model": "qwen2.5-coder:3b",
+    "called": 43,
+    "calls": 86,
+    "ms": 180948,
+    "normalized": 5,
+    "generationErrors": 1,
+    "rejectedFormat": 0,
+    "unchanged": 12,
+    "repeated": 26,
+    "syntaxErrors": 7,
+    "tested": 34,
+    "passes": [
+      {
+        "id": "python/cpython#105497",
+        "attempt": 2,
+        "adjusted": false,
+        "initial": 65536,
+        "probes": 65536,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": true,
+        "example": null
+      },
+      {
+        "id": "python/cpython#116764",
+        "attempt": 2,
+        "adjusted": false,
+        "initial": 11,
+        "probes": 11,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": false,
+        "example": null
+      }
+    ],
+    "reviewed": 2
+  },
+  {
+    "model": "qwen2.5-coder:7b",
+    "called": 43,
+    "calls": 82,
+    "ms": 448037,
+    "normalized": 2,
+    "generationErrors": 0,
+    "rejectedFormat": 6,
+    "unchanged": 9,
+    "repeated": 19,
+    "syntaxErrors": 2,
+    "tested": 43,
+    "passes": [
+      {
+        "id": "python/cpython#110488",
+        "attempt": 2,
+        "adjusted": false,
+        "initial": 12,
+        "probes": 12,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": true,
+        "example": null
+      },
+      {
+        "id": "python/cpython#120381",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 8,
+        "probes": 8,
+        "initialMismatches": 1,
+        "mismatches": 1,
+        "astMatch": false,
+        "example": {
+          "index": 3,
+          "expected": [
+            "returned",
+            "bool",
+            "False"
+          ],
+          "actual": [
+            "returned",
+            "bool",
+            "True"
+          ]
+        }
+      },
+      {
+        "id": "python/cpython#162028",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 32,
+        "probes": 35,
+        "initialMismatches": 0,
+        "mismatches": 3,
+        "astMatch": false,
+        "example": {
+          "index": 32,
+          "expected": [
+            "error offset",
+            1
+          ],
+          "actual": [
+            "error offset",
+            2
+          ]
+        }
+      },
+      {
+        "id": "python/cpython#80259",
+        "attempt": 1,
+        "adjusted": true,
+        "initial": 18,
+        "probes": 20,
+        "initialMismatches": 0,
+        "mismatches": 2,
+        "astMatch": false,
+        "example": {
+          "index": 18,
+          "expected": [
+            "returned",
+            "str",
+            "'==suppress=='"
+          ],
+          "actual": [
+            "returned",
+            "str",
+            "'==SUPPRESS=='"
+          ]
+        }
+      },
+      {
+        "id": "python/cpython#116764",
+        "attempt": 1,
+        "adjusted": true,
+        "initial": 11,
+        "probes": 11,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": false,
+        "example": null
+      }
+    ],
+    "reviewed": 2
+  },
+  {
+    "model": "qwen3.5:9b",
+    "called": 43,
+    "calls": 81,
+    "ms": 552701,
+    "normalized": 1,
+    "generationErrors": 0,
+    "rejectedFormat": 3,
+    "unchanged": 8,
+    "repeated": 23,
+    "syntaxErrors": 4,
+    "tested": 36,
+    "passes": [
+      {
+        "id": "python/cpython#110196",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 5,
+        "probes": 5,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": false,
+        "example": null
+      },
+      {
+        "id": "python/cpython#102840",
+        "attempt": 1,
+        "adjusted": true,
+        "initial": 12,
+        "probes": 12,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": false,
+        "example": null
+      },
+      {
+        "id": "python/cpython#110488",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 12,
+        "probes": 12,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": true,
+        "example": null
+      },
+      {
+        "id": "python/cpython#120381",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 8,
+        "probes": 8,
+        "initialMismatches": 1,
+        "mismatches": 1,
+        "astMatch": false,
+        "example": {
+          "index": 3,
+          "expected": [
+            "returned",
+            "bool",
+            "False"
+          ],
+          "actual": [
+            "returned",
+            "bool",
+            "True"
+          ]
+        }
+      },
+      {
+        "id": "python/cpython#103925",
+        "attempt": 1,
+        "adjusted": false,
+        "initial": 25,
+        "probes": 25,
+        "initialMismatches": 6,
+        "mismatches": 6,
+        "astMatch": false,
+        "example": {
+          "index": 2,
+          "expected": [
+            "returned",
+            "str",
+            "','"
+          ],
+          "actual": [
+            "returned",
+            "NoneType",
+            "None"
+          ]
+        }
+      },
+      {
+        "id": "python/cpython#105497",
+        "attempt": 2,
+        "adjusted": false,
+        "initial": 65536,
+        "probes": 65536,
+        "initialMismatches": 0,
+        "mismatches": 0,
+        "astMatch": true,
+        "example": null
+      }
+    ],
+    "reviewed": 4
+  }
+]

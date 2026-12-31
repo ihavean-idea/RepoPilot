@@ -132,3 +132,23 @@ def observations(issue, src):
             yield observe(m.contains,m.Color,n)
     else:
         raise ValueError('missing probe')
+
+
+def followup(issue, src):
+    """Post-hoc checks for helper APIs and value-vs-identity edge cases."""
+    m = ModuleType('subject')
+    exec(src, vars(m))
+    if issue == 162028:
+        # Also call the lower-level decoder, bypassing the location wrapper.
+        for prefix in ['', 'two', 'longer']:
+            text = '"' + prefix + '\\x"'
+            try:
+                yield ('returned', m.read_escape(text, len(prefix)+2))
+            except m.JSONDecodeError as error:
+                yield ('error offset', error.pos)
+    elif issue == 80259:
+        # A user-supplied string can be equal to the sentinel without being it.
+        equivalent = m.SUPPRESS.encode().decode()
+        assert equivalent == m.SUPPRESS and equivalent is not m.SUPPRESS
+        yield observe(m.default, equivalent, str.lower)
+        yield observe(m.default, equivalent, int)

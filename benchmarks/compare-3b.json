@@ -1,0 +1,1289 @@
+{
+  "meta": {
+    "model": "qwen2.5-coder:3b",
+    "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "ollama": "0.40.26",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "node": "v22.19.0",
+    "pyodide": "0.27.7",
+    "cases": "09954557a0d82ae7f084e4512985b1035121a5f5e6db37b43b8a8547286912f9",
+    "baseline": "256243431538675c0fba379dbc958d4f9d2a0129b45358bee1debcf15336124c",
+    "scripts": {
+      "compare-local.cjs": "2efa7e94a2c77237211ad14877c3b7305b47b4be204342555d800b754bbedc62",
+      "v5-local.cjs": "04b79a44fc17a4706d2400139276bfbd783eb2daece3dcab5da08bd8373fbc99",
+      "v5-replay.cjs": "feb1c085ca4577cb17d079e9e02903aa6524c47d841da8271a3c7eb258f647a2"
+    }
+  },
+  "results": [
+    {
+      "id": "python/cpython#117566",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1409,
+          "tokens": 24,
+          "site": "1",
+          "expression": "IPv6Address(text).is_loopback()",
+          "outcome": "Unsupported call",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"IPv6Address(text).is_loopback()\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1594,
+          "tokens": 18,
+          "site": "1",
+          "expression": "IPv6Address(text).is_loopback()",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"IPv6Address(text).is_loopback()\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110196",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1654,
+          "tokens": 22,
+          "site": "2",
+          "expression": "int(address) + 1",
+          "edit": {
+            "start": 112,
+            "end": 142,
+            "expression": "int(address) + 1"
+          },
+          "outcome": "3 tests failed. Equal(s.duplicate('2001:db8::%eth0'), '2001:db8::%eth0')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in duplicate\n    constructor, args = (int(address) + 1)\n    ^^^^^^^^^^^^^^^^^\nTypeError: cannot unpack non-iterable int object\n",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"int(address) + 1\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2303,
+          "tokens": 17,
+          "site": "2",
+          "expression": "(int(address), address.scope_id)",
+          "edit": {
+            "start": 112,
+            "end": 142,
+            "expression": "(int(address), address.scope_id)"
+          },
+          "outcome": "3 tests failed. ssertEqual(s.duplicate('2001:db8::%eth0'), '2001:db8::%eth0')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in duplicate\n    return str(constructor(*args))\n               ^^^^^^^^^^^^^^^^^^\nTypeError: 'int' object is not callable\n",
+          "raw": "{\"site\":\"2\",\"expression\":\"(int(address), address.scope_id)\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#119189",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1472,
+          "tokens": 21,
+          "site": "1",
+          "expression": "super().__pow__(b)",
+          "edit": {
+            "start": 242,
+            "end": 261,
+            "expression": "super().__pow__(b)"
+          },
+          "outcome": "1 tests failed. y\", line 7, in __pow__\n    return float(self) ** b\n           ~~~~~~~~~~~~^^~~\n  File \"/tmp/workspace/subject.py\", line 11, in __rpow__\n    return (super().__pow__(b))\n            ^^^^^^^^^^^^^^^\nAttributeError: 'super' object has no attribute '__pow__'. Did you mean: '__doc__'?\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"super().__pow__(b)\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1774,
+          "tokens": 15,
+          "site": "1",
+          "expression": "super().__pow__(b)",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"super().__pow__(b)\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#102840",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1343,
+          "tokens": 19,
+          "site": "1",
+          "expression": "a % b",
+          "edit": {
+            "start": 163,
+            "end": 177,
+            "expression": "a % b"
+          },
+          "outcome": "1 tests failed. y\", line 7, in modulo\n    return (a % b)\n            ~~^~~\n  File \"/lib/python312.zip/fractions.py\", line 621, in forward\n    return fallback_operator(complex(a), b)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported operand type(s) for %: 'complex' and 'complex'\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"a % b\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1650,
+          "tokens": 12,
+          "site": "1",
+          "expression": "a % b",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"a % b\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80486",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1864,
+          "tokens": 22,
+          "site": "1",
+          "expression": "anchor + '\\'.join(parts)",
+          "outcome": "Invalid syntax",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"anchor + '\\\\'.join(parts)\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1849,
+          "tokens": 16,
+          "site": "1",
+          "expression": "anchor + '\\'.join(parts)",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"anchor + '\\\\'.join(parts)\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#106330",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1671,
+          "tokens": 26,
+          "site": "1",
+          "expression": "str(PurePosixPath(path).resolve())",
+          "outcome": "Unsupported call",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"str(PurePosixPath(path).resolve())\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1470,
+          "tokens": 19,
+          "site": "1",
+          "expression": "str(PurePosixPath(path).resolve())",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"str(PurePosixPath(path).resolve())\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114610",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1890,
+          "tokens": 31,
+          "site": "2",
+          "expression": "str(p.with_name(stem + p.suffix).with_suffix(''))",
+          "outcome": "Unsupported call",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"str(p.with_name(stem + p.suffix).with_suffix(''))\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1754,
+          "tokens": 22,
+          "site": "2",
+          "expression": "str(p.with_name(stem).with_suffix(p.suffix))",
+          "outcome": "Unsupported call",
+          "raw": "{\"site\":\"2\",\"expression\":\"str(p.with_name(stem).with_suffix(p.suffix))\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110488",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1689,
+          "tokens": 22,
+          "site": "2",
+          "expression": "not name or '.' in name",
+          "edit": {
+            "start": 38,
+            "end": 61,
+            "expression": "not name or '.' in name"
+          },
+          "outcome": "2 tests failed. 7, in test_control_1\n    self.assertEqual(s.replace_name(['a', 'b'], '.hidden'), ['a', '.hidden'])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in replace_name\n    raise ValueError('invalid name')\nValueError: invalid name\n",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"not name or '.' in name\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2337,
+          "tokens": 15,
+          "site": "2",
+          "expression": "not name or name == '.'",
+          "edit": {
+            "start": 38,
+            "end": 61,
+            "expression": "not name or name == '.'"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_2 Traceback (most recent call last):\n  File \"test_cases.py\", line 9, in test_control_2\n    self.assertRaises(ValueError, s.replace_name, ['b'], 'x/y')\nAssertionError: ValueError not raised by replace_name\n",
+          "raw": "{\"site\":\"2\",\"expression\":\"not name or name == '.'\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105002",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2497,
+          "tokens": 27,
+          "site": "1",
+          "expression": "target.is_relative_to(path) and step > 0",
+          "edit": {
+            "start": 197,
+            "end": 224,
+            "expression": "target.is_relative_to(path) and step > 0"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.relative, 'b', 'a/..')\nAssertionError: ValueError not raised by relative\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"target.is_relative_to(path) and step > 0\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 3300,
+          "tokens": 20,
+          "site": "1",
+          "expression": "target.is_relative_to(path) and step > 0",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"target.is_relative_to(path) and step > 0\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#78079",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2473,
+          "tokens": 19,
+          "site": "1",
+          "expression": "'/'",
+          "edit": {
+            "start": 78,
+            "end": 81,
+            "expression": "'/'"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"3\",\n  \"expression\": \"root = '/'\"\n}",
+          "adjusted": true
+        },
+        {
+          "ms": 1950,
+          "tokens": 10,
+          "site": "3",
+          "expression": "root",
+          "edit": {
+            "start": 93,
+            "end": 97,
+            "expression": "root"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\"site\":\"3\",\"expression\":\"root\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#93156",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2944,
+          "tokens": 30,
+          "site": "1",
+          "expression": "str(PurePosixPath(*parts[:-idx - 2]))",
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "str(PurePosixPath(*parts[:-idx - 2]))"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: '/a/b' != '/'\n- /a/b\n+ /\n\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"str(PurePosixPath(*parts[:-idx - 2]))\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2880,
+          "tokens": 20,
+          "site": "1",
+          "expression": "str(PurePosixPath(*parts[:-idx]))",
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "str(PurePosixPath(*parts[:-idx]))"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 8, in test_control_1\n    self.assertEqual(s.parent('/a/b/c', 0), '/a/b')\nAssertionError: '.' != '/a/b'\n- .\n+ /a/b\n\n",
+          "raw": "{\"site\":\"1\",\"expression\":\"str(PurePosixPath(*parts[:-idx]))\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114709",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2549,
+          "tokens": 24,
+          "site": "1",
+          "expression": "b'/' if paths else b'/'",
+          "edit": {
+            "start": 159,
+            "end": 203,
+            "expression": "b'/' if paths else b'/'"
+          },
+          "outcome": "1 tests failed. , '/a')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in common\n    if len({path.startswith(sep) for path in paths}) > 1:\n            ^^^^^^^^^^^^^^^^^^^^\nTypeError: startswith first arg must be str or a tuple of str, not bytes\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"b'/' if paths else b'/'\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2789,
+          "tokens": 17,
+          "site": "1",
+          "expression": "b'/' if paths else b''",
+          "edit": {
+            "start": 159,
+            "end": 203,
+            "expression": "b'/' if paths else b''"
+          },
+          "outcome": "1 tests failed. , '/a')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in common\n    if len({path.startswith(sep) for path in paths}) > 1:\n            ^^^^^^^^^^^^^^^^^^^^\nTypeError: startswith first arg must be str or a tuple of str, not bytes\n",
+          "raw": "{\"site\":\"1\",\"expression\":\"b'/' if paths else b''\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103220",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1476,
+          "tokens": 19,
+          "site": "1",
+          "expression": "drive + path",
+          "edit": {
+            "start": 102,
+            "end": 121,
+            "expression": "drive + path"
+          },
+          "outcome": "1 tests failed. trol_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.join('\\\\\\\\host\\\\share', '', 'a'), '\\\\\\\\host\\\\share\\\\a')\nAssertionError: '\\\\\\\\host\\\\sharea' != '\\\\\\\\host\\\\share\\\\a'\n- \\\\host\\sharea\n+ \\\\host\\share\\a\n?             +\n\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"drive + path\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1650,
+          "tokens": 12,
+          "site": "1",
+          "expression": "drive + path",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"drive + path\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#161966",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1598,
+          "tokens": 24,
+          "site": "1",
+          "expression": "fragment, value[i + 1:]",
+          "edit": {
+            "start": 239,
+            "end": 262,
+            "expression": "fragment, value[i + 1:]"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"fragment, value[i + 1:]\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1420,
+          "tokens": 17,
+          "site": "1",
+          "expression": "fragment, value[i + 1:]",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"fragment, value[i + 1:]\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145831",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1448,
+          "tokens": 19,
+          "site": "4",
+          "expression": "decoded[:-2]",
+          "edit": {
+            "start": 207,
+            "end": 214,
+            "expression": "decoded[:-2]"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: 'a\\r\\n' != 'a\\r\\nb'\n  a\r\n- \n+ b\n\n",
+          "raw": "{\n  \"site\": \"4\",\n  \"expression\": \"decoded[:-2]\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1830,
+          "tokens": 13,
+          "site": "4",
+          "expression": "decoded[:-1]",
+          "edit": {
+            "start": 207,
+            "end": 214,
+            "expression": "decoded[:-1]"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.decode('abc', '\\n'), 'abc')\nAssertionError: 'ab' != 'abc'\n- ab\n+ abc\n?   +\n\n",
+          "raw": "{\"site\":\"4\",\"expression\":\"decoded[:-1]\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#134151",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "id": "python/cpython#135307",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1922,
+          "tokens": 30,
+          "site": "1",
+          "expression": "max(map(len, lines), default=0) <= max_line_length",
+          "edit": {
+            "start": 85,
+            "end": 125,
+            "expression": "max(map(len, lines), default=0) <= max_line_length"
+          },
+          "outcome": "1 tests failed.      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in fits\n    return (max(map(len, lines), default=0) <= max_line_length)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<=' not supported between instances of 'int' and 'NoneType'\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"max(map(len, lines), default=0) <= max_line_length\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2146,
+          "tokens": 23,
+          "site": "1",
+          "expression": "max(map(len, lines), default=0) <= max_line_length",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"max(map(len, lines), default=0) <= max_line_length\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#117313",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1169,
+          "tokens": 13,
+          "site": "1",
+          "expression": "value.splitlines()",
+          "edit": {
+            "start": 47,
+            "end": 65,
+            "expression": "value.splitlines()"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\"site\":\"1\",\"expression\":\"value.splitlines()\"}",
+          "adjusted": false
+        },
+        {
+          "ms": null,
+          "outcome": "Invalid JSON",
+          "raw": "",
+          "adjusted": false,
+          "generationError": "Ollama HTTP 500: token repeat limit reached"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80361",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3042,
+          "tokens": 24,
+          "site": "4",
+          "expression": "data.decode(charset.encode(), 'replace')",
+          "outcome": "Unsupported call",
+          "raw": "{\n  \"site\": \"4\",\n  \"expression\": \"data.decode(charset.encode(), 'replace')\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1753,
+          "tokens": 18,
+          "site": "4",
+          "expression": "data.decode(charset.encode(), 'replace')",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"4\",\"expression\":\"data.decode(charset.encode(), 'replace')\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2815,
+          "tokens": 24,
+          "site": "1",
+          "expression": "name + '=' + str(values[name])",
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name + '=' + str(values[name])"
+          },
+          "outcome": "2 tests failed. \", line 4, in format_args\n    return '(' + ', '.join(map(render, names)) + ')'\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return (name + '=' + str(values[name]))\n                             ~~~~~~^^^^^^\nKeyError: 'x'\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"name + '=' + str(values[name])\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2203,
+          "tokens": 22,
+          "site": "1",
+          "expression": "name + '=' + str(values.get(name, '<deleted>'))",
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name + '=' + str(values.get(name, '<deleted>'))"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_2 Traceback (most recent call last):\n  File \"test_cases.py\", line 9, in test_control_2\n    self.assertEqual(s.format_args(['x'], {'x': 'v'}), \"(x='v')\")\nAssertionError: '(x=v)' != \"(x='v')\"\n- (x=v)\n+ (x='v')\n?    + +\n\n",
+          "raw": "{\"site\":\"1\",\"expression\":\"name + '=' + str(values.get(name, '<deleted>'))\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#112006",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2290,
+          "tokens": 18,
+          "site": "5",
+          "expression": "obj",
+          "edit": {
+            "start": 316,
+            "end": 319,
+            "expression": "obj"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"return obj\"\n}",
+          "adjusted": true
+        },
+        {
+          "ms": 1173,
+          "tokens": 13,
+          "site": "1",
+          "expression": "set()",
+          "edit": {
+            "start": 138,
+            "end": 143,
+            "expression": "set()"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\"site\":\"1\",\"expression\":\"seen = set()\"}",
+          "adjusted": true
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120200",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2911,
+          "tokens": 34,
+          "site": "1",
+          "expression": "getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker",
+          "outcome": "Already tried by offline rules",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2029,
+          "tokens": 27,
+          "site": "1",
+          "expression": "getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"getattr(obj, '_is_coroutine_marker', None) is not _is_coroutine_marker\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#118404",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2615,
+          "tokens": 25,
+          "site": "1",
+          "expression": "inspect.isbuiltin(obj) or obj is type",
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "inspect.isbuiltin(obj) or obj is type"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.is_builtin(object), True)\nAssertionError: False != True\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"inspect.isbuiltin(obj) or obj is type\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1763,
+          "tokens": 18,
+          "site": "1",
+          "expression": "inspect.isbuiltin(obj) or obj is type",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"inspect.isbuiltin(obj) or obj is type\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120381",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2231,
+          "tokens": 21,
+          "site": "1",
+          "expression": "type(obj).__get__",
+          "edit": {
+            "start": 148,
+            "end": 157,
+            "expression": "type(obj).__get__"
+          },
+          "outcome": "3 tests failed. .method_descriptor(1), False)\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in method_descriptor\n    t = (type(obj).__get__)\n         ^^^^^^^^^^^^^^^^^\nAttributeError: type object 'int' has no attribute '__get__'. Did you mean: '__ge__'?\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"type(obj).__get__\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1674,
+          "tokens": 14,
+          "site": "1",
+          "expression": "type(obj).__get__",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"type(obj).__get__\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#92062",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1963,
+          "tokens": 19,
+          "site": "2",
+          "expression": "name.isidentifier()",
+          "edit": {
+            "start": 67,
+            "end": 90,
+            "expression": "name.isidentifier()"
+          },
+          "outcome": "3 tests failed. File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.parameter('from', True), 'from')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in parameter\n    raise ValueError('invalid parameter')\nValueError: invalid parameter\n",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"name.isidentifier()\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1667,
+          "tokens": 13,
+          "site": "2",
+          "expression": "name.isidentifier()",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"2\",\"expression\":\"name.isidentifier()\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#96073",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2282,
+          "tokens": 22,
+          "site": "1",
+          "expression": "text.replace('typing.', '')",
+          "edit": {
+            "start": 51,
+            "end": 78,
+            "expression": "text.replace('typing.', '')"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"text.replace('typing.', '')\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1276,
+          "tokens": 15,
+          "site": "1",
+          "expression": "text.replace('typing.', '')",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"text.replace('typing.', '')\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103925",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2886,
+          "tokens": 26,
+          "site": "1",
+          "expression": "match.group('delim') if match else None",
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "match.group('delim') if match else None"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in sniff\n    match = (match.group('delim') if match else None)\n                                     ^^^^^\nUnboundLocalError: cannot access local variable 'match' where it is not associated with a value\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"match.group('delim') if match else None\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1964,
+          "tokens": 19,
+          "site": "1",
+          "expression": "match.group('delim') if match else ''",
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "match.group('delim') if match else ''"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in sniff\n    match = (match.group('delim') if match else '')\n                                     ^^^^^\nUnboundLocalError: cannot access local variable 'match' where it is not associated with a value\n",
+          "raw": "{\"site\":\"1\",\"expression\":\"match.group('delim') if match else ''\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105497",
+      "status": "passed",
+      "attempts": [
+        {
+          "ms": 2454,
+          "tokens": 21,
+          "site": "1",
+          "expression": "singles_mask ^ value",
+          "edit": {
+            "start": 44,
+            "end": 64,
+            "expression": "singles_mask ^ value"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"singles_mask ^ value\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1343,
+          "tokens": 15,
+          "site": "1",
+          "expression": "singles_mask & ~value",
+          "edit": {
+            "start": 44,
+            "end": 64,
+            "expression": "singles_mask & ~value"
+          },
+          "outcome": "passed",
+          "raw": "{\"site\":\"1\",\"expression\":\"singles_mask & ~value\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#130285",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3392,
+          "tokens": 30,
+          "site": "1",
+          "expression": "if len(totals) == 0: totals = [0]",
+          "outcome": "Invalid syntax",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"if len(totals) == 0: totals = [0]\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1886,
+          "tokens": 24,
+          "site": "1",
+          "expression": "if len(totals) == 0: totals = [0]",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"if len(totals) == 0: totals = [0]\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#149221",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3179,
+          "tokens": 27,
+          "site": "1",
+          "expression": "floor(log2(draw) / c) + 1",
+          "edit": {
+            "start": 161,
+            "end": 186,
+            "expression": "floor(log2(draw) / c) + 1"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"floor(log2(draw) / c) + 1\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1664,
+          "tokens": 20,
+          "site": "1",
+          "expression": "floor(log2(draw) / c) + 1",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"floor(log2(draw) / c) + 1\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#162028",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2403,
+          "tokens": 18,
+          "site": "1",
+          "expression": "exc.pos",
+          "edit": {
+            "start": 319,
+            "end": 326,
+            "expression": "exc.pos"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"exc.pos\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1117,
+          "tokens": 11,
+          "site": "1",
+          "expression": "exc.pos",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"exc.pos\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131884",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3217,
+          "tokens": 27,
+          "site": "1",
+          "expression": "result += dumps(k) + ': ' + dumps(v)",
+          "outcome": "Invalid syntax",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"result += dumps(k) + ': ' + dumps(v)\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1690,
+          "tokens": 23,
+          "site": "1",
+          "expression": "result += dumps(k) + ': ' + dumps(v) + newline",
+          "outcome": "Invalid syntax",
+          "raw": "{\"site\":\"1\",\"expression\":\"result += dumps(k) + ': ' + dumps(v) + newline\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#138697",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3126,
+          "tokens": 24,
+          "site": "3",
+          "expression": "option.lstrip('-').replace('-', '_')",
+          "edit": {
+            "start": 125,
+            "end": 161,
+            "expression": "option.lstrip('-').replace('-', '_')"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"3\",\n  \"expression\": \"option.lstrip('-').replace('-', '_')\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1648,
+          "tokens": 18,
+          "site": "3",
+          "expression": "option.lstrip('-').replace('-', '_')",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"3\",\"expression\":\"option.lstrip('-').replace('-', '_')\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61181",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2187,
+          "tokens": 23,
+          "site": "1",
+          "expression": "choices is None or value in choices",
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "choices is None or value in choices"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"choices is None or value in choices\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1313,
+          "tokens": 16,
+          "site": "1",
+          "expression": "choices is None or value in choices",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"choices is None or value in choices\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#124321",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2894,
+          "tokens": 35,
+          "site": "1",
+          "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'",
+          "edit": {
+            "start": 46,
+            "end": 85,
+            "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'"
+          },
+          "outcome": "5 tests failed.  5, in test_bug\n    self.assertEqual(s.negative('-.5'), True)\n                     ^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in negative\n    return matcher.match(token) is not None\n           ^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'match'\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"r'^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$'\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2418,
+          "tokens": 29,
+          "site": "1",
+          "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"r'^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$'\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80259",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2677,
+          "tokens": 27,
+          "site": "1",
+          "expression": "convert(value) if isinstance(value, str) else value",
+          "edit": {
+            "start": 107,
+            "end": 121,
+            "expression": "convert(value) if isinstance(value, str) else value"
+          },
+          "outcome": "1 tests failed. ) is s.SUPPRESS)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in default\n    value = (convert(value) if isinstance(value, str) else value)\n             ^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '==SUPPRESS=='\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"convert(value) if isinstance(value, str) else value\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2442,
+          "tokens": 20,
+          "site": "1",
+          "expression": "convert(value) if isinstance(value, str) else value",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"convert(value) if isinstance(value, str) else value\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#109475",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2245,
+          "tokens": 13,
+          "site": "4",
+          "expression": "args.remove('--')",
+          "edit": {
+            "start": 174,
+            "end": 178,
+            "expression": "args.remove('--')"
+          },
+          "outcome": "4 tests failed. t_bug\n    self.assertEqual(s.values(['--foo'], '*', ['--']), ['--'])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in values\n    return (args.remove('--'))\n            ^^^^^^^^^^^^^^^^^\nValueError: list.remove(x): x not in list\n",
+          "raw": "{\"site\":\"4\",\"expression\":\"args.remove('--')\"}",
+          "adjusted": false
+        },
+        {
+          "ms": 1722,
+          "tokens": 13,
+          "site": "4",
+          "expression": "args.remove('--')",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"4\",\"expression\":\"args.remove('--')\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2640,
+          "tokens": 20,
+          "site": "2",
+          "expression": "count == 0",
+          "edit": {
+            "start": 49,
+            "end": 80,
+            "expression": "count == 0"
+          },
+          "outcome": "2 tests failed. ^^^^^^^^^^^^\n  File \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 3, in next_option\n    return option[0] + explicit[0]\n                       ~~~~~~~~^^^\nIndexError: string index out of range\n",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"count == 0\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2341,
+          "tokens": 25,
+          "site": "1",
+          "expression": "option[0] + explicit[0] if explicit else option[0]",
+          "edit": {
+            "start": 97,
+            "end": 120,
+            "expression": "option[0] + explicit[0] if explicit else option[0]"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.next_option, '-x', '', 0)\nAssertionError: ValueError not raised by next_option\n",
+          "raw": "{\"site\":\"1\",\"expression\":\"option[0] + explicit[0] if explicit else option[0]\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145546",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3331,
+          "tokens": 15,
+          "site": "12",
+          "expression": "missing.extend(expected[i:])",
+          "edit": {
+            "start": 91,
+            "end": 97,
+            "expression": "missing.extend(expected[i:])"
+          },
+          "outcome": "4 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in difference\n    missing, unexpected = (missing.extend(expected[i:]))\n                           ^^^^^^^\nUnboundLocalError: cannot access local variable 'missing' where it is not associated with a value\n",
+          "raw": "{\"site\":\"12\",\"expression\":\"missing.extend(expected[i:])\"}",
+          "adjusted": false
+        },
+        {
+          "ms": 1689,
+          "tokens": 15,
+          "site": "12",
+          "expression": "missing.extend(expected[i:])",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"12\",\"expression\":\"missing.extend(expected[i:])\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#144050",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2908,
+          "tokens": 19,
+          "site": "1",
+          "expression": "label = '-'",
+          "outcome": "Invalid syntax",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"label = '-'\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 1258,
+          "tokens": 12,
+          "site": "1",
+          "expression": "label = '?'",
+          "outcome": "Invalid syntax",
+          "raw": "{\"site\":\"1\",\"expression\":\"label = '?'\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#152692",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2793,
+          "tokens": 24,
+          "site": "2",
+          "expression": "value.__module__ = 'builtins'",
+          "outcome": "Invalid syntax",
+          "raw": "{\n  \"site\": \"2\",\n  \"expression\": \"value.__module__ = 'builtins'\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2138,
+          "tokens": 18,
+          "site": "2",
+          "expression": "value.__module__ = 'builtins'",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"2\",\"expression\":\"value.__module__ = 'builtins'\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#86165",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2959,
+          "tokens": 26,
+          "site": "2",
+          "expression": "0 if seconds is None else seconds",
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "0 if seconds is None else seconds"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in offset\n    seconds = (0 if seconds is None else seconds)\n                    ^^^^^^^\nUnboundLocalError: cannot access local variable 'seconds' where it is not associated with a value\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"seconds = 0 if seconds is None else seconds\"\n}",
+          "adjusted": true
+        },
+        {
+          "ms": 2083,
+          "tokens": 18,
+          "site": "2",
+          "expression": "seconds if seconds is not None else 0",
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "seconds if seconds is not None else 0"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in offset\n    seconds = (seconds if seconds is not None else 0)\n                          ^^^^^^^\nUnboundLocalError: cannot access local variable 'seconds' where it is not associated with a value\n",
+          "raw": "{\"site\":\"2\",\"expression\":\"seconds if seconds is not None else 0\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#116764",
+      "status": "passed",
+      "attempts": [
+        {
+          "ms": 2770,
+          "tokens": 27,
+          "site": "1",
+          "expression": "query if query is not None else bytes(query)",
+          "edit": {
+            "start": 105,
+            "end": 117,
+            "expression": "query if query is not None else bytes(query)"
+          },
+          "outcome": "1 tests failed. al(s.parse(None), [])\n                     ^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in parse\n    query = (query if query is not None else bytes(query))\n                                             ^^^^^^^^^^^^\nTypeError: cannot convert 'NoneType' object to bytes\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"query = query if query is not None else bytes(query)\"\n}",
+          "adjusted": true
+        },
+        {
+          "ms": 2139,
+          "tokens": 18,
+          "site": "1",
+          "expression": "query if query is not None else b''",
+          "edit": {
+            "start": 105,
+            "end": 117,
+            "expression": "query if query is not None else b''"
+          },
+          "outcome": "passed",
+          "raw": "{\"site\":\"1\",\"expression\":\"query if query is not None else b''\"}",
+          "adjusted": false
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131045",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2330,
+          "tokens": 21,
+          "site": "1",
+          "expression": "isinstance(value, cls)",
+          "edit": {
+            "start": 170,
+            "end": 201,
+            "expression": "isinstance(value, cls)"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.contains(s.Color, 7), True)\nAssertionError: False != True\n",
+          "raw": "{\n  \"site\": \"1\",\n  \"expression\": \"isinstance(value, cls)\"\n}",
+          "adjusted": false
+        },
+        {
+          "ms": 2251,
+          "tokens": 15,
+          "site": "1",
+          "expression": "isinstance(value, cls)",
+          "outcome": "Repeated edit. No tests counted.",
+          "raw": "{\"site\":\"1\",\"expression\":\"isinstance(value, cls)\"}",
+          "adjusted": false
+        }
+      ]
+    }
+  ]
+}
