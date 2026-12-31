@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {rank,request}=require('./v5-infill.cjs');
+assert(rank({exception:1,kind:'Assign'})>rank({score:1,kind:'Return'}));
+const src='def test(cost):\n    return cost + 3\n';
+const site={original:'cost + 3',start:src.indexOf('cost +'),end:src.lastIndexOf('\n')};
+const meta={model:'unit',options:{seed:42}};
+const args=[src,'Correct the cost',{first:'failed'},site];
+const first=request(...args,null,meta);
+assert(first.prompt.endsWith('return '));
+assert.equal(first.suffix,'\n');
+const next=request(...args,{outcome:'test retried',expression:'cost + 4'},meta);
+assert.match(next.prompt,/test retried/);
+assert(!first.prompt.includes('test retried'));
+assert.deepEqual(next.options.stop,['\n']);
+console.log('Infill ranking, prefix, suffix and feedback passed.');

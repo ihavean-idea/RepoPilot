@@ -1,0 +1,1249 @@
+{
+  "meta": {
+    "model": "qwen2.5-coder:3b",
+    "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "ollama": "0.40.26",
+    "options": {
+      "seed": 42,
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "node": "v22.19.0",
+    "pyodide": "0.27.7",
+    "cases": "09954557a0d82ae7f084e4512985b1035121a5f5e6db37b43b8a8547286912f9",
+    "baseline": "256243431538675c0fba379dbc958d4f9d2a0129b45358bee1debcf15336124c",
+    "runner": "12eb890f3e5fd86a67b3f65cb568ca7bbfbad77e0b42eac7b942a52eb9cf6d41",
+    "mode": "prefix-suffix",
+    "stop": [
+      "\n"
+    ]
+  },
+  "results": [
+    {
+      "id": "python/cpython#117566",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 360,
+          "tokens": 7,
+          "site": "2",
+          "expression": "int(addr) == 1",
+          "edit": {
+            "start": 95,
+            "end": 109,
+            "expression": "int(addr) == 1"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1029,
+          "tokens": 15,
+          "site": "1",
+          "expression": "IPv6Address(text)  # Replace this line with a different expression",
+          "edit": {
+            "start": 66,
+            "end": 83,
+            "expression": "IPv6Address(text)  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110196",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 947,
+          "tokens": 12,
+          "site": "3",
+          "expression": "str(constructor(*args))  # Faulty expression",
+          "edit": {
+            "start": 154,
+            "end": 177,
+            "expression": "str(constructor(*args))  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1167,
+          "tokens": 11,
+          "site": "1",
+          "expression": "IPv6Address(text)  # Faulty expression",
+          "edit": {
+            "start": 70,
+            "end": 87,
+            "expression": "IPv6Address(text)  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#119189",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 752,
+          "tokens": 6,
+          "site": "1",
+          "expression": "Ratio(base) ** self",
+          "outcome": "Unsupported call"
+        },
+        {
+          "ms": 641,
+          "tokens": 6,
+          "site": "2",
+          "expression": "float(self) ** b",
+          "outcome": "Unsupported operation"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#102840",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 743,
+          "tokens": 6,
+          "site": "1",
+          "expression": "complex(a) % b",
+          "edit": {
+            "start": 163,
+            "end": 177,
+            "expression": "complex(a) % b"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 625,
+          "tokens": 7,
+          "site": "2",
+          "expression": "isinstance(b, complex)",
+          "edit": {
+            "start": 124,
+            "end": 146,
+            "expression": "isinstance(b, complex)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80486",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 550,
+          "tokens": 6,
+          "site": "1",
+          "expression": "'\\\\\\\\'.join(parts)",
+          "edit": {
+            "start": 114,
+            "end": 130,
+            "expression": "'\\\\\\\\'.join(parts)"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.format_path('', ['c:s']), '.\\\\c:s')\nAssertionError: 'c:s' != '.\\\\c:s'\n- c:s\n+ .\\c:s\n? ++\n\n"
+        },
+        {
+          "ms": 748,
+          "tokens": 2,
+          "site": "2",
+          "expression": "anchor:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#106330",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 898,
+          "tokens": 11,
+          "site": "2",
+          "expression": "re.fullmatch(expression, text) is not None",
+          "edit": {
+            "start": 133,
+            "end": 175,
+            "expression": "re.fullmatch(expression, text) is not None"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1323,
+          "tokens": 14,
+          "site": "1",
+          "expression": "str(PurePosixPath(path))  # Faulty expression",
+          "edit": {
+            "start": 97,
+            "end": 121,
+            "expression": "str(PurePosixPath(path))  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114610",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1741,
+          "tokens": 17,
+          "site": "2",
+          "expression": "str(p.with_name(stem + p.suffix))  # Faulty expression",
+          "edit": {
+            "start": 98,
+            "end": 131,
+            "expression": "str(p.with_name(stem + p.suffix))  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1185,
+          "tokens": 12,
+          "site": "1",
+          "expression": "PurePosixPath(path)  # Faulty expression",
+          "edit": {
+            "start": 67,
+            "end": 86,
+            "expression": "PurePosixPath(path)  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110488",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1862,
+          "tokens": 18,
+          "site": "1",
+          "expression": "parts[:-1] + [name]  # Replace this line with a different expression",
+          "edit": {
+            "start": 115,
+            "end": 134,
+            "expression": "parts[:-1] + [name]  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1059,
+          "tokens": 7,
+          "site": "2",
+          "expression": "not name or '/' in name",
+          "edit": {
+            "start": 38,
+            "end": 61,
+            "expression": "not name or '/' in name"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105002",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 986,
+          "tokens": 7,
+          "site": "1",
+          "expression": "target.is_relative_to(path)",
+          "edit": {
+            "start": 197,
+            "end": 224,
+            "expression": "target.is_relative_to(path)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1990,
+          "tokens": 18,
+          "site": "2",
+          "expression": "str(PurePosixPath(*(['..'] * step), target.relative_to(path)))",
+          "edit": {
+            "start": 245,
+            "end": 307,
+            "expression": "str(PurePosixPath(*(['..'] * step), target.relative_to(path)))"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#78079",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 615,
+          "tokens": 4,
+          "site": "2",
+          "expression": "drive.startswith('/')",
+          "edit": {
+            "start": 40,
+            "end": 61,
+            "expression": "drive.startswith('/')"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 467,
+          "tokens": 2,
+          "site": "3",
+          "expression": "root",
+          "edit": {
+            "start": 93,
+            "end": 97,
+            "expression": "root"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#93156",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1949,
+          "tokens": 20,
+          "site": "1",
+          "expression": "str(PurePosixPath(*parts[:-idx - 1]))  # Faulty expression",
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "str(PurePosixPath(*parts[:-idx - 1]))  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1185,
+          "tokens": 9,
+          "site": "4",
+          "expression": "idx >= size or idx < -size",
+          "edit": {
+            "start": 129,
+            "end": 155,
+            "expression": "idx >= size or idx < -size"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114709",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1675,
+          "tokens": 19,
+          "site": "1",
+          "expression": "b'/' if isinstance(paths[0], bytes) else '/'  # Replace this line",
+          "edit": {
+            "start": 159,
+            "end": 203,
+            "expression": "b'/' if isinstance(paths[0], bytes) else '/'  # Replace this line"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1213,
+          "tokens": 3,
+          "site": "3",
+          "expression": "not paths",
+          "edit": {
+            "start": 54,
+            "end": 63,
+            "expression": "not paths"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103220",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 860,
+          "tokens": 6,
+          "site": "1",
+          "expression": "drive + '\\\\' + path",
+          "edit": {
+            "start": 102,
+            "end": 121,
+            "expression": "drive + '\\\\' + path"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1274,
+          "tokens": 11,
+          "site": "2",
+          "expression": "root and drive and drive[-1:] != ':'",
+          "edit": {
+            "start": 36,
+            "end": 85,
+            "expression": "root and drive and drive[-1:] != ':'"
+          },
+          "outcome": "1 tests failed. trol_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.join('\\\\\\\\host\\\\share', '', 'a'), '\\\\\\\\host\\\\share\\\\a')\nAssertionError: '\\\\\\\\host\\\\sharea' != '\\\\\\\\host\\\\share\\\\a'\n- \\\\host\\sharea\n+ \\\\host\\share\\a\n?             +\n\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#161966",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1490,
+          "tokens": 18,
+          "site": "1",
+          "expression": "fragment, value[i + 1:]  # Replace the faulty expression with this line",
+          "edit": {
+            "start": 239,
+            "end": 262,
+            "expression": "fragment, value[i + 1:]  # Replace the faulty expression with this line"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 631,
+          "tokens": 3,
+          "site": "3",
+          "expression": "not value:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145831",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1143,
+          "tokens": 18,
+          "site": "3",
+          "expression": "decoded.endswith(eol) and decoded[-1] not in '\\\\r\\\\n'",
+          "edit": {
+            "start": 100,
+            "end": 163,
+            "expression": "decoded.endswith(eol) and decoded[-1] not in '\\\\r\\\\n'"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: 'a\\r\\nb\\r' != 'a\\r\\nb'\n  a\r\n- b\r\n?  -\n+ b\n\n"
+        },
+        {
+          "ms": 1544,
+          "tokens": 10,
+          "site": "1",
+          "expression": "decoded[:-1]  # Faulty expression",
+          "edit": {
+            "start": 183,
+            "end": 195,
+            "expression": "decoded[:-1]  # Faulty expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#134151",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "id": "python/cpython#135307",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1145,
+          "tokens": 19,
+          "site": "1",
+          "expression": "all(len(line) <= limit for line in lines) if limit is not None else True",
+          "edit": {
+            "start": 85,
+            "end": 125,
+            "expression": "all(len(line) <= limit for line in lines) if limit is not None else True"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_bug\n    self.assertTrue(s.fits(['a'], 0))\nAssertionError: False is not true\n"
+        },
+        {
+          "ms": 1280,
+          "tokens": 15,
+          "site": "2",
+          "expression": "max_line_length if max_line_length is not None else sys.maxsize",
+          "edit": {
+            "start": 58,
+            "end": 73,
+            "expression": "max_line_length if max_line_length is not None else sys.maxsize"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_bug\n    self.assertTrue(s.fits(['a'], 0))\nAssertionError: False is not true\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#117313",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 834,
+          "tokens": 14,
+          "site": "1",
+          "expression": "re.sub(r'\\x85', '', value).splitlines()",
+          "outcome": "Unsupported call"
+        },
+        {
+          "ms": 1086,
+          "tokens": 16,
+          "site": "1",
+          "expression": "re.sub(r'\\\\x85', '', value).splitlines()",
+          "outcome": "Unsupported call"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80361",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1169,
+          "tokens": 18,
+          "site": "1",
+          "expression": "data.decode(charset, 'replace')  # Replace this line with a different expression",
+          "edit": {
+            "start": 185,
+            "end": 216,
+            "expression": "data.decode(charset, 'replace')  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 571,
+          "tokens": 2,
+          "site": "2",
+          "expression": "Message()",
+          "edit": {
+            "start": 77,
+            "end": 86,
+            "expression": "Message()"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1011,
+          "tokens": 16,
+          "site": "1",
+          "expression": "name + '=' + repr(values[name]) if name in values else 'None'",
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name + '=' + repr(values[name]) if name in values else 'None'"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.format_args(['x', 'y'], {'y': 5}), '(x=<deleted>, y=5)')\nAssertionError: '(None, y=5)' != '(x=<deleted>, y=5)'\n- (None, y=5)\n+ (x=<deleted>, y=5)\n\n"
+        },
+        {
+          "ms": 2147,
+          "tokens": 20,
+          "site": "2",
+          "expression": "'(' + ', '.join(map(render, names)) + ')' if names else 'None'",
+          "edit": {
+            "start": 112,
+            "end": 153,
+            "expression": "'(' + ', '.join(map(render, names)) + ')' if names else 'None'"
+          },
+          "outcome": "1 tests failed. gs\n    return ('(' + ', '.join(map(render, names)) + ')' if names else 'None')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 3, in render\n    return name + '=' + repr(values[name])\n                             ~~~~~~^^^^^^\nKeyError: 'x'\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#112006",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 743,
+          "tokens": 6,
+          "site": "3",
+          "expression": "id(obj) in seen",
+          "edit": {
+            "start": 194,
+            "end": 209,
+            "expression": "id(obj) in seen"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 588,
+          "tokens": 2,
+          "site": "5",
+          "expression": "obj",
+          "edit": {
+            "start": 316,
+            "end": 319,
+            "expression": "obj"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120200",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1086,
+          "tokens": 18,
+          "site": "1",
+          "expression": "getattr(obj, '_is_coroutine_marker', None) is _is_coroutine_marker",
+          "edit": {
+            "start": 96,
+            "end": 162,
+            "expression": "getattr(obj, '_is_coroutine_marker', None) is _is_coroutine_marker"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1208,
+          "tokens": 18,
+          "site": "1",
+          "expression": "getattr(obj, '_is_coroutine_marker', None) is _is_coroutine_marker",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#118404",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 973,
+          "tokens": 13,
+          "site": "1",
+          "expression": "inspect.isbuiltin(obj) or obj in (Callable, object)",
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "inspect.isbuiltin(obj) or obj in (Callable, object)"
+          },
+          "outcome": "2 tests failed. ject.py\", line 11, in is_builtin\n    return (inspect.isbuiltin(obj) or obj in (Callable, object))\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 8, in __eq__\n    raise TypeError('not comparable')\nTypeError: not comparable\n"
+        },
+        {
+          "ms": 1744,
+          "tokens": 23,
+          "site": "1",
+          "expression": "inspect.isbuiltin(obj) or obj in (Callable, object)  # Replace this line with a different expression",
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "inspect.isbuiltin(obj) or obj in (Callable, object)  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. '(' was never closed"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120381",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1539,
+          "tokens": 16,
+          "site": "2",
+          "expression": "hasattr(t, '__get__') and hasattr(t, '__delete__')",
+          "edit": {
+            "start": 169,
+            "end": 220,
+            "expression": "hasattr(t, '__get__') and hasattr(t, '__delete__')"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.method_descriptor(s.Delete()), False)\nAssertionError: True != False\n"
+        },
+        {
+          "ms": 1223,
+          "tokens": 4,
+          "site": "1",
+          "expression": "type(obj)",
+          "edit": {
+            "start": 148,
+            "end": 157,
+            "expression": "type(obj)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#92062",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 520,
+          "tokens": 2,
+          "site": "1",
+          "expression": "name",
+          "edit": {
+            "start": 149,
+            "end": 153,
+            "expression": "name"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1785,
+          "tokens": 21,
+          "site": "2",
+          "expression": "keyword.iskeyword(name) or not name.isidentifier() or positional_only and not name.islower()",
+          "outcome": "Unsupported call"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#96073",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1026,
+          "tokens": 11,
+          "site": "1",
+          "expression": "re.sub(r'typing\\.', '', text)",
+          "outcome": "Unsupported call"
+        },
+        {
+          "ms": 1099,
+          "tokens": 11,
+          "site": "1",
+          "expression": "re.sub(r'typing\\\\.', '', text)",
+          "outcome": "Unsupported call"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103925",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1210,
+          "tokens": 11,
+          "site": "2",
+          "expression": "match.group('delim') if match else None",
+          "edit": {
+            "start": 124,
+            "end": 163,
+            "expression": "match.group('delim') if match else None"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 2341,
+          "tokens": 38,
+          "site": "1",
+          "expression": "re.search(r'(?P<delim>[^\\\\w\\\\n\\\"])(?P<quote>\\\").*?(?P=quote)(?:$|\\\\n)', data)",
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "re.search(r'(?P<delim>[^\\\\w\\\\n\\\"])(?P<quote>\\\").*?(?P=quote)(?:$|\\\\n)', data)"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sniff('time,title\\r\\n2020,\"a,b\"\\r\\n2019,\"c,d\"\\r\\n'), ',')\nAssertionError: None != ','\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105497",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1140,
+          "tokens": 20,
+          "site": "1",
+          "expression": "singles_mask ^ value ^ singles_mask  # Corrected expression to invert the bits correctly.",
+          "edit": {
+            "start": 44,
+            "end": 64,
+            "expression": "singles_mask ^ value ^ singles_mask  # Corrected expression to invert the bits correctly."
+          },
+          "outcome": "Invalid AST edit. '(' was never closed"
+        },
+        {
+          "ms": 972,
+          "tokens": 16,
+          "site": "1",
+          "expression": "value ^ singles_mask  # Corrected expression to invert the bits correctly.",
+          "edit": {
+            "start": 44,
+            "end": 64,
+            "expression": "value ^ singles_mask  # Corrected expression to invert the bits correctly."
+          },
+          "outcome": "Invalid AST edit. '(' was never closed"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#130285",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1031,
+          "tokens": 5,
+          "site": "1",
+          "expression": "sum(counts)",
+          "edit": {
+            "start": 254,
+            "end": 266,
+            "expression": "sum(counts)"
+          },
+          "outcome": "1 tests failed. ck (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 11, in sample\n    raise ValueError('invalid counts')\nValueError: invalid counts\n"
+        },
+        {
+          "ms": 2114,
+          "tokens": 11,
+          "site": "3",
+          "expression": "len(totals) != len(population)",
+          "edit": {
+            "start": 166,
+            "end": 196,
+            "expression": "len(totals) != len(population)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#149221",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1087,
+          "tokens": 12,
+          "site": "1",
+          "expression": "floor(log2(draw) / c) + 1",
+          "edit": {
+            "start": 161,
+            "end": 186,
+            "expression": "floor(log2(draw) / c) + 1"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 901,
+          "tokens": 7,
+          "site": "4",
+          "expression": "c == 0.0",
+          "edit": {
+            "start": 101,
+            "end": 106,
+            "expression": "c == 0.0"
+          },
+          "outcome": "1 tests failed. in test_bug\n    self.assertEqual(s.successes(3, 0.5, [0.0, 0.5, 0.5]), 1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in successes\n    y += floor(log2(draw) / c) + 1\n               ^^^^^^^^^^\nValueError: math domain error\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#162028",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 602,
+          "tokens": 3,
+          "site": "1",
+          "expression": "exc.pos",
+          "edit": {
+            "start": 319,
+            "end": 326,
+            "expression": "exc.pos"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1078,
+          "tokens": 12,
+          "site": "2",
+          "expression": "char not in '\\\"\\\\\\\\/bfnrtu'",
+          "edit": {
+            "start": 90,
+            "end": 114,
+            "expression": "char not in '\\\"\\\\\\\\/bfnrtu'"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.location('\"ab\\\\x\"'), 3)\nAssertionError: 4 != 3\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131884",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1322,
+          "tokens": 7,
+          "site": "3",
+          "expression": "not isinstance(k, str)",
+          "edit": {
+            "start": 206,
+            "end": 228,
+            "expression": "not isinstance(k, str)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1251,
+          "tokens": 6,
+          "site": "4",
+          "expression": "result + newline + '}'",
+          "edit": {
+            "start": 401,
+            "end": 420,
+            "expression": "result + newline + '}'"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.encode({b'bad': 1}, 2), '{}')\nAssertionError: '{\\n  \\n  }' != '{}'\n- {\n+ {}\n?  +\n-   \n-   }\n\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#138697",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1796,
+          "tokens": 21,
+          "site": "3",
+          "expression": "option.lstrip('-').replace('-', '_') if option.startswith('--') else option.lstrip('-')",
+          "edit": {
+            "start": 125,
+            "end": 161,
+            "expression": "option.lstrip('-').replace('-', '_') if option.startswith('--') else option.lstrip('-')"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.destination(['-y', '-qux', '-Y']), 'qux')\nAssertionError: 'y' != 'qux'\n- y\n+ qux\n\n"
+        },
+        {
+          "ms": 1490,
+          "tokens": 11,
+          "site": "1",
+          "expression": "[x for x in options if x.startswith('--')]",
+          "edit": {
+            "start": 37,
+            "end": 79,
+            "expression": "[x for x in options if x.startswith('--')]"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61181",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 554,
+          "tokens": 8,
+          "site": "1",
+          "expression": "choices is None or value in choices",
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "choices is None or value in choices"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 605,
+          "tokens": 8,
+          "site": "1",
+          "expression": "choices is None or value in choices",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#124321",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 735,
+          "tokens": 8,
+          "site": "2",
+          "expression": "matcher.match(token) is not None",
+          "edit": {
+            "start": 97,
+            "end": 129,
+            "expression": "matcher.match(token) is not None"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1395,
+          "tokens": 23,
+          "site": "1",
+          "expression": "re.compile(r'^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$')",
+          "edit": {
+            "start": 46,
+            "end": 85,
+            "expression": "re.compile(r'^-\\\\d[\\\\d_]*(\\\\.\\\\d[\\\\d_]*)?$')"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.negative('-.5'), True)\nAssertionError: False != True\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80259",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 480,
+          "tokens": 3,
+          "site": "1",
+          "expression": "convert(value)",
+          "edit": {
+            "start": 107,
+            "end": 121,
+            "expression": "convert(value)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 546,
+          "tokens": 5,
+          "site": "2",
+          "expression": "value == SUPPRESS:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#109475",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 600,
+          "tokens": 6,
+          "site": "1",
+          "expression": "'--' in args",
+          "edit": {
+            "start": 119,
+            "end": 131,
+            "expression": "'--' in args"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1086,
+          "tokens": 16,
+          "site": "3",
+          "expression": "nargs == 'PARSER' or nargs == 'REMAINDER'",
+          "edit": {
+            "start": 70,
+            "end": 106,
+            "expression": "nargs == 'PARSER' or nargs == 'REMAINDER'"
+          },
+          "outcome": "2 tests failed. _cases.py\", line 7, in test_control_1\n    self.assertEqual(s.values([], '*', ['--', 'x']), ['x'])\nAssertionError: Lists differ: ['--', 'x'] != ['x']\n\nFirst differing element 0:\n'--'\n'x'\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n'x'\n\n- ['--', 'x']\n+ ['x']\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 713,
+          "tokens": 9,
+          "site": "1",
+          "expression": "option[0] + explicit[0]",
+          "edit": {
+            "start": 97,
+            "end": 120,
+            "expression": "option[0] + explicit[0]"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 868,
+          "tokens": 12,
+          "site": "2",
+          "expression": "count == 0 and option[1] != '-'",
+          "edit": {
+            "start": 49,
+            "end": 80,
+            "expression": "count == 0 and option[1] != '-'"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145546",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 916,
+          "tokens": 4,
+          "site": "4",
+          "expression": "a > b",
+          "edit": {
+            "start": 210,
+            "end": 215,
+            "expression": "a > b"
+          },
+          "outcome": "2 tests failed. t call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.difference([1, 2, 2, 3], [1]), ([2, 3], []))\nAssertionError: Tuples differ: ([2, 2, 3], []) != ([2, 3], [])\n\nFirst differing element 0:\n[2, 2, 3]\n[2, 3]\n\n- ([2, 2, 3], [])\n?      ---\n\n+ ([2, 3], [])\n"
+        },
+        {
+          "ms": 1534,
+          "tokens": 4,
+          "site": "5",
+          "expression": "b < a:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#144050",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 704,
+          "tokens": 2,
+          "site": "1",
+          "expression": "label",
+          "edit": {
+            "start": 322,
+            "end": 327,
+            "expression": "label"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 961,
+          "tokens": 6,
+          "site": "2",
+          "expression": "mode & bit == bit",
+          "edit": {
+            "start": 284,
+            "end": 301,
+            "expression": "mode & bit == bit"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#152692",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 803,
+          "tokens": 11,
+          "site": "1",
+          "expression": "f'{module}.{value.__qualname__}'",
+          "edit": {
+            "start": 124,
+            "end": 156,
+            "expression": "f'{module}.{value.__qualname__}'"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 656,
+          "tokens": 7,
+          "site": "3",
+          "expression": "module == 'builtins'",
+          "edit": {
+            "start": 57,
+            "end": 77,
+            "expression": "module == 'builtins'"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#86165",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1146,
+          "tokens": 16,
+          "site": "1",
+          "expression": "timedelta(seconds=seconds)  # Replace this line with a different expression",
+          "edit": {
+            "start": 231,
+            "end": 257,
+            "expression": "timedelta(seconds=seconds)  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 871,
+          "tokens": 8,
+          "site": "2",
+          "expression": "date_time.tm_gmtoff",
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "date_time.tm_gmtoff"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#116764",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 802,
+          "tokens": 10,
+          "site": "1",
+          "expression": "\"\"  # Convert None to an empty string",
+          "edit": {
+            "start": 105,
+            "end": 117,
+            "expression": "\"\"  # Convert None to an empty string"
+          },
+          "outcome": "Invalid AST edit. '(' was never closed"
+        },
+        {
+          "ms": 518,
+          "tokens": 4,
+          "site": "2",
+          "expression": "query is None:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131045",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1213,
+          "tokens": 19,
+          "site": "1",
+          "expression": "value in cls._value2member_map_  # Replace this line with a different expression",
+          "edit": {
+            "start": 170,
+            "end": 201,
+            "expression": "value in cls._value2member_map_  # Replace this line with a different expression"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 768,
+          "tokens": 7,
+          "site": "2",
+          "expression": "isinstance(value, cls)",
+          "edit": {
+            "start": 115,
+            "end": 137,
+            "expression": "isinstance(value, cls)"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        }
+      ]
+    }
+  ]
+}

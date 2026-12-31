@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "check": "sh check.sh",
+    "check:fallback": "node v5-local-test.cjs && node v5-replay-test.cjs && node v5-infill-test.cjs && node review-local.cjs",
     "heldout": "cd dist && node ../heldout-eval.cjs"
   },
   "dependencies": {
