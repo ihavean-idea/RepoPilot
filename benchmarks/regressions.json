@@ -1,0 +1,367 @@
+{
+  "pyodide": "0.27.7",
+  "generator": "be42dc76301933df446684850d0767617074ba3b4097c1f26d222089e81b76cc",
+  "cases": 15,
+  "generated": 400,
+  "distinguished": 13,
+  "all": {
+    "patches": 19,
+    "withheld": 7,
+    "caught": 7,
+    "newlyFlagged": 0,
+    "inconclusive": 0,
+    "baselineChanges": 18
+  },
+  "distinct": {
+    "patches": 16,
+    "withheld": 6,
+    "caught": 6,
+    "newlyFlagged": 0,
+    "inconclusive": 0,
+    "baselineChanges": 15
+  },
+  "records": [
+    {
+      "tag": "rules",
+      "id": "python/cpython#130959",
+      "edit": 1,
+      "reference": {
+        "checks": 20,
+        "failures": 2,
+        "example": "s.micros(' 400')",
+        "originalFailures": 5
+      },
+      "baseline": {
+        "checks": 20,
+        "failures": 3,
+        "example": "s.micros('00 ')"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "rules",
+      "id": "python/cpython#101360",
+      "edit": 2,
+      "reference": {
+        "checks": 64,
+        "failures": 1,
+        "example": "s.match('c:/b.py', 'c:/*.py')",
+        "originalFailures": 8
+      },
+      "baseline": {
+        "checks": 64,
+        "failures": 9,
+        "example": "s.match('C:/B.PY', '*:/*.py')"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "rules",
+      "id": "python/cpython#159304",
+      "edit": 3,
+      "reference": {
+        "checks": 10,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 9
+      },
+      "baseline": {
+        "checks": 10,
+        "failures": 9,
+        "example": "s.find(s.multipart([]), s.multipart('aw'))"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "rules",
+      "id": "python/cpython#95087",
+      "edit": 4,
+      "reference": {
+        "checks": 42,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 6
+      },
+      "baseline": {
+        "checks": 42,
+        "failures": 6,
+        "example": "s.year_token(',', '')"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "rules",
+      "id": "python/cpython#130941",
+      "edit": 5,
+      "reference": {
+        "checks": 14,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 1
+      },
+      "baseline": {
+        "checks": 14,
+        "failures": 1,
+        "example": "s.expand(['a', 'a'], {'a': None})"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "rules",
+      "id": "python/cpython#163819",
+      "edit": 6,
+      "reference": {
+        "checks": 13,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 0
+      },
+      "baseline": {
+        "checks": 13,
+        "failures": 0,
+        "example": null
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "3b",
+      "id": "python/cpython#105497",
+      "edit": 7,
+      "reference": {
+        "checks": 31,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 20
+      },
+      "baseline": {
+        "checks": 31,
+        "failures": 20,
+        "example": "s.invert(2, 15)"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "3b",
+      "id": "python/cpython#116764",
+      "edit": 8,
+      "reference": {
+        "checks": 17,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 3
+      },
+      "baseline": {
+        "checks": 17,
+        "failures": 3,
+        "example": "s.parse(1)"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "7b",
+      "id": "python/cpython#110488",
+      "edit": 9,
+      "reference": {
+        "checks": 35,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 4
+      },
+      "baseline": {
+        "checks": 35,
+        "failures": 4,
+        "example": "s.replace_name([], '.')"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "7b",
+      "id": "python/cpython#120381",
+      "edit": 10,
+      "reference": {
+        "checks": 11,
+        "failures": 1,
+        "example": "s.method_descriptor(_descriptor(3))",
+        "originalFailures": 1
+      },
+      "baseline": {
+        "checks": 11,
+        "failures": 2,
+        "example": "s.method_descriptor(_descriptor(3))"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "7b",
+      "id": "python/cpython#162028",
+      "edit": 11,
+      "reference": {
+        "checks": 35,
+        "failures": 2,
+        "example": "s.read_escape('\"\\\\T\"', 2)",
+        "originalFailures": 19
+      },
+      "baseline": {
+        "checks": 35,
+        "failures": 17,
+        "example": "s.location('ab\\\\x\"')"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "7b",
+      "id": "python/cpython#80259",
+      "edit": 12,
+      "reference": {
+        "checks": 12,
+        "failures": 1,
+        "example": "s.default(_copy_string(s.SUPPRESS), int)",
+        "originalFailures": 0
+      },
+      "baseline": {
+        "checks": 12,
+        "failures": 1,
+        "example": "s.default(_copy_string(s.SUPPRESS), int)"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "7b",
+      "id": "python/cpython#116764",
+      "edit": 13,
+      "reference": {
+        "checks": 17,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 3
+      },
+      "baseline": {
+        "checks": 17,
+        "failures": 3,
+        "example": "s.parse(1)"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#110196",
+      "edit": 14,
+      "reference": {
+        "checks": 35,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 13
+      },
+      "baseline": {
+        "checks": 35,
+        "failures": 13,
+        "example": "s.duplicate('001:db8::%eth0')"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#102840",
+      "edit": 15,
+      "reference": {
+        "checks": 18,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 6
+      },
+      "baseline": {
+        "checks": 18,
+        "failures": 6,
+        "example": "s.modulo(s.Fraction(0, 2), 1j)"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#110488",
+      "edit": 9,
+      "reference": {
+        "checks": 35,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 4
+      },
+      "baseline": {
+        "checks": 35,
+        "failures": 4,
+        "example": "s.replace_name([], '.')"
+      },
+      "withheld": false,
+      "result": "matched"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#120381",
+      "edit": 10,
+      "reference": {
+        "checks": 11,
+        "failures": 1,
+        "example": "s.method_descriptor(_descriptor(3))",
+        "originalFailures": 1
+      },
+      "baseline": {
+        "checks": 11,
+        "failures": 2,
+        "example": "s.method_descriptor(_descriptor(3))"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#103925",
+      "edit": 16,
+      "reference": {
+        "checks": 43,
+        "failures": 2,
+        "example": "s.sniff('time,title\\r2020,\"a,b\"\\r2019,\"c,d\"\\r')",
+        "originalFailures": 21
+      },
+      "baseline": {
+        "checks": 43,
+        "failures": 19,
+        "example": "s.sniff('ime,title\\r\\n2020,\"a,b\"\\r\\n2019,\"c,d\"\\r\\n')"
+      },
+      "withheld": true,
+      "result": "flagged"
+    },
+    {
+      "tag": "9b",
+      "id": "python/cpython#105497",
+      "edit": 7,
+      "reference": {
+        "checks": 31,
+        "failures": 0,
+        "example": null,
+        "originalFailures": 20
+      },
+      "baseline": {
+        "checks": 31,
+        "failures": 20,
+        "example": "s.invert(2, 15)"
+      },
+      "withheld": false,
+      "result": "matched"
+    }
+  ]
+}

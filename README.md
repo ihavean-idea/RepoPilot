@@ -94,6 +94,10 @@ Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. 
 
 [Paired results and reproduction](benchmarks/V5-MODELS.md) · [Detailed review](benchmarks/model-review.json) · [Earlier 3B experiment](benchmarks/V5-LOCAL.md)
 
+### Generated regression tests
+
+An offline [test generator and replay](benchmarks/V5-REGRESSIONS.md) produced 400 checks across 15 cases. With reference implementations, the checks flagged all six distinct edits withheld in earlier review and none of the ten accepted edits. The known failures informed the generator design. Testing on unseen issues remains open.
+
 ### Earlier local Python comparison
 
 The local runner used different fixtures and checks. Its results are separate from the web demo scores.
