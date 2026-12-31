@@ -1,4 +1,4 @@
-# RepoPilot Web (v5.1 development)
+# RepoPilot Web (v5.2 development)
 
 Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute in Pyodide (`0.27.7`, Python `3.12.7`). Local AI requests use a visitor-run Ollama server (`127.0.0.1:11434` or `11435`); no hosted model server is required.
 
@@ -9,7 +9,7 @@ Static HTML, CSS, and JavaScript demo for RepoPilot. Live Python checks execute 
 | Mode | Behavior | Inference required |
 | --- | --- | --- |
 | **Offline rules** | Runs up to 8 deterministic, AST-bounded rule candidates per case. | None |
-| **Hybrid · Qwen 9B · v5.1** | Runs the full deterministic rule pass across all selected cases first; only unresolved cases are queued for `qwen3.5:9b` (up to 3 feedback-guided retries, seed `42`). | Local Ollama (`qwen3.5:9b`) |
+| **Hybrid · Qwen 9B · v5.2** | Runs the full deterministic rule pass across all selected cases first; only unresolved cases are queued for `qwen3.5:9b` (up to 3 feedback-guided retries, seed `42`). | Local Ollama (`qwen3.5:9b`) |
 | **Independent AST** | Queries `3B`, `7B`, and `9B` independently on the original function and failing trace; no rule fallback. | Local Ollama (all 3 models) |
 | **Adaptive team** | Escalates `3B → 7B → 9B` with prior trial feedback. | Local Ollama (all 3 models) |
 | **Fixed models** | Compares individual models separately with fixed seed `42`. | Local Ollama (all 3 models) |
@@ -20,9 +20,12 @@ On the initial run, a line counts at most once per test. We prioritize the inner
 
 Search ranks specialized rules and structured edits before generic mutations. All share the eight-attempt rule budget. Rule and model patches must preserve the list of tests discovered and the IDs actually started, including multiplicity.
 
-Three structured changes are available to the offline rules on reached statements.
+The offline rules can rewrite short blocks reached by failing tests. Offline and hybrid runs have separate v5.2 storage keys to preserve v5.1 results.
 
-- Move a collection conversion before an adjacent empty-input check.
+- Move a collection conversion before an adjacent empty-input check, including a conversion wrapping a single-input `map`.
+- Normalize a negative index after a two-sided bounds check when the next return uses its negation in a slice.
+- Initialize the index of a zero-based `enumerate` loop when an empty loop leaves it unbound in a following `index + 1` calculation.
+- Reuse an existing `AttributeError` fallback when a successful attribute read returns `None`. Keep zero and false values.
 - Reuse an earlier constant return for empty input after a transformation.
 - In a for loop, skip a missing value observed at an uncaught type or attribute error.
 
@@ -30,7 +33,7 @@ Each change must fit the selected range. The Python verifier regenerates allowed
 
 For other edits, the generator cycles across sites, trying changes to comparisons, Boolean and arithmetic operators, slice bounds and attribute receivers. Trials include coverage counts. Every candidate starts from the original source and must pass the AST verifier and test inventory checks. The broader proposals can overfit weak tests. Review the diff and run more tests before use.
 
-Run `cd dist && node ../localization.cjs` for independent development examples. See [frozen evaluation](../benchmarks/V5.md) for the separate 50-case protocol. The older ten-case suite now writes `v5-legacy-heldout-results.json` so the previous report is preserved.
+Run `cd dist && node ../localization.cjs` for independent development examples. See the [50-case evaluation](../benchmarks/V5-RUN-03.md) for the replay and review commands. The older ten-case suite now writes `v5-legacy-heldout-results.json` so the previous report is preserved.
 
 ## Demo: passing vs. withheld patch
 

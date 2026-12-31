@@ -110,6 +110,62 @@ def block_options(src, config):
         yield dict(line=lo, reason=reason, name=name,
                    edit=dict(start=start, end=end, block=text))
 
+    def new_blocks(stmt, following):
+        """Only use bindings and fallbacks visible in the existing statements."""
+        if not isinstance(stmt, (ast.If, ast.Try, ast.For)) or stmt.end_lineno - stmt.lineno > 5:
+            return
+        pad = ' ' * stmt.col_offset
+        old = ''.join(lines[stmt.lineno-1:stmt.end_lineno]).rstrip('\r\n')
+
+        # After a two-sided bounds check, normalize a negative index before
+        # arithmetic on a slice. Leave out-of-range exceptions untouched.
+        match stmt:
+            case ast.If(test=ast.BoolOp(op=ast.Or(), values=[
+                ast.Compare(left=ast.Name(id=index), ops=[ast.GtE()], comparators=[ast.Name(id=size)]),
+                ast.Compare(left=ast.Name(id=other), ops=[ast.Lt()],
+                            comparators=[ast.UnaryOp(op=ast.USub(), operand=ast.Name(id=bound))])
+            ]), body=[ast.Raise()], orelse=[]) if index == other and size == bound and index != size:
+                if (isinstance(following, ast.Return) and following.end_lineno <= config['hi']
+                        and any(isinstance(n, ast.Slice) and any(
+                            isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.USub)
+                            and isinstance(t.operand, ast.Name) and t.operand.id == index
+                            for t in ast.walk(n)) for n in ast.walk(following))):
+                    extra = pad + 'if ' + index + ' < 0:\n' + pad + '    ' + index + ' += ' + size
+                    yield from option(stmt, stmt, old + '\n' + extra,
+                                      'Normalize a bounded negative index before slicing')
+
+        # Keep the fallback outside the protected region. Do not catch errors
+        # in a new expression or change the meaning of zero/False.
+        match stmt:
+            case ast.Try(body=[ast.Assign(targets=[ast.Name(id=dest)],
+                                         value=ast.Attribute(value=ast.Name()))],
+                         handlers=[ast.ExceptHandler(type=ast.Name(id='AttributeError'), name=None,
+                                   body=[ast.Assign(targets=[ast.Name(id=other)], value=fallback)])],
+                         orelse=[], finalbody=[]) if dest == other and isinstance(fallback, (ast.Name, ast.Constant)):
+                if isinstance(fallback, ast.Name) and fallback.id == dest:
+                    return
+                extra = pad + 'else:\n' + pad + '    if ' + dest + ' is None:\n'
+                extra += pad + '        ' + dest + ' = ' + ast.unparse(fallback)
+                for item in option(stmt, stmt, old + '\n' + extra,
+                                   'Reuse the missing-attribute fallback for None'):
+                    item['line'] = stmt.body[0].lineno
+                    yield item
+
+        # With zero-based enumerate, the position after the last element is
+        # i + 1. Only initialize i when a failed return read it unbound.
+        match stmt:
+            case ast.For(target=ast.Tuple(elts=[ast.Name(id=counter), ast.Name()]),
+                         iter=ast.Call(func=ast.Name(id='enumerate'), args=[_], keywords=[]),
+                         orelse=[]) if isinstance(following, ast.Return) and following.end_lineno <= config['hi']:
+                if any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add)
+                       and isinstance(n.left, ast.Name) and n.left.id == counter
+                       and isinstance(n.right, ast.Constant) and n.right.value == 1
+                       for n in ast.walk(following)):
+                    new = pad + counter + ' = -1\n' + old
+                    for item in option(stmt, stmt, new, 'Initialize an unbound enumerate index for empty input'):
+                        item.update(line=following.lineno, unbound=counter)
+                        yield item
+
     for parent in ast.walk(tree):
         for _, group in ast.iter_fields(parent):
             if not isinstance(group, list) or not group or not isinstance(group[0], ast.stmt):
@@ -128,8 +184,9 @@ def block_options(src, config):
 
                 if i + 1 >= len(group):
                     continue
-                name = empty_guard(stmt)
                 following = group[i+1]
+                yield from new_blocks(stmt, following)
+                name = empty_guard(stmt)
                 if not name or following.lineno != stmt.end_lineno + 1:
                     continue
                 guard = ''.join(lines[stmt.lineno-1:stmt.end_lineno])
@@ -139,8 +196,15 @@ def block_options(src, config):
                         continue
                     if not (isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
                             and value.func.id in ('list', 'tuple', 'set', 'dict', 'sorted', 'frozenset')
-                            and len(value.args) == 1 and not value.keywords
-                            and isinstance(value.args[0], ast.Name) and value.args[0].id == name):
+                            and len(value.args) == 1 and not value.keywords):
+                        continue
+                    source = value.args[0]
+                    # Materialize a one-input map before testing emptiness too.
+                    if (isinstance(source, ast.Call) and isinstance(source.func, ast.Name)
+                            and source.func.id == 'map' and len(source.args) == 2
+                            and not source.keywords and isinstance(source.args[0], (ast.Name, ast.Attribute))):
+                        source = source.args[1]
+                    if not isinstance(source, ast.Name) or source.id != name:
                         continue
                     normalized = ''.join(lines[following.lineno-1:following.end_lineno])
                     if not normalized.endswith('\n'):
@@ -398,6 +462,7 @@ def execute(payload):
         covered = set()
         started = []
         missing = set()
+        unbound = set()
         failed_lines, passed_lines, error_lines = Counter(), Counter(), Counter()
         tracing = config and 'edit' not in config
         target_path = str(root / config['target']) if tracing else None
@@ -419,6 +484,8 @@ def execute(payload):
                 if frames:
                     frame, line = frames[-1]
                     error_lines[line] += 1
+                    if isinstance(err[1], UnboundLocalError):
+                        unbound.update((line, k) for k in frame.f_code.co_varnames if k not in frame.f_locals)
                     if isinstance(err[1], (TypeError, AttributeError)):
                         missing.update((line, k) for k, v in frame.f_locals.items() if v is None)
                 super().addError(test, err)
@@ -443,6 +510,8 @@ def execute(payload):
         for item in block_options(src, config):
             site = reached.get(item['line'])
             if site is None or (item['name'] and (item['line'], item['name']) not in missing):
+                continue
+            if 'unbound' in item and (item['line'], item['unbound']) not in unbound:
                 continue
             site.setdefault('blocks', []).append(item)
     return dict(executed=sorted(started), sites=sites, trace=result.failure_trace or [], ids=ids,total=result.testsRun,failed=len(errors)+len(result.unexpectedSuccesses),

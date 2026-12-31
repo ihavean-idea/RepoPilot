@@ -1,5 +1,6 @@
 // Offline audit. Only execute the reviewed, pinned reports shipped in this repo.
 const fs = require('node:fs');
+const verifyRunner = require('./archive/verify-runner.cjs');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -35,7 +36,7 @@ async function main(){
       if(file==='compare-local.cjs' && tag!=='3b'){
         // Commit 05f300c, before handling Ollama's token-repeat HTTP 500.
         assert.equal(digest,'2d354c2e8b068e3b1c70e2ab1581212ff8f00c46830b79cd171d4c1a98a96414');
-      } else assert.equal(hash(read(file)),digest);
+      } else verifyRunner(file, digest);
     }
     assert.deepEqual(results.map(c=>c.id),pending.map(c=>c.id));
     const trials=results.flatMap(c=>c.attempts);

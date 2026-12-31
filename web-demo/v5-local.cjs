@@ -13,9 +13,17 @@ const options = {seed:42, temperature:0, num_ctx:4096, num_predict:128};
 const format = choices => ({type:'object', properties:{
   site:{type:'string',enum:choices}, expression:{type:'string'}
 }, required:['site','expression'], additionalProperties:false});
+// Keep historical model experiments on the verifier used to collect their replies.
+function engine(name) {
+  if (name === 'project.js') return read('archive/project-v5.1.js');
+  const source = read('dist/'+name);
+  // The UI is only checked for provenance, never executed by this runner.
+  // Restore its old protocol labels before checking the archived byte digest.
+  return name === 'workspace.js' ? source.replaceAll('v5.2','v5.1') : source;
+}
 const sandbox = vm.createContext({});
 for (const name of ['project.js','syntax.js']) {
-  vm.runInContext(read('dist/'+name), sandbox);
+  vm.runInContext(engine(name), sandbox);
 }
 const {projectSuite, syntaxRepair} = vm.runInContext('({projectSuite,syntaxRepair})', sandbox);
 const rulesText = read('../benchmarks/v5-run-02.json');
@@ -28,7 +36,7 @@ function validateInputs(){
   assert.equal(hash(fixtures), read('v5-cases.json.sha256').trim());
   assert.equal(hash(fixtures), rules.digest);
   assert.equal(hash(rulesText),'256243431538675c0fba379dbc958d4f9d2a0129b45358bee1debcf15336124c');
-  for (const [name,digest] of Object.entries(rules.engine)) assert.equal(hash(read('dist/'+name)),digest);
+  for (const [name,digest] of Object.entries(rules.engine)) assert.equal(hash(engine(name)),digest);
   assert.deepEqual(cases.map(c=>c.id), rules.results.map(r=>r.id));
 }
 

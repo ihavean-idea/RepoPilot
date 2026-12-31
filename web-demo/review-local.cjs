@@ -1,5 +1,6 @@
 // After scoring only. Never load reference code in proposal generation.
 const fs = require('node:fs');
+const verifyRunner = require('./archive/verify-runner.cjs');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {loadPyodide} = require('pyodide');
@@ -41,7 +42,7 @@ async function main(){
       assert.deepEqual(results.map(c=>c.id),pending);
       assert.equal(py.version,meta.pyodide);
       assert.equal(meta.cases,rules.digest);
-      assert.equal(meta.runner,hash(read(name==='local'?'v5-local.cjs':'v5-infill.cjs')));
+      verifyRunner(name==='local'?'v5-local.cjs':'v5-infill.cjs', meta.runner);
       console.log(name,results.filter(r=>r.attempts.length).length,'cases with calls,',
         calls.length,'calls,',calls.reduce((n,t)=>n+t.ms,0),'ms,',
         calls.filter(t=>t.outcome==='Invalid syntax').length,'invalid syntax');

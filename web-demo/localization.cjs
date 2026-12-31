@@ -183,6 +183,92 @@ def first(rows):
     'self.assertEqual(s.titles([]), [])',
   ], /if row is None:\n +continue/);
 
+  await expectBlock(`def top(items):
+    if not items:
+        raise ValueError("empty")
+    items = list(map(int, items))
+    return items[0]
+`, [
+    'self.assertRaises(ValueError, s.top, iter([]))',
+    'self.assertEqual(s.top(iter(["0","9"])), 0)',
+    'self.assertRaises(ValueError, s.top, [])',
+  ], /items = list\(map\(int, items\)\)\n    if not items/);
+
+  await expectBlock(`# 🍃
+def trim(rows, position):
+    length = len(rows) - 1
+    if position >= length or position < -length:
+        raise IndexError(position)
+    return rows[:-position - 1]
+`.replaceAll('\n','\r\n'), [
+    'self.assertEqual(s.trim("wxyz", -1), "w")',
+    'self.assertEqual(s.trim("wxyz", -3), "wxy")',
+    'self.assertEqual(s.trim("wxyz", 1), "wx")',
+    'self.assertRaises(IndexError, s.trim, "wxyz", -4)',
+    'self.assertRaises(IndexError, s.trim, "wxyz", 3)',
+  ], /if position < 0:\r\n +position \+= length/);
+
+  await expectBlock(`def consumed(data):
+    for pos, item in enumerate(data):
+        if item == "stop":
+            return pos
+    return pos + 1
+`, [
+    'self.assertEqual(s.consumed(iter([])), 0)',
+    'self.assertEqual(s.consumed(["a", "b"]), 2)',
+    'self.assertEqual(s.consumed(["stop"]), 0)',
+  ], /pos = -1\n    for pos/);
+
+  await expectBlock(`from types import SimpleNamespace as Box
+def limit(record, default):
+    try:
+        value = record.max_items
+    except AttributeError:
+        value = default
+    return value + 1
+`, [
+    'self.assertEqual(s.limit(s.Box(max_items=None), 10), 11)',
+    'self.assertEqual(s.limit(s.Box(max_items=0), 10), 1)',
+    'self.assertEqual(s.limit(s.Box(), 10), 11)',
+    'self.assertEqual(s.limit(s.Box(max_items=4), 10), 5)',
+  ], /else:\n +if value is None:\n +value = default/);
+
+  function noBlock(source, check) {
+    const job = start(source, [check]);
+    assert.equal(job.base.failed, 1);
+    assert(!hybridRepair.menu(job.ctx,source).some(c=>c.block), source);
+  }
+  noBlock(`def count(data):
+    for i, item in enumerate(data, 1):
+        pass
+    return i + 1
+`, 'self.assertEqual(s.count([]), 1)');
+  noBlock(`def count(data):
+    for i, item in enumerate(data):
+        pass
+    return i + 1
+`, 'self.assertEqual(s.count(["a"]), 2)');
+  noBlock(`def load(data):
+    try:
+        result = data.key
+    except Exception:
+        result = 0
+    return result
+`, 'self.assertEqual(s.load(None), 1)');
+  noBlock(`def trim(rows, pos):
+    size = len(rows)
+    if pos >= size or pos < -size:
+        raise IndexError
+    return rows[pos:]
+`, 'self.assertEqual(s.trim("xyz", -1), "x")');
+  noBlock(`def top(items, other):
+    if not items:
+        raise ValueError
+    items = tuple(map(int, other))
+    return items[0]
+`, 'self.assertRaises(ValueError, s.top, iter([]), [])');
+  console.log('Mapped inputs, bounded indices, empty loops and None fallbacks passed');
+
   const controls = start(`def fee(values):
     if not values:
         raise ValueError('bad input')

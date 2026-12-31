@@ -1,6 +1,7 @@
 // Post-run experiment. Reuse the original replies, including failed retries.
 // No Ollama calls, issue-specific routing, test changes or guessed expressions.
 const fs = require('node:fs');
+const verifyRunner = require('./archive/verify-runner.cjs');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
@@ -33,7 +34,7 @@ async function main(){
   assert.equal(hash(transcript),'76d7727d4d031e3b65a1b8ac2a7c54b52bbe5e8c008ba07d2f195c941da57c21');
   const live=JSON.parse(transcript);
   assert.equal(live.meta.baseline,hash(read('../benchmarks/v5-run-02.json')));
-  assert.equal(live.meta.runner,hash(read('v5-local.cjs')));
+  verifyRunner('v5-local.cjs', live.meta.runner);
   const pending=baseline.results.filter(c=>c.status==='unresolved');
   assert.deepEqual(live.results.map(c=>c.id),pending.map(c=>c.id));
   const py=await loadPyodide();

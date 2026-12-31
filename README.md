@@ -82,13 +82,13 @@ The [v4 report](benchmarks/HYBRID-V3-AND-V4.md) separates rule repairs from mode
 On the development set, Qwen fixed **0 of the 3** cases left after rules. The held-out run used rules alone. Five of its seven reproduced failures were variants of familiar problems. The two remaining cases tested new shapes, and one passed.
 
 Run `cd web-demo && npm ci && npm run heldout` to repeat the held-out evaluation.
-### Frozen evaluation · v4 through v5.1
+### Frozen evaluation · v4 through v5.2
 
-On [50 reduced CPython issues](benchmarks/V5-SOURCES.md), v5.1 proposed edits for 38 cases. Six patches passed the frozen tests. **Four matched the reference syntax trees and passed additional checks**, up from two in v5 and zero in v4. The other two still fail counterexamples. These comparisons used offline rules.
+On [50 reduced CPython issues](benchmarks/V5-SOURCES.md), the v5.2 offline rules passed the supplied tests on 10 cases. **Eight passed additional checks**, up from four in v5.1. Six also matched the reference syntax trees. The two known false positives remain withheld. The new rules were developed on this set.
 
-[Latest results and replay instructions](benchmarks/V5-RUN-02.md) · [First v5 run](benchmarks/V5-RUN-01.md) · [v4 baseline](benchmarks/V5-BASELINE.md) · [Protocol](benchmarks/V5.md)
+[Latest results and replay instructions](benchmarks/V5-RUN-03.md) · [v5.1](benchmarks/V5-RUN-02.md) · [First v5 run](benchmarks/V5-RUN-01.md) · [v4 baseline](benchmarks/V5-BASELINE.md) · [Protocol](benchmarks/V5.md)
 
-### Live local models on the frozen set
+### Live local models on the v5.1 baseline
 
 Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. The combined run passed the supplied tests on 12/50 cases and additional checks on 8/50. Qwen2.5-Coder 3B and 7B each added two reviewed repairs, for 6/50 with rules. This comparison used the local benchmark runner. The browser demo has its own protocol.
 

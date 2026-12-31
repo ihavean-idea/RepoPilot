@@ -16,7 +16,7 @@ const assert=require('node:assert/strict');
  }
  const el=id=>dom.window.document.getElementById(id);
  dom.window.runProject=run;
- const key='rp.comparison.hybrid.v5.1';
+ const key='rp.comparison.hybrid.v5.2';
  const read=()=>JSON.parse(dom.window.localStorage.getItem(key));
  el('protocolPick').value='hybrid';el('protocolPick').onchange();el('suitePick').value='all';el('allowCompare').checked=true;
 
