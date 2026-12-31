@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "model": "qwen2.5-coder:3b",
+    "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "ollama": "0.40.26",
+    "options": {
+      "seed": 42,
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "node": "v22.19.0",
+    "pyodide": "0.27.7",
+    "cases": "09954557a0d82ae7f084e4512985b1035121a5f5e6db37b43b8a8547286912f9",
+    "baseline": "256243431538675c0fba379dbc958d4f9d2a0129b45358bee1debcf15336124c",
+    "runner": "04b79a44fc17a4706d2400139276bfbd783eb2daece3dcab5da08bd8373fbc99"
+  },
+  "results": [
+    {
+      "id": "python/cpython#117566",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2140,
+          "tokens": 24,
+          "site": "1",
+          "expression": "addr == IPv6Address('::1')",
+          "edit": {
+            "start": 66,
+            "end": 83,
+            "expression": "addr == IPv6Address('::1')"
+          },
+          "outcome": "3 tests failed. 27.42.0.1'), True)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in loopback\n    addr = (addr == IPv6Address('::1'))\n            ^^^^\nUnboundLocalError: cannot access local variable 'addr' where it is not associated with a value\n"
+        },
+        {
+          "ms": 2030,
+          "tokens": 18,
+          "site": "1",
+          "expression": "addr == IPv6Address('::1')",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110196",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3847,
+          "tokens": 28,
+          "site": "1",
+          "expression": "constructor, args = type(address), (address.packed(),)",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2207,
+          "tokens": 25,
+          "site": "1",
+          "expression": "constructor, args = type(address), (address.packed(), address.scope_id),",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#119189",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2943,
+          "tokens": 22,
+          "site": "1",
+          "expression": "return type(base).__name__",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2661,
+          "tokens": 27,
+          "site": "1",
+          "expression": "return float(self) ** b if isinstance(b, int) else type(base).__name__",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#102840",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3950,
+          "tokens": 20,
+          "site": "1",
+          "expression": "return a % b",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2390,
+          "tokens": 30,
+          "site": "2",
+          "expression": "return a % b if isinstance(b, (int, Fraction, float)) else complex(a) % b",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80486",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2025,
+          "tokens": 24,
+          "site": "1",
+          "expression": "anchor and anchor + '\\'.join(parts)",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1331,
+          "tokens": 23,
+          "site": "1",
+          "expression": "anchor and anchor + '\\'.join(parts) or parts[0]",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#106330",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1490,
+          "tokens": 17,
+          "site": "1",
+          "expression": ".*",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1053,
+          "tokens": 17,
+          "site": "2",
+          "expression": "[^/]+|/|\\*$",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114610",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2306,
+          "tokens": 22,
+          "site": "1",
+          "expression": "stem = stem or p.stem",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1119,
+          "tokens": 15,
+          "site": "2",
+          "expression": "stem = stem or p.stem",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#110488",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2795,
+          "tokens": 29,
+          "site": "1",
+          "expression": "if not name or '/' in name: raise ValueError('invalid name')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1929,
+          "tokens": 23,
+          "site": "2",
+          "expression": "if not name or '.' in name: raise ValueError('invalid name')",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105002",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3283,
+          "tokens": 27,
+          "site": "1",
+          "expression": "if target.is_relative_to(path) and target != path",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1658,
+          "tokens": 20,
+          "site": "2",
+          "expression": "if target.is_relative_to(path) and target != path",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#78079",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2483,
+          "tokens": 19,
+          "site": "1",
+          "expression": "root = '/'",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1518,
+          "tokens": 18,
+          "site": "2",
+          "expression": "root = drive if drive.startswith('/') else '/'",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#93156",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2714,
+          "tokens": 22,
+          "site": "1",
+          "expression": "parts[:-idx - 1]",
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "parts[:-idx - 1]"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: () != '/'\n"
+        },
+        {
+          "ms": 1622,
+          "tokens": 16,
+          "site": "1",
+          "expression": "parts[:-idx - 2]",
+          "edit": {
+            "start": 198,
+            "end": 235,
+            "expression": "parts[:-idx - 2]"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.parent('/a/b/c', -1), '/')\nAssertionError: ('/', 'a', 'b') != '/'\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#114709",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3264,
+          "tokens": 25,
+          "site": "1",
+          "expression": "sep = b'/' if paths else '/'",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2020,
+          "tokens": 23,
+          "site": "2",
+          "expression": "paths = tuple(map(os.fspath, paths)) if paths else ()",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103220",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2632,
+          "tokens": 21,
+          "site": "1",
+          "expression": "drive + root + path",
+          "edit": {
+            "start": 102,
+            "end": 121,
+            "expression": "drive + root + path"
+          },
+          "outcome": "1 tests failed. trol_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.join('\\\\\\\\host\\\\share', '', 'a'), '\\\\\\\\host\\\\share\\\\a')\nAssertionError: '\\\\\\\\host\\\\sharea' != '\\\\\\\\host\\\\share\\\\a'\n- \\\\host\\sharea\n+ \\\\host\\share\\a\n?             +\n\n"
+        },
+        {
+          "ms": 2336,
+          "tokens": 16,
+          "site": "2",
+          "expression": "drive + '\\' + root + path",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#161966",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3929,
+          "tokens": 25,
+          "site": "1",
+          "expression": "return fragment, value[i + 1:]",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1772,
+          "tokens": 25,
+          "site": "1",
+          "expression": "return fragment, value[i:] if i < len(value) else fragment, ''",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145831",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3740,
+          "tokens": 21,
+          "site": "1",
+          "expression": "decoded = decoded[:-2]",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2231,
+          "tokens": 27,
+          "site": "2",
+          "expression": "decoded = ''.join(line + eol for line in encoded.splitlines())[:-1]",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#134151",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "id": "python/cpython#135307",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3611,
+          "tokens": 35,
+          "site": "1",
+          "expression": "max(map(len, lines), default=0) <= limit if limit is not None else True",
+          "edit": {
+            "start": 85,
+            "end": 125,
+            "expression": "max(map(len, lines), default=0) <= limit if limit is not None else True"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 6, in test_bug\n    self.assertTrue(s.fits(['a'], 0))\nAssertionError: False is not true\n"
+        },
+        {
+          "ms": 2595,
+          "tokens": 29,
+          "site": "1",
+          "expression": "max(map(len, lines), default=0) <= limit if limit is not None else 0",
+          "edit": {
+            "start": 85,
+            "end": 125,
+            "expression": "max(map(len, lines), default=0) <= limit if limit is not None else 0"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.fits(['hello'], None), True)\nAssertionError: 0 != True\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#117313",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3341,
+          "tokens": 19,
+          "site": "1",
+          "expression": "value.splitlines()",
+          "edit": {
+            "start": 47,
+            "end": 65,
+            "expression": "value.splitlines()"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 8955,
+          "tokens": 128,
+          "outcome": "Invalid JSON"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80361",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2597,
+          "tokens": 28,
+          "site": "1",
+          "expression": "charset = msg.get_param('charset', 'utf-8')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1307,
+          "tokens": 22,
+          "site": "1",
+          "expression": "charset = msg.get_param('charset', 'utf-8')",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2956,
+          "tokens": 30,
+          "site": "1",
+          "expression": "return name + '=' + str(values.get(name, '<deleted>'))",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2015,
+          "tokens": 23,
+          "site": "1",
+          "expression": "return name + '=' + str(values.get(name, '<deleted>'))",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#112006",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2738,
+          "tokens": 22,
+          "site": "1",
+          "expression": "if id(obj) in seen:",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1435,
+          "tokens": 24,
+          "site": "1",
+          "expression": "if id(obj) in seen and obj.__wrapped__ is not None:",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120200",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2205,
+          "tokens": 29,
+          "site": "1",
+          "expression": "return obj._is_coroutine_marker is _is_coroutine_marker",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1632,
+          "tokens": 19,
+          "site": "1",
+          "expression": "return obj._is_coroutine_marker is not None",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#118404",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2619,
+          "tokens": 26,
+          "site": "1",
+          "expression": "return inspect.isbuiltin(obj) or obj is type",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1276,
+          "tokens": 19,
+          "site": "1",
+          "expression": "return inspect.isbuiltin(obj) or obj is type",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#120381",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2337,
+          "tokens": 31,
+          "site": "1",
+          "expression": "return hasattr(t, '__get__') and hasattr(t, '__set__')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1820,
+          "tokens": 35,
+          "site": "1",
+          "expression": "return hasattr(t, '__get__') and not hasattr(t, '__set__') and not hasattr(t, '__delete__')",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#92062",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1804,
+          "tokens": 24,
+          "site": "1",
+          "expression": "return keyword.iskeyword(name) and name",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1320,
+          "tokens": 24,
+          "site": "2",
+          "expression": "return name if name.isidentifier() else keyword.iskeyword(name) and name",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#96073",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1948,
+          "tokens": 22,
+          "site": "1",
+          "expression": "text.replace('typing.', '')",
+          "edit": {
+            "start": 51,
+            "end": 78,
+            "expression": "text.replace('typing.', '')"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1516,
+          "tokens": 15,
+          "site": "1",
+          "expression": "text.replace('typing.', '')",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#103925",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3282,
+          "tokens": 26,
+          "site": "1",
+          "expression": "match.group('delim') if match else None",
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "match.group('delim') if match else None"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in sniff\n    match = (match.group('delim') if match else None)\n                                     ^^^^^\nUnboundLocalError: cannot access local variable 'match' where it is not associated with a value\n"
+        },
+        {
+          "ms": 1845,
+          "tokens": 19,
+          "site": "1",
+          "expression": "match.group('delim') if match else ''",
+          "edit": {
+            "start": 40,
+            "end": 112,
+            "expression": "match.group('delim') if match else ''"
+          },
+          "outcome": "3 tests failed. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 4, in sniff\n    match = (match.group('delim') if match else '')\n                                     ^^^^^\nUnboundLocalError: cannot access local variable 'match' where it is not associated with a value\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#105497",
+      "status": "passed",
+      "attempts": [
+        {
+          "ms": 2630,
+          "tokens": 25,
+          "site": "1",
+          "expression": "singles_mask ^ (value & singles_mask)",
+          "edit": {
+            "start": 44,
+            "end": 64,
+            "expression": "singles_mask ^ (value & singles_mask)"
+          },
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#130285",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2984,
+          "tokens": 26,
+          "site": "1",
+          "expression": "total = totals.pop() if totals else 0",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1211,
+          "tokens": 19,
+          "site": "1",
+          "expression": "total = totals.pop() if totals else 0",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#149221",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2939,
+          "tokens": 29,
+          "site": "1",
+          "expression": "y += floor(log2(draw) / c) + 1",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1433,
+          "tokens": 22,
+          "site": "2",
+          "expression": "y += int(log2(draw) / c) + 1",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#162028",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2221,
+          "tokens": 20,
+          "site": "1",
+          "expression": "char not in '",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1820,
+          "tokens": 21,
+          "site": "2",
+          "expression": "char not in '\\\\\"\\/bfnrtu'",
+          "edit": {
+            "start": 90,
+            "end": 114,
+            "expression": "char not in '\\\\\"\\/bfnrtu'"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.location('\"ab\\\\x\"'), 3)\nAssertionError: 4 != 3\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131884",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2979,
+          "tokens": 28,
+          "site": "1",
+          "expression": "result += dumps(k) + ': ' + dumps(v)",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2031,
+          "tokens": 25,
+          "site": "1",
+          "expression": "result += dumps(k) + ': ' + dumps(v, ensure_ascii=False)",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#138697",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2864,
+          "tokens": 28,
+          "site": "1",
+          "expression": "option = (long or options)[0].lstrip('-')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2064,
+          "tokens": 26,
+          "site": "1",
+          "expression": "option = (long or options)[0].replace('-', '_').lstrip('-')",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#61181",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1764,
+          "tokens": 19,
+          "site": "1",
+          "expression": "value in choices",
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "value in choices"
+          },
+          "outcome": "2 tests failed. e 11, in test_control_3\n    self.assertEqual(s.valid(None, 'xy'), True)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in valid\n    return (value in choices)\n            ^^^^^^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n"
+        },
+        {
+          "ms": 1265,
+          "tokens": 16,
+          "site": "1",
+          "expression": "value in choices or choices is None",
+          "edit": {
+            "start": 38,
+            "end": 73,
+            "expression": "value in choices or choices is None"
+          },
+          "outcome": "2 tests failed. ol_3\n    self.assertEqual(s.valid(None, 'xy'), True)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in valid\n    return (value in choices or choices is None)\n            ^^^^^^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#124321",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2693,
+          "tokens": 35,
+          "site": "1",
+          "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'",
+          "edit": {
+            "start": 46,
+            "end": 85,
+            "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'"
+          },
+          "outcome": "5 tests failed.  5, in test_bug\n    self.assertEqual(s.negative('-.5'), True)\n                     ^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in negative\n    return matcher.match(token) is not None\n           ^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'match'\n"
+        },
+        {
+          "ms": 2078,
+          "tokens": 29,
+          "site": "1",
+          "expression": "r'^-\\d[\\d_]*(\\.\\d[\\d_]*)?$'",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80259",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2205,
+          "tokens": 29,
+          "site": "1",
+          "expression": "value = convert(value) if isinstance(value, str) else value",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1276,
+          "tokens": 22,
+          "site": "1",
+          "expression": "value = convert(value) if isinstance(value, str) else value",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#109475",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3330,
+          "tokens": 37,
+          "site": "1",
+          "expression": "if '--' in args and nargs not in ('PARSER', 'REMAINDER'): args.remove('--')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2139,
+          "tokens": 31,
+          "site": "1",
+          "expression": "if '--' in args and nargs not in ('PARSER', 'REMAINDER'): args.remove('--')",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#80448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2473,
+          "tokens": 31,
+          "site": "1",
+          "expression": "option[0] + explicit[0] if explicit else option[0]",
+          "edit": {
+            "start": 97,
+            "end": 120,
+            "expression": "option[0] + explicit[0] if explicit else option[0]"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertRaises(ValueError, s.next_option, '-x', '', 0)\nAssertionError: ValueError not raised by next_option\n"
+        },
+        {
+          "ms": 1577,
+          "tokens": 25,
+          "site": "1",
+          "expression": "option[0] + explicit[0] if explicit else option[0]",
+          "outcome": "Repeated edit. No tests counted."
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#145546",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2778,
+          "tokens": 21,
+          "site": "12",
+          "expression": "if a == b:",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1406,
+          "tokens": 25,
+          "site": "12",
+          "expression": "if a == b: i += 1; j += 1;",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#144050",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2280,
+          "tokens": 20,
+          "site": "1",
+          "expression": "label = 'b'",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 807,
+          "tokens": 12,
+          "site": "2",
+          "expression": "label = '?'",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#152692",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2713,
+          "tokens": 31,
+          "site": "1",
+          "expression": "module = value.__module__ if module == 'builtins' else None",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1968,
+          "tokens": 27,
+          "site": "1",
+          "expression": "module = value.__module__ if module == 'builtins' else 'builtins'",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#86165",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 3016,
+          "tokens": 40,
+          "site": "1",
+          "expression": "seconds = date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else local_seconds",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 1779,
+          "tokens": 33,
+          "site": "1",
+          "expression": "seconds = date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else 0",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#116764",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 2428,
+          "tokens": 24,
+          "site": "1",
+          "expression": "query = query.encode('utf-8')",
+          "outcome": "Invalid syntax"
+        },
+        {
+          "ms": 2093,
+          "tokens": 26,
+          "site": "1",
+          "expression": "query = query.encode('utf-8') if query is not None else b''",
+          "outcome": "Invalid syntax"
+        }
+      ]
+    },
+    {
+      "id": "python/cpython#131045",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "ms": 1982,
+          "tokens": 25,
+          "site": "1",
+          "expression": "value in cls._value2member_map_",
+          "edit": {
+            "start": 170,
+            "end": 201,
+            "expression": "value in cls._value2member_map_"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "ms": 1853,
+          "tokens": 34,
+          "site": "1",
+          "expression": "value in cls._value2member_map_ or isinstance(value, cls._value2member_map_._member_names_),",
+          "edit": {
+            "start": 170,
+            "end": 201,
+            "expression": "value in cls._value2member_map_ or isinstance(value, cls._value2member_map_._member_names_),"
+          },
+          "outcome": "3 tests failed. ntains\n    return (value in cls._value2member_map_ or isinstance(value, cls._value2member_map_._member_names_),)\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute '_member_names_'\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "transcript": "76d7727d4d031e3b65a1b8ac2a7c54b52bbe5e8c008ba07d2f195c941da57c21",
+  "results": [
+    {
+      "id": "python/cpython#119189",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "type(base).__name__",
+          "edit": {
+            "start": 242,
+            "end": 261,
+            "expression": "type(base).__name__"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "site": "1",
+          "expression": "float(self) ** b if isinstance(b, int) else type(base).__name__",
+          "outcome": "Unsupported operation"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#102840",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "a % b",
+          "edit": {
+            "start": 163,
+            "end": 177,
+            "expression": "a % b"
+          },
+          "outcome": "1 tests failed. y\", line 7, in modulo\n    return (a % b)\n            ~~^~~\n  File \"/lib/python312.zip/fractions.py\", line 621, in forward\n    return fallback_operator(complex(a), b)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported operand type(s) for %: 'complex' and 'complex'\n"
+        },
+        {
+          "site": "1",
+          "expression": "a % b if isinstance(b, (int, Fraction, float)) else complex(a) % b",
+          "edit": {
+            "start": 163,
+            "end": 177,
+            "expression": "a % b if isinstance(b, (int, Fraction, float)) else complex(a) % b"
+          },
+          "outcome": "1 tests failed. ile \"/tmp/workspace/subject.py\", line 7, in modulo\n    return (a % b if isinstance(b, (int, Fraction, float)) else complex(a) % b)\n                                                                ~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for %: 'complex' and 'complex'\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#78079",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "'/'",
+          "edit": {
+            "start": 78,
+            "end": 81,
+            "expression": "'/'"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "site": "1",
+          "expression": "drive if drive.startswith('/') else '/'",
+          "edit": {
+            "start": 78,
+            "end": 81,
+            "expression": "drive if drive.startswith('/') else '/'"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.normalize_root('//./PhysicalDrive0', ''), '')\nAssertionError: '//./PhysicalDrive0' != ''\n- //./PhysicalDrive0\n\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#114709",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "b'/' if paths else '/'",
+          "edit": {
+            "start": 159,
+            "end": 203,
+            "expression": "b'/' if paths else '/'"
+          },
+          "outcome": "1 tests failed. , '/a')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in common\n    if len({path.startswith(sep) for path in paths}) > 1:\n            ^^^^^^^^^^^^^^^^^^^^\nTypeError: startswith first arg must be str or a tuple of str, not bytes\n"
+        },
+        {
+          "site": "2",
+          "expression": "tuple(map(os.fspath, paths)) if paths else ()",
+          "edit": {
+            "start": 120,
+            "end": 148,
+            "expression": "tuple(map(os.fspath, paths)) if paths else ()"
+          },
+          "outcome": "1 tests failed. le \"/lib/python312.zip/unittest/case.py\", line 238, in handle\n    callable_obj(*args, **kwargs)\n  File \"/tmp/workspace/subject.py\", line 8, in common\n    sep = b'/' if isinstance(paths[0], bytes) else '/'\n                             ~~~~~^^^\nIndexError: tuple index out of range\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#161966",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "fragment, value[i + 1:]",
+          "edit": {
+            "start": 239,
+            "end": 262,
+            "expression": "fragment, value[i + 1:]"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "site": "1",
+          "expression": "fragment, value[i:] if i < len(value) else fragment, ''",
+          "edit": {
+            "start": 239,
+            "end": 262,
+            "expression": "fragment, value[i:] if i < len(value) else fragment, ''"
+          },
+          "outcome": "2 tests failed.    ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 10, in read_text\n    return (fragment, value[i:] if i < len(value) else fragment, '')\n                                   ^\nUnboundLocalError: cannot access local variable 'i' where it is not associated with a value\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#145831",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "decoded[:-2]",
+          "edit": {
+            "start": 183,
+            "end": 195,
+            "expression": "decoded[:-2]"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.decode('abc', '\\n'), 'abc')\nAssertionError: 'ab' != 'abc'\n- ab\n+ abc\n?   +\n\n"
+        },
+        {
+          "site": "2",
+          "expression": "''.join(line + eol for line in encoded.splitlines())[:-1]",
+          "edit": {
+            "start": 40,
+            "end": 92,
+            "expression": "''.join(line + eol for line in encoded.splitlines())[:-1]"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.decode('a\\r\\nb', '\\r\\n'), 'a\\r\\nb')\nAssertionError: 'a\\r\\nb\\r' != 'a\\r\\nb'\n  a\r\n- b\r\n?  -\n+ b\n\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#80361",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "4",
+          "expression": "msg.get_param('charset', 'utf-8')",
+          "edit": {
+            "start": 140,
+            "end": 173,
+            "expression": "msg.get_param('charset', 'utf-8')"
+          },
+          "outcome": "1 tests failed.             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 7, in decode\n    return data.decode(charset, 'replace')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: decode() argument 'encoding' must be str, not tuple\n"
+        },
+        {
+          "site": "1",
+          "expression": "charset = msg.get_param('charset', 'utf-8')",
+          "outcome": "Invalid syntax"
+        }
+      ],
+      "normalizedAttempts": [
+        1
+      ]
+    },
+    {
+      "id": "python/cpython#61448",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "name + '=' + str(values.get(name, '<deleted>'))",
+          "edit": {
+            "start": 69,
+            "end": 100,
+            "expression": "name + '=' + str(values.get(name, '<deleted>'))"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_2 Traceback (most recent call last):\n  File \"test_cases.py\", line 9, in test_control_2\n    self.assertEqual(s.format_args(['x'], {'x': 'v'}), \"(x='v')\")\nAssertionError: '(x=v)' != \"(x='v')\"\n- (x=v)\n+ (x='v')\n?    + +\n\n"
+        },
+        {
+          "site": "1",
+          "expression": "return name + '=' + str(values.get(name, '<deleted>'))",
+          "outcome": "Invalid syntax"
+        }
+      ],
+      "normalizedAttempts": [
+        1
+      ]
+    },
+    {
+      "id": "python/cpython#112006",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "3",
+          "expression": "id(obj) in seen",
+          "edit": {
+            "start": 194,
+            "end": 209,
+            "expression": "id(obj) in seen"
+          },
+          "outcome": "Invalid AST edit. Unchanged expression"
+        },
+        {
+          "site": "3",
+          "expression": "id(obj) in seen and obj.__wrapped__ is not None",
+          "edit": {
+            "start": 194,
+            "end": 209,
+            "expression": "id(obj) in seen and obj.__wrapped__ is not None"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertTrue(s.unwrap(s.Wrapper) is s.Wrapper)\nAssertionError: False is not true\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#120200",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "obj._is_coroutine_marker is _is_coroutine_marker",
+          "edit": {
+            "start": 96,
+            "end": 162,
+            "expression": "obj._is_coroutine_marker is _is_coroutine_marker"
+          },
+          "outcome": "2 tests failed.           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in marked\n    return (obj._is_coroutine_marker is _is_coroutine_marker)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'types.SimpleNamespace' object has no attribute '_is_coroutine_marker'\n"
+        },
+        {
+          "site": "1",
+          "expression": "obj._is_coroutine_marker is not None",
+          "edit": {
+            "start": 96,
+            "end": 162,
+            "expression": "obj._is_coroutine_marker is not None"
+          },
+          "outcome": "2 tests failed. \n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 6, in marked\n    return (obj._is_coroutine_marker is not None)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'types.SimpleNamespace' object has no attribute '_is_coroutine_marker'\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#118404",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "inspect.isbuiltin(obj) or obj is type",
+          "edit": {
+            "start": 181,
+            "end": 228,
+            "expression": "inspect.isbuiltin(obj) or obj is type"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.is_builtin(object), True)\nAssertionError: False != True\n"
+        },
+        {
+          "site": "1",
+          "expression": "return inspect.isbuiltin(obj) or obj is type",
+          "outcome": "Invalid syntax"
+        }
+      ],
+      "normalizedAttempts": [
+        1
+      ]
+    },
+    {
+      "id": "python/cpython#120381",
+      "status": "passed",
+      "attempts": [
+        {
+          "site": "2",
+          "expression": "hasattr(t, '__get__') and hasattr(t, '__set__')",
+          "edit": {
+            "start": 169,
+            "end": 220,
+            "expression": "hasattr(t, '__get__') and hasattr(t, '__set__')"
+          },
+          "outcome": "2 tests failed. rp_test_0.Regression.test_control_1 Traceback (most recent call last):\n  File \"test_cases.py\", line 7, in test_control_1\n    self.assertEqual(s.method_descriptor(str.upper), True)\nAssertionError: False != True\n"
+        },
+        {
+          "site": "2",
+          "expression": "hasattr(t, '__get__') and not hasattr(t, '__set__') and not hasattr(t, '__delete__')",
+          "edit": {
+            "start": 169,
+            "end": 220,
+            "expression": "hasattr(t, '__get__') and not hasattr(t, '__set__') and not hasattr(t, '__delete__')"
+          },
+          "outcome": "passed"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#92062",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "keyword.iskeyword(name) and name",
+          "outcome": "Unsupported call"
+        },
+        {
+          "site": "1",
+          "expression": "name if name.isidentifier() else keyword.iskeyword(name) and name",
+          "outcome": "Unsupported call"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#130285",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "totals.pop() if totals else 0",
+          "edit": {
+            "start": 254,
+            "end": 266,
+            "expression": "totals.pop() if totals else 0"
+          },
+          "outcome": "1 tests failed. ck (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.sample([], 0, []), [])\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 11, in sample\n    raise ValueError('invalid counts')\nValueError: invalid counts\n"
+        },
+        {
+          "site": "1",
+          "expression": "total = totals.pop() if totals else 0",
+          "outcome": "Invalid syntax"
+        }
+      ],
+      "normalizedAttempts": [
+        1
+      ]
+    },
+    {
+      "id": "python/cpython#138697",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "2",
+          "expression": "(long or options)[0].lstrip('-')",
+          "edit": {
+            "start": 93,
+            "end": 113,
+            "expression": "(long or options)[0].lstrip('-')"
+          },
+          "outcome": "1 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.destination(['-y', '-qux', '-Y']), 'qux')\nAssertionError: 'y' != 'qux'\n- y\n+ qux\n\n"
+        },
+        {
+          "site": "2",
+          "expression": "(long or options)[0].replace('-', '_').lstrip('-')",
+          "edit": {
+            "start": 93,
+            "end": 113,
+            "expression": "(long or options)[0].replace('-', '_').lstrip('-')"
+          },
+          "outcome": "3 tests failed. rp_test_0.Regression.test_bug Traceback (most recent call last):\n  File \"test_cases.py\", line 5, in test_bug\n    self.assertEqual(s.destination(['-y', '-qux', '-Y']), 'qux')\nAssertionError: '_y' != 'qux'\n- _y\n+ qux\n\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#80259",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "convert(value) if isinstance(value, str) else value",
+          "edit": {
+            "start": 107,
+            "end": 121,
+            "expression": "convert(value) if isinstance(value, str) else value"
+          },
+          "outcome": "1 tests failed. ) is s.SUPPRESS)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 5, in default\n    value = (convert(value) if isinstance(value, str) else value)\n             ^^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '==SUPPRESS=='\n"
+        },
+        {
+          "site": "1",
+          "expression": "value = convert(value) if isinstance(value, str) else value",
+          "outcome": "Invalid syntax"
+        }
+      ],
+      "normalizedAttempts": [
+        1
+      ]
+    },
+    {
+      "id": "python/cpython#152692",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "2",
+          "expression": "value.__module__ if module == 'builtins' else None",
+          "edit": {
+            "start": 33,
+            "end": 49,
+            "expression": "value.__module__ if module == 'builtins' else None"
+          },
+          "outcome": "4 tests failed. ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in display\n    module = (value.__module__ if module == 'builtins' else None)\n                                  ^^^^^^\nUnboundLocalError: cannot access local variable 'module' where it is not associated with a value\n"
+        },
+        {
+          "site": "2",
+          "expression": "value.__module__ if module == 'builtins' else 'builtins'",
+          "edit": {
+            "start": 33,
+            "end": 49,
+            "expression": "value.__module__ if module == 'builtins' else 'builtins'"
+          },
+          "outcome": "4 tests failed. ^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 2, in display\n    module = (value.__module__ if module == 'builtins' else 'builtins')\n                                  ^^^^^^\nUnboundLocalError: cannot access local variable 'module' where it is not associated with a value\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#86165",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "2",
+          "expression": "date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else local_seconds",
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else local_seconds"
+          },
+          "outcome": "1 tests failed. urs=1))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in offset\n    return timedelta(seconds=seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported type for timedelta seconds component: NoneType\n"
+        },
+        {
+          "site": "2",
+          "expression": "date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else 0",
+          "edit": {
+            "start": 141,
+            "end": 160,
+            "expression": "date_time.tm_gmtoff if hasattr(date_time, 'tm_gmtoff') else 0"
+          },
+          "outcome": "2 tests failed. urs=1))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/workspace/subject.py\", line 9, in offset\n    return timedelta(seconds=seconds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported type for timedelta seconds component: NoneType\n"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "python/cpython#116764",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "site": "1",
+          "expression": "query.encode('utf-8')",
+          "outcome": "Unsupported call"
+        },
+        {
+          "site": "1",
+          "expression": "query.encode('utf-8') if query is not None else b''",
+          "outcome": "Unsupported call"
+        }
+      ],
+      "normalizedAttempts": [
+        1,
+        2
+      ]
+    }
+  ]
+}
