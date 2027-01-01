@@ -243,4 +243,5 @@ async function main() {
   }
   console.log(JSON.stringify({revision,digest,limit,pyodide:py.version,engines,results},null,2));
 }
-main().catch(error=>{console.error(error.stack);process.exitCode=1});
+module.exports = {inputs, engine, testFile, execute, validate, evaluate, revision, digest, limit};
+if (require.main === module) main().catch(error=>{console.error(error.stack);process.exitCode=1});

@@ -1,0 +1,518 @@
+{
+  "generator": "e3f7ef864c7e809a55a83bd28277b59c2a36589613016f59fde2df9ddffbdc8a",
+  "pyodide": "0.27.7",
+  "baseline": "e09da466325e0c1e4c7719ef67a6446a36a3260cce77342bdd942cac2cddc3c2",
+  "results": [
+    {
+      "name": "bitcount",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "breadth_first_search",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Stop when the worklist is empty",
+          "edit": {
+            "start": 199,
+            "end": 203,
+            "expression": "queue"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "bucketsort",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "depth_first_search",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "reason": "Switch generator quantifier",
+          "edit": {
+            "start": 244,
+            "end": 332,
+            "expression": "all((search_from(nextnode) for nextnode in node.successors))"
+          },
+          "failed": 2,
+          "limits": [],
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "name": "detect_cycle",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Check the receiver before the attribute",
+          "edit": {
+            "start": 79,
+            "end": 101,
+            "expression": "hare is None or hare.successor is None"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "find_in_sorted",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 259,
+            "end": 278,
+            "expression": "binsearch(mid + 1, end)"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "flatten",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "gcd",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Rotate recursive remainder operands",
+          "edit": {
+            "start": 72,
+            "end": 85,
+            "expression": "gcd(b, a % b)"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "get_factors",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "hanoi",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "is_valid_parenthesization",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "kheapsort",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "kth",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 282,
+            "end": 295,
+            "expression": "kth(above + 1, k)"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 225,
+            "end": 238,
+            "expression": "kth(below + 1, k)"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 282,
+            "end": 295,
+            "expression": "kth(above, k + 1)"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 225,
+            "end": 238,
+            "expression": "kth(below, k + 1)"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "name": "lcs_length",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Read the previous diagonal cell",
+          "edit": {
+            "start": 195,
+            "end": 211,
+            "expression": "dp[i - 1, j - 1] + 1"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "levenshtein",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 227,
+            "end": 387,
+            "expression": "1 + min(levenshtein(source + 1, target[1:]), levenshtein(source[1:], target[1:]), levenshtein(source[1:], target))"
+          },
+          "failed": 2,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Remove a unit charge from a recursive branch",
+          "edit": {
+            "start": 161,
+            "end": 200,
+            "expression": "levenshtein(source[1:], target[1:])"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "lis",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Preserve the accumulator lower bound",
+          "edit": {
+            "start": 343,
+            "end": 353,
+            "expression": "max(longest, length + 1)"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "longest_common_subsequence",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 118,
+            "end": 161,
+            "expression": "a[0] + longest_common_subsequence(a[1:], b + 1)"
+          },
+          "failed": 6,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 188,
+            "end": 322,
+            "expression": "max(longest_common_subsequence(a + 1, b[1:]), longest_common_subsequence(a[1:], b), key=len)"
+          },
+          "failed": 6,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Advance both recursive slices",
+          "edit": {
+            "start": 118,
+            "end": 161,
+            "expression": "a[0] + longest_common_subsequence(a[1:], b[1:])"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "max_sublist_sum",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Preserve the accumulator lower bound",
+          "edit": {
+            "start": 115,
+            "end": 134,
+            "expression": "max(0, max_ending_here + x)"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "mergesort",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Treat singleton inputs as a recursion base case",
+          "edit": {
+            "start": 399,
+            "end": 412,
+            "expression": "len(arr) <= 1"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "minimum_spanning_tree",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "next_palindrome",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "next_permutation",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Reverse ordering of indexed values",
+          "edit": {
+            "start": 83,
+            "end": 104,
+            "expression": "perm[i] > perm[i + 1]"
+          },
+          "failed": 8,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Reverse ordering of indexed values",
+          "edit": {
+            "start": 175,
+            "end": 192,
+            "expression": "perm[j] > perm[i]"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "pascal",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "possible_change",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Advance a recursive boundary",
+          "edit": {
+            "start": 154,
+            "end": 222,
+            "expression": "possible_change(coins + 1, total - first) + possible_change(rest, total)"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Guard empty input before unpacking",
+          "edit": {
+            "start": 89,
+            "end": 98,
+            "expression": "(total < 0) or not coins"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "powerset",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "reverse_linked_list",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "rpn_eval",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "shortest_path_length",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "shortest_path_lengths",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Transpose paired indices",
+          "edit": {
+            "start": 358,
+            "end": 486,
+            "expression": "min(length_by_path[j, i], length_by_path[i, k] + length_by_path[j, k])"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Transpose paired indices",
+          "edit": {
+            "start": 358,
+            "end": 486,
+            "expression": "min(length_by_path[i, j], length_by_path[k, i] + length_by_path[j, k])"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        },
+        {
+          "reason": "Transpose paired indices",
+          "edit": {
+            "start": 358,
+            "end": 486,
+            "expression": "min(length_by_path[i, j], length_by_path[i, k] + length_by_path[k, j])"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "shortest_paths",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "shunting_yard",
+      "status": "unresolved",
+      "attempts": [
+        {
+          "reason": "Reverse ordering of indexed values",
+          "edit": {
+            "start": 281,
+            "end": 337,
+            "expression": "opstack and precedence[token] >= precedence[opstack[-1]]"
+          },
+          "failed": 4,
+          "limits": [],
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "name": "sieve",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Switch generator quantifier",
+          "edit": {
+            "start": 75,
+            "end": 105,
+            "expression": "all((n % p > 0 for p in primes))"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "sqrt",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "subsequences",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "to_base",
+      "status": "passed",
+      "attempts": [
+        {
+          "reason": "Prepend instead of appending",
+          "edit": {
+            "start": 185,
+            "end": 205,
+            "expression": "(alphabet[i]) + result"
+          },
+          "failed": 0,
+          "limits": [],
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "topological_ordering",
+      "status": "unresolved",
+      "attempts": []
+    },
+    {
+      "name": "wrap",
+      "status": "unresolved",
+      "attempts": []
+    }
+  ]
+}
