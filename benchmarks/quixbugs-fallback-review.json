@@ -1,0 +1,197 @@
+{
+  "quixbugs-9b.json": {
+    "attempts": 71,
+    "tested": 35,
+    "casesTried": 37,
+    "firstTry": 3,
+    "probes": 9731,
+    "recoveredRows": 0,
+    "winners": [
+      {
+        "name": "breadth_first_search",
+        "executableTreeMatch": true,
+        "probes": 576,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "is_valid_parenthesization",
+        "executableTreeMatch": true,
+        "probes": 2047,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "kth",
+        "executableTreeMatch": true,
+        "probes": 6015,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "mergesort",
+        "executableTreeMatch": true,
+        "probes": 1093,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      }
+    ],
+    "accepted": [
+      "breadth_first_search",
+      "is_valid_parenthesization",
+      "kth",
+      "mergesort"
+    ]
+  },
+  "quixbugs-expanded.json": {
+    "attempts": 28,
+    "tested": 28,
+    "casesTried": 18,
+    "firstTry": 10,
+    "probes": 19277,
+    "recoveredRows": 12,
+    "winners": [
+      {
+        "name": "breadth_first_search",
+        "executableTreeMatch": true,
+        "probes": 576,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "detect_cycle",
+        "executableTreeMatch": true,
+        "probes": 135,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "find_in_sorted",
+        "executableTreeMatch": true,
+        "probes": 2970,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "gcd",
+        "executableTreeMatch": true,
+        "probes": 2550,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "lcs_length",
+        "executableTreeMatch": true,
+        "probes": 961,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "levenshtein",
+        "executableTreeMatch": true,
+        "probes": 961,
+        "recoveredRows": 3,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "lis",
+        "executableTreeMatch": true,
+        "probes": 874,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "longest_common_subsequence",
+        "executableTreeMatch": true,
+        "probes": 961,
+        "recoveredRows": 4,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "max_sublist_sum",
+        "executableTreeMatch": true,
+        "probes": 1093,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "mergesort",
+        "executableTreeMatch": true,
+        "probes": 1093,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "next_permutation",
+        "executableTreeMatch": false,
+        "probes": 867,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "possible_change",
+        "executableTreeMatch": true,
+        "probes": 912,
+        "recoveredRows": 5,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "shortest_path_lengths",
+        "executableTreeMatch": true,
+        "probes": 729,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "sieve",
+        "executableTreeMatch": true,
+        "probes": 150,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      },
+      {
+        "name": "to_base",
+        "executableTreeMatch": true,
+        "probes": 4445,
+        "recoveredRows": 0,
+        "mismatches": 0,
+        "example": null
+      }
+    ],
+    "accepted": [
+      "breadth_first_search",
+      "detect_cycle",
+      "find_in_sorted",
+      "gcd",
+      "lcs_length",
+      "levenshtein",
+      "lis",
+      "longest_common_subsequence",
+      "max_sublist_sum",
+      "mergesort",
+      "next_permutation",
+      "possible_change",
+      "shortest_path_lengths",
+      "sieve",
+      "to_base"
+    ]
+  }
+}

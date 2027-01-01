@@ -1,0 +1,128 @@
+{
+  "probes": 43049,
+  "accepted": [
+    "Python/1",
+    "Python/11",
+    "Python/12",
+    "Python/21",
+    "Python/26",
+    "Python/45",
+    "Python/56",
+    "Python/80",
+    "Python/88",
+    "Python/109",
+    "Python/112",
+    "Python/121"
+  ],
+  "results": [
+    {
+      "id": "Python/1",
+      "name": "separate_paren_groups",
+      "probes": 1020,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/11",
+      "name": "string_xor",
+      "probes": 5460,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/12",
+      "name": "longest",
+      "probes": 3906,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/21",
+      "name": "rescale_to_unit",
+      "probes": 1344,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/26",
+      "name": "remove_duplicates",
+      "probes": 3280,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/45",
+      "name": "triangle_area",
+      "probes": 1600,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/56",
+      "name": "correct_bracketing",
+      "probes": 2047,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/80",
+      "name": "is_happy",
+      "probes": 3280,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/88",
+      "name": "sort_array",
+      "probes": 5461,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/95",
+      "name": "check_dict_case",
+      "probes": 1100,
+      "mismatches": 100,
+      "sharedWithReference": 100,
+      "first": {
+        "args": "({'a': 0, 'b': 0, 'A': 0},)",
+        "expected": false,
+        "actual": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "Python/109",
+      "name": "move_one_ball",
+      "probes": 5914,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/112",
+      "name": "reverse_delete",
+      "probes": 4732,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    },
+    {
+      "id": "Python/121",
+      "name": "solution",
+      "probes": 3905,
+      "mismatches": 0,
+      "sharedWithReference": 0,
+      "first": null
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 from review_quixbugs import REPORT, REPORT_SHA, apply, executable_tree, reviewed_files
 
 REPORTS = {
+    "quixbugs-9b.json": "4879567b860f6a3252b7d9abc1530951f69b4b594b2e40d53c7b08f2ba29f02b",
     "quixbugs-expanded.json": "c2c7ab3a7c98678351cd8d0305590b9595dda85531e0abdbfac78e7fa11cb2a2",
 }
 

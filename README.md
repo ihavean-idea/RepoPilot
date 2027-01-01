@@ -98,6 +98,12 @@ The v5.1 and v5.2 offline rules each repaired **3 of 40 Python programs**. All t
 
 After inspecting the QuixBugs misses, we added an [experimental second pass](benchmarks/QUIXBUGS-FALLBACKS.md). It produced 15 more repairs that passed 19,277 additional checks, taking the development total to 18/40. It proposed no edits on the 40 remaining CPython cases. The original 3/40 external result still stands.
 
+On the same 37 misses, [local Qwen3.5 9B](benchmarks/QUIXBUGS-FALLBACKS.md#local-qwen35-9b) repaired four programs that passed 9,731 additional checks. Two overlapped with the extra rules. The model and extra rules ran independently.
+
+### HumanEvalPack transfer check
+
+On [164 Python tasks](benchmarks/HUMANEVALPACK.md), the frozen v5.2 rules produced 13 patches that passed the full tests. **12 passed independent review.** One patch and the upstream reference shared a mixed-case dictionary bug. The extra rules added no repairs and remain opt-in.
+
 ### Live local models on the v5.1 baseline
 
 Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. The combined run passed the supplied tests on 12/50 cases and additional checks on 8/50. Qwen2.5-Coder 3B and 7B each added two reviewed repairs, for 6/50 with rules. This comparison used the local benchmark runner. The browser demo has its own protocol.
