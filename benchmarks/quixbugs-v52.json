@@ -1,0 +1,3165 @@
+{
+  "revision": "4257f44b0ff1181dedaedee6a447e133219fcebf",
+  "digest": "4f3235f47267b65dc7dd48b6874defdc62130aa04b97e9748c7ef8a999260a65",
+  "limit": 25000,
+  "pyodide": "0.27.7",
+  "engines": {
+    "v5.1": [
+      "archive/project-v5.1.js",
+      "eb4d71c34278073257e9c653bd5cbe54fac9a51813e1d39cc18a779b3c194de9"
+    ],
+    "v5.2": [
+      "dist/project.js",
+      "bea5e17fc0aa8351de1cab630f0cbcb3c342f6b26106adc2d77bfbabcad2c11e"
+    ]
+  },
+  "results": [
+    {
+      "name": "bitcount",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 9,
+      "v5.1": {
+        "failed": 9,
+        "limits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 9,
+        "limits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "breadth_first_search",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "bucketsort",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 6,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 37,
+              "end": 44,
+              "expression": "[0] / k"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 6,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 37,
+              "end": 44,
+              "expression": "[0] / k"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "depth_first_search",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 169,
+              "end": 185,
+              "expression": "node is not goalnode"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 169,
+              "end": 185,
+              "expression": "node is not goalnode"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "detect_cycle",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "find_first_in_sorted",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 3,
+        "limits": [
+          3,
+          5
+        ],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 74,
+              "end": 82,
+              "expression": "lo < hi"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [
+          3,
+          5
+        ],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 74,
+              "end": 82,
+              "expression": "lo < hi"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      }
+    },
+    {
+      "name": "find_in_sorted",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 226,
+              "end": 238,
+              "expression": "x >= arr[mid]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 70,
+              "end": 82,
+              "expression": "start != end"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 120,
+              "end": 146,
+              "expression": "start - (end - start) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 158,
+              "end": 170,
+              "expression": "x <= arr[mid]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 70,
+              "end": 82,
+              "expression": "start is end or start == end"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 120,
+              "end": 146,
+              "expression": "start + (end + start) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 226,
+              "end": 238,
+              "expression": "x >= arr[mid]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 70,
+              "end": 82,
+              "expression": "start != end"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 120,
+              "end": 146,
+              "expression": "start - (end - start) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 158,
+              "end": 170,
+              "expression": "x <= arr[mid]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 70,
+              "end": 82,
+              "expression": "start is end or start == end"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 120,
+              "end": 146,
+              "expression": "start + (end + start) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "flatten",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 6,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 6,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "gcd",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 22,
+              "end": 28,
+              "expression": "b != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 22,
+              "end": 28,
+              "expression": "b != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_factors",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 11,
+      "v5.1": {
+        "failed": 10,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 28,
+              "end": 34,
+              "expression": "n != 1"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 108,
+              "end": 118,
+              "expression": "n % i != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 139,
+              "end": 164,
+              "expression": "[i] - get_factors(n // i)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 10,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 28,
+              "end": 34,
+              "expression": "n != 1"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 108,
+              "end": 118,
+              "expression": "n % i != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 139,
+              "end": 164,
+              "expression": "[i] - get_factors(n // i)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "hanoi",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 8,
+      "v5.1": {
+        "failed": 7,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 57,
+              "end": 67,
+              "expression": "height >= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 86,
+              "end": 121,
+              "expression": "({1, 2, 3} - {start} + {end}).pop()"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 86,
+              "end": 121,
+              "expression": "({1, 2, 3} + {start} - {end}).pop()"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 7,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 57,
+              "end": 67,
+              "expression": "height >= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 86,
+              "end": 121,
+              "expression": "({1, 2, 3} - {start} + {end}).pop()"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 86,
+              "end": 121,
+              "expression": "({1, 2, 3} + {start} - {end}).pop()"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "is_valid_parenthesization",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 3,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 179,
+              "end": 188,
+              "expression": "depth <= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 90,
+              "end": 102,
+              "expression": "paren != '('"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 179,
+              "end": 188,
+              "expression": "depth <= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 90,
+              "end": 102,
+              "expression": "paren != '('"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "kheapsort",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 4,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 52,
+              "end": 59,
+              "expression": "arr[:k + 1]"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 52,
+              "end": 59,
+              "expression": "arr[:k - 1]"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 52,
+              "end": 59,
+              "expression": "arr[:k + 1]"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 52,
+              "end": 59,
+              "expression": "arr[:k - 1]"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "knapsack",
+      "skipped": [
+        10
+      ],
+      "referenceLimits": [
+        3
+      ],
+      "tests": 8,
+      "v5.1": {
+        "failed": 6,
+        "limits": [],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 275,
+              "end": 285,
+              "expression": "weight <= j"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      },
+      "v5.2": {
+        "failed": 6,
+        "limits": [],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 275,
+              "end": 285,
+              "expression": "weight <= j"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      }
+    },
+    {
+      "name": "kth",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 196,
+              "end": 208,
+              "expression": "k <= num_less"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 248,
+              "end": 265,
+              "expression": "k > num_lessoreq"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 48,
+              "end": 77,
+              "expression": "[x for x in arr if x <= pivot]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 90,
+              "end": 119,
+              "expression": "[x for x in arr if x >= pivot]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 166,
+              "end": 187,
+              "expression": "len(arr) + len(above)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 196,
+              "end": 208,
+              "expression": "k <= num_less"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 248,
+              "end": 265,
+              "expression": "k > num_lessoreq"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 48,
+              "end": 77,
+              "expression": "[x for x in arr if x <= pivot]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 90,
+              "end": 119,
+              "expression": "[x for x in arr if x >= pivot]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 7,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 166,
+              "end": 187,
+              "expression": "len(arr) + len(above)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "lcs_length",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 9,
+      "v5.1": {
+        "failed": 8,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 154,
+              "end": 166,
+              "expression": "s[i] != t[j]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 195,
+              "end": 211,
+              "expression": "dp[i - 1, j] - 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 224,
+              "end": 253,
+              "expression": "max(s.values()) if dp else 0"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 195,
+              "end": 211,
+              "expression": "dp[i + 1, j] + 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 224,
+              "end": 253,
+              "expression": "max(t.values()) if dp else 0"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 8,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 154,
+              "end": 166,
+              "expression": "s[i] != t[j]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 195,
+              "end": 211,
+              "expression": "dp[i - 1, j] - 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 224,
+              "end": 253,
+              "expression": "max(s.values()) if dp else 0"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 195,
+              "end": 211,
+              "expression": "dp[i + 1, j] + 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 224,
+              "end": 253,
+              "expression": "max(t.values()) if dp else 0"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "levenshtein",
+      "skipped": [
+        4
+      ],
+      "referenceLimits": [
+        1,
+        3,
+        5
+      ],
+      "tests": 3,
+      "v5.1": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 227,
+              "end": 387,
+              "expression": "1 - min(levenshtein(source, target[1:]), levenshtein(source[1:], target[1:]), levenshtein(source[1:], target))"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 122,
+              "end": 144,
+              "expression": "source[0] != target[0]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 161,
+              "end": 200,
+              "expression": "1 - levenshtein(source[1:], target[1:])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 40,
+              "end": 68,
+              "expression": "source == '' and target == ''"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 85,
+              "end": 111,
+              "expression": "len(source) and len(target)"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 227,
+              "end": 387,
+              "expression": "1 + min(levenshtein(source, target[1 + 1:]), levenshtein(source[1:], target[1:]), levenshtein(source[1:], target))"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 161,
+              "end": 200,
+              "expression": "1 + levenshtein(source[1 + 1:], target[1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 40,
+              "end": 68,
+              "expression": "source != '' or target == ''"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 227,
+              "end": 387,
+              "expression": "1 - min(levenshtein(source, target[1:]), levenshtein(source[1:], target[1:]), levenshtein(source[1:], target))"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 122,
+              "end": 144,
+              "expression": "source[0] != target[0]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 161,
+              "end": 200,
+              "expression": "1 - levenshtein(source[1:], target[1:])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 40,
+              "end": 68,
+              "expression": "source == '' and target == ''"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 85,
+              "end": 111,
+              "expression": "len(source) and len(target)"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 227,
+              "end": 387,
+              "expression": "1 + min(levenshtein(source, target[1 + 1:]), levenshtein(source[1:], target[1:]), levenshtein(source[1:], target))"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 161,
+              "end": 200,
+              "expression": "1 + levenshtein(source[1 + 1:], target[1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 40,
+              "end": 68,
+              "expression": "source != '' or target == ''"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "lis",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 12,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 106,
+              "end": 162,
+              "expression": "[j for j in range(1, longest + 1) if arr[ends[j]] <= val]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest and val < arr[ends[length + 1]]"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 343,
+              "end": 353,
+              "expression": "length - 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 106,
+              "end": 162,
+              "expression": "[j for j in range(1, longest - 1) if arr[ends[j]] < val]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length != longest or val < arr[ends[length + 1]]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest or val <= arr[ends[length + 1]]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest or val < arr[ends[length - 1]]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 106,
+              "end": 162,
+              "expression": "[j for j in range(1, longest + 1) if arr[ends[j]] <= val]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest and val < arr[ends[length + 1]]"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 343,
+              "end": 353,
+              "expression": "length - 1"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 106,
+              "end": 162,
+              "expression": "[j for j in range(1, longest - 1) if arr[ends[j]] < val]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length != longest or val < arr[ends[length + 1]]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest or val <= arr[ends[length + 1]]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 238,
+              "end": 286,
+              "expression": "length == longest or val < arr[ends[length - 1]]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "longest_common_subsequence",
+      "skipped": [],
+      "referenceLimits": [
+        1,
+        2,
+        4,
+        10
+      ],
+      "tests": 6,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] - longest_common_subsequence(a[1:], b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1 + 1:]), longest_common_subsequence(a[1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 45,
+              "end": 59,
+              "expression": "not a and (not b)"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 89,
+              "end": 101,
+              "expression": "a[0] != b[0]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] + longest_common_subsequence(a[1 + 1:], b)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1 - 1:]), longest_common_subsequence(a[1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] + longest_common_subsequence(a[1 - 1:], b)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1 + 1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 5,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] - longest_common_subsequence(a[1:], b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1 + 1:]), longest_common_subsequence(a[1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 45,
+              "end": 59,
+              "expression": "not a and (not b)"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 89,
+              "end": 101,
+              "expression": "a[0] != b[0]"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] + longest_common_subsequence(a[1 + 1:], b)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1 - 1:]), longest_common_subsequence(a[1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 118,
+              "end": 161,
+              "expression": "a[0] + longest_common_subsequence(a[1 - 1:], b)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 188,
+              "end": 322,
+              "expression": "max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1 + 1:], b), key=len)"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 5,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "max_sublist_sum",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 115,
+              "end": 134,
+              "expression": "max_ending_here - x"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 115,
+              "end": 134,
+              "expression": "max_ending_here - x"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mergesort",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 14,
+      "v5.1": {
+        "failed": 13,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 489,
+              "end": 512,
+              "expression": "mergesort(arr[:middle + 1])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 529,
+              "end": 552,
+              "expression": "mergesort(arr[middle + 1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 399,
+              "end": 412,
+              "expression": "len(arr) != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 14,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 489,
+              "end": 512,
+              "expression": "mergesort(arr[:middle - 1])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 529,
+              "end": 552,
+              "expression": "mergesort(arr[middle - 1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 13,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 489,
+              "end": 512,
+              "expression": "mergesort(arr[:middle + 1])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 529,
+              "end": 552,
+              "expression": "mergesort(arr[middle + 1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 399,
+              "end": 412,
+              "expression": "len(arr) != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 14,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 489,
+              "end": 512,
+              "expression": "mergesort(arr[:middle - 1])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 529,
+              "end": 552,
+              "expression": "mergesort(arr[middle - 1:])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "minimum_spanning_tree",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 3,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "group_by_node.setdefault(u, {u}) == group_by_node.setdefault(v, {v})"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "weight_by_edge.setdefault(u, {u}) != group_by_node.setdefault(v, {v})"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "group_by_node.setdefault(u, {u}) != weight_by_edge.setdefault(v, {v})"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "group_by_node.setdefault(u, {u}) == group_by_node.setdefault(v, {v})"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "weight_by_edge.setdefault(u, {u}) != group_by_node.setdefault(v, {v})"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 193,
+              "end": 261,
+              "expression": "group_by_node.setdefault(u, {u}) != weight_by_edge.setdefault(v, {v})"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "next_palindrome",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] + len(digit_list) * [0] - [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 83,
+              "end": 109,
+              "expression": "(len(digit_list) + 1) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] - len(digit_list) * [0] + [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] + len(digit_list) / [0] + [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] + len(digit_list) * [0] - [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 83,
+              "end": 109,
+              "expression": "(len(digit_list) + 1) // 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] - len(digit_list) * [0] + [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 497,
+              "end": 532,
+              "expression": "[1] + len(digit_list) / [0] + [1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 1,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "next_permutation",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 8,
+      "v5.1": {
+        "failed": 8,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 83,
+              "end": 104,
+              "expression": "perm[i] <= perm[i + 1]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 175,
+              "end": 192,
+              "expression": "perm[j] <= perm[i]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 343,
+              "end": 370,
+              "expression": "reversed(next_perm[i - 1:])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 83,
+              "end": 104,
+              "expression": "perm[i] < perm[i - 1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 8,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 83,
+              "end": 104,
+              "expression": "perm[i] <= perm[i + 1]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 175,
+              "end": 192,
+              "expression": "perm[j] <= perm[i]"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 343,
+              "end": 370,
+              "expression": "reversed(next_perm[i - 1:])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 83,
+              "end": 104,
+              "expression": "perm[i] < perm[i - 1]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 8,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "pascal",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 184,
+              "end": 214,
+              "expression": "rows[r - 1][c] if c <= r else 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r - 1][c - 1] if c >= 0 else 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 184,
+              "end": 214,
+              "expression": "rows[r + 1][c] if c < r else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r - 1][c + 1] if c > 0 else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r + 1][c - 1] if c > 0 else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 184,
+              "end": 214,
+              "expression": "rows[r - 1][c] if c <= r else 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r - 1][c - 1] if c >= 0 else 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 184,
+              "end": 214,
+              "expression": "rows[r + 1][c] if c < r else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r - 1][c + 1] if c > 0 else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 127,
+              "end": 161,
+              "expression": "rows[r + 1][c - 1] if c > 0 else 0"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "possible_change",
+      "skipped": [],
+      "referenceLimits": [
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "tests": 5,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 89,
+              "end": 98,
+              "expression": "total <= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 154,
+              "end": 222,
+              "expression": "possible_change(coins, total - first) - possible_change(rest, total)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 53,
+              "end": 63,
+              "expression": "total != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 154,
+              "end": 222,
+              "expression": "possible_change(coins, total + first) + possible_change(rest, total)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 89,
+              "end": 98,
+              "expression": "total <= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 154,
+              "end": 222,
+              "expression": "possible_change(coins, total - first) - possible_change(rest, total)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 53,
+              "end": 63,
+              "expression": "total != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 154,
+              "end": 222,
+              "expression": "possible_change(coins, total + first) + possible_change(rest, total)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "powerset",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 167,
+              "end": 212,
+              "expression": "[[first] - subset for subset in rest_subsets]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 167,
+              "end": 212,
+              "expression": "[[first] - subset for subset in rest_subsets]"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "quicksort",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 13,
+      "v5.1": {
+        "failed": 1,
+        "limits": [],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 202,
+              "end": 228,
+              "expression": "lesser + [pivot] - greater"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1 + 1:] if x < pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 146,
+              "end": 190,
+              "expression": "quicksort([x for x in arr[1 + 1:] if x > pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 202,
+              "end": 228,
+              "expression": "lesser - [pivot] + greater"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1 - 1:] if x < pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 146,
+              "end": 190,
+              "expression": "quicksort([x for x in arr[1 - 1:] if x > pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1:] if x <= pivot])"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      },
+      "v5.2": {
+        "failed": 1,
+        "limits": [],
+        "status": "passed",
+        "trials": [
+          {
+            "edit": {
+              "start": 202,
+              "end": 228,
+              "expression": "lesser + [pivot] - greater"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1 + 1:] if x < pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 146,
+              "end": 190,
+              "expression": "quicksort([x for x in arr[1 + 1:] if x > pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 11,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 202,
+              "end": 228,
+              "expression": "lesser - [pivot] + greater"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 13,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1 - 1:] if x < pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 146,
+              "end": 190,
+              "expression": "quicksort([x for x in arr[1 - 1:] if x > pivot])"
+            },
+            "reason": "Shift the slice boundary by one",
+            "failed": 1,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 87,
+              "end": 131,
+              "expression": "quicksort([x for x in arr[1:] if x <= pivot])"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 0,
+            "limits": []
+          }
+        ],
+        "astMatch": false
+      }
+    },
+    {
+      "name": "reverse_linked_list",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 3,
+      "v5.1": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "rpn_eval",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a - b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 502,
+              "end": 513,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 378,
+              "end": 389,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 406,
+              "end": 417,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a + b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a / b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a * b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a - b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 502,
+              "end": 513,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 378,
+              "end": 389,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 406,
+              "end": 417,
+              "expression": "tokens.pop()"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 6,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a + b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a / b, '/': lambda a, b: a / b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 5,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 64,
+              "end": 236,
+              "expression": "{'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a * b}[symbol](a, b)"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "shortest_path_length",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 4,
+      "v5.1": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 895,
+              "end": 914,
+              "expression": "node != wanted_node"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 1095,
+              "end": 1104,
+              "expression": "b != node"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 895,
+              "end": 914,
+              "expression": "node is wanted_node or node == wanted_node"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 1095,
+              "end": 1104,
+              "expression": "b is node or b == node"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 2,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 895,
+              "end": 914,
+              "expression": "node != wanted_node"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 1095,
+              "end": 1104,
+              "expression": "b != node"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 895,
+              "end": 914,
+              "expression": "node is wanted_node or node == wanted_node"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 1095,
+              "end": 1104,
+              "expression": "b is node or b == node"
+            },
+            "reason": "Check identity before comparing values",
+            "failed": 2,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "shortest_path_lengths",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 4,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 358,
+              "end": 486,
+              "expression": "min(length_by_path[i, j], length_by_path[i, k] - length_by_path[j, k])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 358,
+              "end": 486,
+              "expression": "min(length_by_path[i, j], length_by_path[i, k] - length_by_path[j, k])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 4,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "shortest_paths",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 3,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 291,
+              "end": 387,
+              "expression": "min(weight_by_node[u] - weight, weight_by_node[v])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 291,
+              "end": 387,
+              "expression": "min(weight_by_node[u] - weight, weight_by_node[v])"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "shunting_yard",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 4,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    },
+    {
+      "name": "sieve",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 6,
+      "v5.1": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 75,
+              "end": 105,
+              "expression": "any((n % p >= 0 for p in primes))"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 5,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 75,
+              "end": 105,
+              "expression": "any((n % p >= 0 for p in primes))"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 5,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "sqrt",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 7,
+      "v5.1": {
+        "failed": 6,
+        "limits": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 36,
+              "end": 41,
+              "expression": "x * 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": [
+              1,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 6,
+        "limits": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 36,
+              "end": 41,
+              "expression": "x * 2"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 7,
+            "limits": [
+              1,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "subsequences",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 12,
+      "v5.1": {
+        "failed": 10,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 34,
+              "end": 40,
+              "expression": "k != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 10,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 34,
+              "end": 40,
+              "expression": "k != 0"
+            },
+            "reason": "Reverse comparison polarity",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "to_base",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 10,
+      "v5.1": {
+        "failed": 7,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 116,
+              "end": 123,
+              "expression": "num >= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 10,
+            "limits": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits - string.ascii_uppercase"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "num.digits + string.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "b.digits + string.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits + num.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits + b.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 7,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 116,
+              "end": 123,
+              "expression": "num >= 0"
+            },
+            "reason": "Change endpoint inclusion",
+            "failed": 10,
+            "limits": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits - string.ascii_uppercase"
+            },
+            "reason": "Try the complementary binary operator",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "num.digits + string.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "b.digits + string.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits + num.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 67,
+              "end": 105,
+              "expression": "string.digits + b.ascii_uppercase"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 10,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "topological_ordering",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 3,
+      "v5.1": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 197,
+              "end": 285,
+              "expression": "set(ordered_nodes).issuperset(nextnode.outgoing_nodes) or nextnode not in ordered_nodes"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 53,
+              "end": 104,
+              "expression": "[node for node in nodes if not nodes.incoming_nodes]"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 197,
+              "end": 285,
+              "expression": "set(ordered_nodes).issuperset(nodes.outgoing_nodes) and nextnode not in ordered_nodes"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      },
+      "v5.2": {
+        "failed": 3,
+        "limits": [],
+        "status": "unresolved",
+        "trials": [
+          {
+            "edit": {
+              "start": 197,
+              "end": 285,
+              "expression": "set(ordered_nodes).issuperset(nextnode.outgoing_nodes) or nextnode not in ordered_nodes"
+            },
+            "reason": "Change how conditions are combined",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 53,
+              "end": 104,
+              "expression": "[node for node in nodes if not nodes.incoming_nodes]"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          },
+          {
+            "edit": {
+              "start": 197,
+              "end": 285,
+              "expression": "set(ordered_nodes).issuperset(nodes.outgoing_nodes) and nextnode not in ordered_nodes"
+            },
+            "reason": "Read the attribute from another parameter",
+            "failed": 3,
+            "limits": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrap",
+      "skipped": [],
+      "referenceLimits": [],
+      "tests": 5,
+      "v5.1": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      },
+      "v5.2": {
+        "failed": 5,
+        "limits": [],
+        "status": "unresolved",
+        "trials": []
+      }
+    }
+  ]
+}

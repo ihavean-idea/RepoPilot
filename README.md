@@ -88,6 +88,12 @@ On [50 reduced CPython issues](benchmarks/V5-SOURCES.md), the v5.2 offline rules
 
 [Latest results and replay instructions](benchmarks/V5-RUN-03.md) · [v5.1](benchmarks/V5-RUN-02.md) · [First v5 run](benchmarks/V5-RUN-01.md) · [v4 baseline](benchmarks/V5-BASELINE.md) · [Protocol](benchmarks/V5.md)
 
+### External evaluation on QuixBugs
+
+The v5.1 and v5.2 offline rules each repaired **3 of 40 Python programs**. All three patches passed 25,285 additional inputs. Both versions tried the same 113 edits. None used the new multi-statement rules. The comparison included 263 upstream tests after two default skips and 13 exclusions for execution cost.
+
+[Paired results, limitations and reproduction](benchmarks/QUIXBUGS.md) · [Raw trials](benchmarks/quixbugs-v52.json)
+
 ### Live local models on the v5.1 baseline
 
 Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. The combined run passed the supplied tests on 12/50 cases and additional checks on 8/50. Qwen2.5-Coder 3B and 7B each added two reviewed repairs, for 6/50 with rules. This comparison used the local benchmark runner. The browser demo has its own protocol.
