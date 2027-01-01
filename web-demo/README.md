@@ -54,6 +54,20 @@ Run `cd dist && node ../localization.cjs` for independent development examples. 
   - `#160633` and `#87684` (`textwrap.shorten` / `_wrap_chunks` `max_lines` + `placeholder`) remain unresolved.
 - **10-case held-out suite (frozen v4 rules, SHA-256 recorded in `v4-heldout-results.json`):** **`5 / 7`** reproduced passed (`4 / 5` generalization variants, `1 / 2` unseen shapes; `3` already passing excluded).
 
+## Optional expression search
+
+The [expanded search](expanded-search.cjs) is a local experiment. It first runs the frozen v5.2 rules. If no edit passes, it tries up to eight more replacements at sites reached by failing tests. The extra rules cover recursion boundaries, empty worklists, comparison direction, accumulator bounds and paired indices. The browser keeps its original rule budget and saved comparisons.
+
+Run from `web-demo` with Node 22 and a trusted single module whose unittest file imports `subject`. The command writes its JSON report to stdout, including a proposed module in `candidate` when tests pass. It leaves both input files untouched. Review the proposed change before applying it. The command has a 90-second overall limit and executes Python in Pyodide. Only use trusted code.
+
+```sh
+npm ci
+npm run check:expanded
+node expanded-search.cjs --trusted /path/to/subject.py /path/to/test_subject.py
+```
+
+See the [fallback evaluation](../benchmarks/QUIXBUGS-FALLBACKS.md) for the separate local model comparison, limitations and replay commands.
+
 ## Clean-install verification
 
 ```sh
@@ -62,4 +76,4 @@ sh check.sh
 cd dist && node ../heldout-eval.cjs
 ```
 
-The six browser checks in `check.sh` (`rules-first`, `disconnected`, `verify-v3`, `retry-v3`, `ast-check`, `test-rp`) use scripted model replies in jsdom + Pyodide to verify routing, retry limits, AST validation, and resume behavior. They do **not** measure real Qwen accuracy.
+The seven checks in `check.sh` (`localization`, `rules-first`, `disconnected`, `verify-v3`, `retry-v3`, `ast-check`, `test-rp`) use scripted model replies in jsdom + Pyodide to verify routing, retry limits, AST validation, and resume behavior. They do **not** measure real Qwen accuracy.

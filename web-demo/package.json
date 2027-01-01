@@ -5,6 +5,7 @@
   "scripts": {
     "check": "sh check.sh",
     "compare:model": "node compare-local.cjs",
+    "check:expanded": "node expanded-search-test.cjs",
     "check:regressions": "python3 -B -m unittest test_generate_regressions && node replay-regressions.cjs",
     "check:models": "node compare-local-test.cjs && node model-probes-test.cjs && node review-models.cjs",
     "check:fallback": "node v5-local-test.cjs && node v5-replay-test.cjs && node v5-infill-test.cjs && node review-local.cjs",

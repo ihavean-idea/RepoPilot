@@ -94,6 +94,10 @@ The v5.1 and v5.2 offline rules each repaired **3 of 40 Python programs**. All t
 
 [Paired results, limitations and reproduction](benchmarks/QUIXBUGS.md) · [Raw trials](benchmarks/quixbugs-v52.json)
 
+### Optional expression search
+
+After inspecting the QuixBugs misses, we added an [experimental second pass](benchmarks/QUIXBUGS-FALLBACKS.md). It produced 15 more repairs that passed 19,277 additional checks, taking the development total to 18/40. It proposed no edits on the 40 remaining CPython cases. The original 3/40 external result still stands.
+
 ### Live local models on the v5.1 baseline
 
 Qwen3.5 9B added **four reviewed repairs** beyond the four verified rule fixes. The combined run passed the supplied tests on 12/50 cases and additional checks on 8/50. Qwen2.5-Coder 3B and 7B each added two reviewed repairs, for 6/50 with rules. This comparison used the local benchmark runner. The browser demo has its own protocol.

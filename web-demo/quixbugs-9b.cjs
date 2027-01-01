@@ -1,5 +1,6 @@
 // Local Qwen fallback on the original v5.2 misses. Only use the reviewed
 // QuixBugs checkout. Pyodide runs code in-process and is not a sandbox.
+const {Worker, isMainThread, parentPort, workerData} = require('node:worker_threads');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -70,6 +71,34 @@ function prompt(src,sites,base,last) {
   ].join('\n');
 }
 
+// A mutated program can spend unbounded time in a single line. Keep the
+// line cap and also stop an isolated test worker after 30 seconds.
+async function isolatedTest(source,tests,node,edit) {
+  if(!isMainThread)throw Error('nested worker');
+  const worker=new Worker(__filename,{workerData:{source,tests,node,edit}});
+  try {
+    return await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>resolve({timeout:true}),30000);
+      worker.once('message',r=>{clearTimeout(timer);resolve(r)});
+      worker.once('error',err=>{clearTimeout(timer);reject(err)});
+      worker.once('exit',code=>{clearTimeout(timer);reject(Error('Test worker exited '+code))});
+    });
+  } finally {await worker.terminate()}
+}
+
+async function workerMain(){
+  const {source,tests,node,edit}=workerData;
+  const py=await loadPyodide(),api=engine('v5.2');
+  try {
+    const result=execute(py,api.projectSuite,source,tests,node,
+      {target:'subject.py',lo:1,hi:source.split('\n').length,edit});
+    parentPort.postMessage(result);
+  } catch(error) {
+    if(!error.message.startsWith('Invalid AST edit.')) throw error;
+    parentPort.postMessage({invalid:error.message});
+  }
+}
+
 async function solve(py,api,raw,row,ask) {
   const {name,skipped,referenceLimits}=row;
   const source=raw['python_programs/'+name+'.py'];
@@ -105,11 +134,9 @@ async function solve(py,api,raw,row,ask) {
     if(row['v5.2'].trials.some(t=>t.edit.start===patch.edit.start && t.edit.expression===expression)){
       trial.outcome='already tried by rules';continue;
     }
-    let check;
-    try{check=run(patch.edit)}catch(error){
-      if(!error.message.startsWith('Invalid AST edit.'))throw error;
-      trial.outcome=error.message;continue;
-    }
+    const check=await isolatedTest(source,tests,raw['python_testcases/node.py'],patch.edit);
+    if(check.invalid){trial.outcome=check.invalid;continue}
+    if(check.timeout){trial.outcome='worker timeout';continue}
     trial.edit=patch.edit;
     trial.failed=check.failed;
     trial.limits=check.limits;
@@ -139,12 +166,26 @@ async function main(){
     assert.equal(saved.results.length,pending.length);
     meta.digest=saved.meta.digest;meta.ollama=saved.meta.ollama;
   }
+  const priorHash='7b6b47ff92d8b806538304c7413d5eac83ed28f9d0f2e3dc7ef651737389b0cd';
+  const interrupted=live && process.argv.includes('--resume-interrupted');
+  if(interrupted) {
+    assert.equal(saved.meta.scripts['quixbugs-9b.cjs'],priorHash);
+    saved.meta.beforeWorkerIsolation={hash:priorHash,completed:saved.results.length};
+    saved.meta.scripts['quixbugs-9b.cjs']=scripts['quixbugs-9b.cjs'];
+  }
+  if(saved?.meta.beforeWorkerIsolation) {
+    assert.equal(saved.meta.beforeWorkerIsolation.hash,priorHash);
+    meta.beforeWorkerIsolation=saved.meta.beforeWorkerIsolation;
+  }
   const report=saved||{meta,results:[]};
+  const first=report.results.length;
   assert.deepEqual(report.meta,meta);
   assert.deepEqual(report.results.map(r=>r.name),pending.slice(0,report.results.length).map(r=>r.name));
   for(let j=live?report.results.length:0;j<pending.length;j++){
     const result=await solve(py,api,raw,pending[j],async (message,i)=>{
       if(!live)return report.results[j].attempts[i];
+      if(interrupted && j===first && i===0)
+        return {raw:'',ms:0,generationError:'interrupted before checkpoint'};
       const reply=await local('generate',message);
       assert.equal(reply.model,model);
       return {raw:reply.response,ms:Math.round((reply.total_duration||0)/1e6),generationError:reply.generationError};
@@ -153,9 +194,9 @@ async function main(){
       report.results.push(result);
       fs.writeFileSync(file+'.tmp',JSON.stringify(report,null,2)+'\n');
       fs.renameSync(file+'.tmp',file);
-    }else assert.deepEqual(result,report.results[j]);
+    }else assert.deepEqual(JSON.parse(JSON.stringify(result)),report.results[j]);
     console.log(j+1,pending.length,result.name,result.status,result.attempts.length);
   }
 }
-if(require.main===module)main().catch(e=>{console.error(e.stack);process.exitCode=1});
+if(require.main===module)(isMainThread?main():workerMain()).catch(e=>{console.error(e.stack);process.exitCode=1});
 module.exports={guard,solve,pending};

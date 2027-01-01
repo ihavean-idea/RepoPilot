@@ -121,6 +121,18 @@ def probes(name):
             return (encode(head, base) if head else "") + "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"[digit]
         for n, base in it.product(range(1, 128), range(2, 37)):
             yield (n, base), encode(n, base)
+    elif name == "is_valid_parenthesization":
+        for length in range(11):
+            for pattern in it.product("()", repeat=length):
+                text = remainder = "".join(pattern)
+                while "()" in remainder:
+                    remainder = remainder.replace("()", "")
+                yield (text,), not remainder
+    elif name == "kth":
+        for length in range(1, 7):
+            for values in it.product((-4, 0, 2), repeat=length):
+                for index, value in enumerate(sorted(values)):
+                    yield (list(values), index), value
     else:
         raise ValueError("No probes for " + name)
 
@@ -133,7 +145,7 @@ def agrees(actual, expected):
     return type(actual) == type(expected) and actual == expected
 
 
-def check(files, row):
+def check(files, row, fixture):
     name = row["name"]
     candidate = apply(files[f"python_programs/{name}.py"], row["attempts"][-1]["edit"])
     reference = files[f"correct_python_programs/{name}.py"]
@@ -154,23 +166,36 @@ def check(files, row):
             if example is None:
                 example = {"input": repr(args), "actual": repr(actual), "expected": repr(expected)}
     assert count
-    return dict(name=name, executableTreeMatch=same, probes=count, mismatches=errors, example=example)
+    # Revisit slow inputs outside Pyodide. Do not include these data in search.
+    slow = fixture["referenceLimits"]
+    if slow:
+        cases = files[f"json_testcases/{name}.json"].splitlines()
+        for index in slow:
+            args, expected = json.loads(cases[index-1])
+            if not agrees(fn(*args), expected):
+                errors += 1
+                if example is None:
+                    example = {"upstreamRow": index}
+    return dict(name=name, executableTreeMatch=same, probes=count,
+                recoveredRows=len(slow), mismatches=errors, example=example)
 
 
 def main():
     baseline = load(REPORT, REPORT_SHA)
     files = reviewed_files(Path(sys.argv[1]), baseline)
     pending = [r["name"] for r in baseline["results"] if r["v5.2"]["status"] == "unresolved"]
+    fixtures = {r["name"]:r for r in baseline["results"]}
     summary = {}
     for name, digest in REPORTS.items():
         rows = load(REPORT.with_name(name), digest)["results"]
         assert [r["name"] for r in rows] == pending
         attempts = [a for row in rows for a in row["attempts"]]
-        winners = [check(files, row) for row in rows if row["status"] == "passed"]
+        winners = [check(files, row, fixtures[row["name"]]) for row in rows if row["status"] == "passed"]
         summary[name] = dict(attempts=len(attempts), tested=sum("edit" in a for a in attempts),
                              casesTried=sum(bool(r["attempts"]) for r in rows),
                              firstTry=sum(r["status"] == "passed" and len(r["attempts"]) == 1 for r in rows),
-                             probes=sum(w["probes"] for w in winners), winners=winners,
+                             probes=sum(w["probes"] for w in winners),
+                             recoveredRows=sum(w["recoveredRows"] for w in winners), winners=winners,
                              accepted=[w["name"] for w in winners if w["mismatches"] == 0])
     print(json.dumps(summary, indent=2))
 
